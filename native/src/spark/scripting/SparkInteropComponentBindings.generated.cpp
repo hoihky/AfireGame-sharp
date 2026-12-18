@@ -6890,6 +6890,15 @@ int spark_pickup_is_collected(const SparkGameComponent* component) {
     return self->IsCollected() ? 1 : 0;
 }
 
+void spark_pickup_reset_for_respawn(SparkGameComponent* component) {
+    auto self = AsPickupComponent(component);
+    if (self == nullptr) {
+        return;
+
+    }
+    self->ResetForRespawn();
+}
+
 void spark_pickup_set_auto_collect_on_trigger_enter(SparkGameComponent* component, int value) {
     auto self = AsPickupComponent(component);
     if (self == nullptr) {

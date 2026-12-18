@@ -21,6 +21,7 @@ public abstract class SparkGame : Game
     protected WorldPhysics Physics => World!.Physics;
     protected WorldRendering Rendering => World!.Rendering;
     protected WorldSimulation Simulation => World!.Simulation;
+    protected WorldGameplay Gameplay => World!.Gameplay;
     protected WorldScenes Scenes => World!.Scenes;
 
     public override void OnAttach(IEngineContext context)

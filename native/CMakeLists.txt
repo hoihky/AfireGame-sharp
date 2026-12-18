@@ -64,6 +64,7 @@ if(SPARK_DOTNET)
     set(SPARK_BINDINGS_PROJECT "${SPARK_SHARP_ROOT}/scripting/bindings/generated/Spark.Bindings/Spark.Bindings.csproj")
     set(SPARK_SCRIPTING_PROJECT "${SPARK_SHARP_ROOT}/scripting/Spark.Scripting/Spark.Scripting.csproj")
     set(SPARK_HELLO_CS_GAME_PROJECT "${SPARK_SHARP_ROOT}/scripting/samples/HelloCsGame/HelloCsGame.csproj")
+    set(SPARK_PLATFORMER_CS_GAME_PROJECT "${SPARK_SHARP_ROOT}/scripting/samples/PlatformerCsGame/PlatformerCsGame.csproj")
     add_custom_target(SparkBindingsBuild
             COMMAND ${SPARK_DOTNET} build "${SPARK_BINDINGS_PROJECT}" -c Release -p:NuGetAudit=false
             COMMAND ${SPARK_DOTNET} build "${SPARK_SCRIPTING_PROJECT}" -c Release -p:NuGetAudit=false
@@ -78,6 +79,13 @@ if(SPARK_DOTNET)
             COMMENT "Building HelloCsGame (Debug, for script host debugging)"
     )
     add_dependencies(SparkHelloCsGameDebug SparkBindingsBuild)
+
+    add_custom_target(SparkPlatformerCsGameDebug
+            COMMAND ${SPARK_DOTNET} build "${SPARK_PLATFORMER_CS_GAME_PROJECT}" -c Debug -p:NuGetAudit=false
+            WORKING_DIRECTORY ${SPARK_SHARP_ROOT}
+            COMMENT "Building PlatformerCsGame (Debug, for script host)"
+    )
+    add_dependencies(SparkPlatformerCsGameDebug SparkBindingsBuild)
 endif()
 
 if(SPARK_SHARP_BUILD_SCRIPT_HOST)

@@ -122,6 +122,20 @@ SPARK_SCRIPT_API void spark_world_simulate_character_controllers_3d(
         const SparkFrameTiming* timing,
         const SparkCharacterController3DSettings* settings);
 
+/** Post-physics gameplay flush (pickup deferred destroys). Call after <c>spark_world_physics_simulate_2d</c>. */
+SPARK_SCRIPT_API void spark_world_run_gameplay_slice(SparkGameWorld* world);
+/** Same as <c>spark_world_run_gameplay_slice</c> (WorldGameplay::AfterPhysics2D). */
+SPARK_SCRIPT_API void spark_world_gameplay_after_physics_2d(SparkGameWorld* world);
+/** Interact press for 2D/3D interactables (WorldGameplay::InteractPress). */
+SPARK_SCRIPT_API int spark_world_gameplay_interact_press(SparkGameWorld* world, SparkGameObject* instigator);
+/** If @p pressed is non-zero, runs interact press (WorldGameplay::InteractIfPressed2D). */
+SPARK_SCRIPT_API void spark_world_gameplay_interact_if_pressed_2d(
+        SparkGameWorld* world,
+        SparkGameObject* instigator,
+        int pressed);
+/** Grid-nav pump (NavSubsystem::ProcessGridNav2D). Place before movement when not using full RunAi. */
+SPARK_SCRIPT_API void spark_world_process_grid_nav_2d(SparkGameWorld* world, float deltaTimeSeconds);
+
 SPARK_SCRIPT_API SparkGameObject* spark_world_create_game_object(SparkGameWorld* world, const char* utf8Name);
 SPARK_SCRIPT_API void spark_world_destroy_game_object(SparkGameWorld* world, SparkGameObject* object);
 SPARK_SCRIPT_API void spark_world_destroy_game_object_at_end_of_frame(
@@ -984,6 +998,22 @@ SPARK_SCRIPT_API int spark_grass_field_set_albedo_texture_key(
         SparkGameComponent* grass,
         SparkGameWorld* world,
         const char* textureKeyOrPath);
+
+/* --- Platformer combat helpers (manual; not catalog-driven) --- */
+SPARK_SCRIPT_API void spark_projectile2_d_activate(
+        SparkGameComponent* projectile,
+        const SparkVector2* worldPosition,
+        const SparkVector2* velocity,
+        SparkGameObject* instigator);
+SPARK_SCRIPT_API void spark_projectile2_d_set_target_filter(
+        SparkGameComponent* projectile,
+        const SparkPhysicsQueryFilter2D* filter);
+SPARK_SCRIPT_API void spark_animation_hitbox2_d_set_query_filter(
+        SparkGameComponent* hitbox,
+        const SparkPhysicsQueryFilter2D* filter);
+SPARK_SCRIPT_API void spark_damage_zone2_d_set_target_filter(
+        SparkGameComponent* zone,
+        const SparkPhysicsQueryFilter2D* filter);
 
 #include "spark/scripting/SparkInteropComponentBindings.generated.h"
 

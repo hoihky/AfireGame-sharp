@@ -708,6 +708,7 @@ SPARK_SCRIPT_API int spark_pickup_get_auto_collect_on_trigger_enter(const SparkG
 SPARK_SCRIPT_API int spark_pickup_get_destroy_owner_on_collect(const SparkGameComponent* component);
 SPARK_SCRIPT_API int spark_pickup_get_quantity(const SparkGameComponent* component);
 SPARK_SCRIPT_API int spark_pickup_is_collected(const SparkGameComponent* component);
+SPARK_SCRIPT_API void spark_pickup_reset_for_respawn(SparkGameComponent* component);
 SPARK_SCRIPT_API void spark_pickup_set_auto_collect_on_trigger_enter(SparkGameComponent* component, int value);
 SPARK_SCRIPT_API void spark_pickup_set_destroy_owner_on_collect(SparkGameComponent* component, int value);
 SPARK_SCRIPT_API void spark_pickup_set_item_id(SparkGameComponent* component, const char* id);

@@ -164,6 +164,7 @@ typedef struct SparkPlatformer2DAssetsInfo {
     int usingKenneyPlayerAtlas;
     int usingKenneyGem;
     uint32_t playerAtlasColumns;
+    uint32_t enemyAtlasColumns;
 } SparkPlatformer2DAssetsInfo;
 
 /** Mirrors Spark::TerrainGeneratorSettings for demo terrain setup. */

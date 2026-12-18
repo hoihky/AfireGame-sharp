@@ -101,6 +101,13 @@ extern "C" SPARK_SCRIPT_API int spark_script_host_run(int argc, const char* cons
     Spark::CoreClrHost::Options options;
     options.runtimeConfigPath = runtimeConfigPath;
     options.assemblyPath = assemblyPath;
+    // Default entry: <AsmName>.GameEntry, <AsmName> — matches HelloCsGame / PlatformerCsGame samples.
+    {
+        const std::string stem = fs::path(assemblyPath).stem().string();
+        if (!stem.empty()) {
+            options.typeName = stem + ".GameEntry, " + stem;
+        }
+    }
     if (argc >= 5) {
         options.typeName = argv[3];
         options.methodName = argv[4];

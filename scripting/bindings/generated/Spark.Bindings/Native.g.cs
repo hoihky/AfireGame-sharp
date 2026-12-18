@@ -72,6 +72,29 @@ namespace Spark.Bindings
         SparkScenePartitionKind_QuadTree = 4,
         SparkScenePartitionKind_BoundingVolumeHierarchy = 5,
     }
+
+    public partial struct SparkLitSceneSubmitOptions
+    {
+        public SparkVector3 lightDirectionWorld;
+
+        public SparkVector3 lightColor;
+
+        public float lightIntensity;
+
+        public SparkVector3 ambientColor;
+
+        public int enableParticles;
+
+        public SparkVector3 particleCameraRight;
+
+        public SparkVector3 particleCameraUp;
+
+        public float sceneTimeSeconds;
+
+        public SparkSpriteSortMode spriteSortMode;
+
+        public int useSceneFrustumCulling;
+    }
     public enum SparkGameFlowState : uint
     {
         SparkGameFlowState_Intro = 0,
@@ -242,6 +265,17 @@ namespace Spark.Bindings
         SparkSignalId_UserBase = 0x10000,
     }
 
+    public unsafe partial struct SparkGameObjectQueryFilter
+    {
+        public int includeInactive;
+
+        public int rootsOnly;
+        public ulong sceneInstanceId;
+        public sbyte* tagEquals;
+
+        public SparkComponentKind requiredComponent;
+    }
+
     public unsafe partial struct SparkSceneLoadOptions
     {
         public sbyte* assetsRoot;
@@ -397,6 +431,21 @@ namespace Spark.Bindings
         public static extern void spark_world_simulate_character_controllers_3d(SparkGameWorld* world, SparkFrameTiming* timing, SparkCharacterController3DSettings* settings);
 
         [DllImport("SparkInterop", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        public static extern void spark_world_run_gameplay_slice(SparkGameWorld* world);
+
+        [DllImport("SparkInterop", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        public static extern void spark_world_gameplay_after_physics_2d(SparkGameWorld* world);
+
+        [DllImport("SparkInterop", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        public static extern int spark_world_gameplay_interact_press(SparkGameWorld* world, SparkGameObject* instigator);
+
+        [DllImport("SparkInterop", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        public static extern void spark_world_gameplay_interact_if_pressed_2d(SparkGameWorld* world, SparkGameObject* instigator, int pressed);
+
+        [DllImport("SparkInterop", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        public static extern void spark_world_process_grid_nav_2d(SparkGameWorld* world, float deltaTimeSeconds);
+
+        [DllImport("SparkInterop", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         public static extern SparkGameObject* spark_world_create_game_object(SparkGameWorld* world, sbyte* utf8Name);
 
         [DllImport("SparkInterop", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
@@ -487,7 +536,7 @@ namespace Spark.Bindings
         public static extern void spark_scene_submit_standard_lit_from_world_options(SparkGameWorld* world, SparkEngineContext* context, SparkMatrix4* viewProjection, SparkVector3* cameraPositionWorld, SparkLitSceneSubmitOptions* options, int ssaoEnabled);
 
         [DllImport("SparkInterop", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        public static extern int spark_scene_try_resolve_lit_camera(SparkGameWorld* world, int framebufferWidth, int framebufferHeight, SparkMatrix4* outViewProjection, SparkVector3* outCameraPositionWorld, SparkVector3* outParticleCameraRight, SparkVector3* outParticleCameraUp);
+        public static extern int spark_scene_try_resolve_lit_camera( SparkGameWorld* world, int framebufferWidth, int framebufferHeight, SparkMatrix4* outViewProjection, SparkVector3* outCameraPositionWorld, SparkVector3* outParticleCameraRight, SparkVector3* outParticleCameraUp);
 
         [DllImport("SparkInterop", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         public static extern int spark_scene_submit_standard_lit_with_camera(SparkGameWorld* world, SparkEngineContext* context, SparkLitSceneSubmitOptions* options, int ssaoEnabled);
@@ -614,6 +663,9 @@ namespace Spark.Bindings
 
         [DllImport("SparkInterop", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         public static extern uint spark_world_query_collect_by_tag(SparkGameWorld* world, sbyte* tag, int includeInactive, SparkGameObject** outObjects, uint capacity);
+
+        [DllImport("SparkInterop", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        public static extern uint spark_world_query_collect_filtered(SparkGameWorld* world, SparkGameObjectQueryFilter* filter, SparkGameObject** outObjects, uint capacity);
 
         [DllImport("SparkInterop", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         public static extern SparkSceneManager* spark_scene_manager_create(SparkGameWorld* world);

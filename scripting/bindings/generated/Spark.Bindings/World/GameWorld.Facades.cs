@@ -10,6 +10,7 @@ public sealed partial class GameWorld
     private WorldPhysics? _physics;
     private WorldRendering? _rendering;
     private WorldSimulation? _simulation;
+    private WorldGameplay? _gameplay;
     private WorldRenderLayers? _renderLayers;
     private GameObjectQuery? _query;
     private WorldScenes? _scenes;
@@ -30,8 +31,11 @@ public sealed partial class GameWorld
     /// <summary>Standard-lit scene submit and param fill.</summary>
     public WorldRendering Rendering => _rendering ??= new WorldRendering(this);
 
-    /// <summary>Component updates, VFX, audio, AI.</summary>
+    /// <summary>Component updates, VFX, audio, AI, gameplay slice, grid-nav pump.</summary>
     public WorldSimulation Simulation => _simulation ??= new WorldSimulation(this);
+
+    /// <summary>Interact press and post-physics gameplay hooks (mirrors C++ <c>world.Gameplay()</c>).</summary>
+    public WorldGameplay Gameplay => _gameplay ??= new WorldGameplay(this);
 
     /// <summary>Named render layers / sorting groups registry.</summary>
     public WorldRenderLayers RenderLayers => _renderLayers ??= new WorldRenderLayers(this);

@@ -71,6 +71,14 @@ return Native.spark_pickup_get_quantity(InteropPtr.Component(Handle));
         }
     }
 
+    public void ResetForRespawn()
+    {
+        unsafe
+        {
+                Native.spark_pickup_reset_for_respawn(InteropPtr.Component(Handle));
+        }
+    }
+
     public void SetItemId(string id)
     {
         unsafe

@@ -1,6 +1,6 @@
 {
-  "componentsWithPublicMethods": 67,
-  "interopFunctionCount": 1351,
+  "componentsWithPublicMethods": 76,
+  "interopFunctionCount": 1362,
   "kindsWithoutInteropPrefix": [
     {
       "kind": "AnimationEventReceiver",
@@ -33,6 +33,31 @@
       ]
     },
     {
+      "kind": "CheckpointVolume3D",
+      "expectedPrefix": "checkpoint_volume3_d",
+      "methodCount": 2,
+      "sampleMethods": [
+        "SetCheckpointName",
+        "SetMapPath"
+      ]
+    },
+    {
+      "kind": "EncounterMarker",
+      "expectedPrefix": "encounter_marker",
+      "methodCount": 1,
+      "sampleMethods": [
+        "SetEncounterId"
+      ]
+    },
+    {
+      "kind": "EnemySpawnPoint3D",
+      "expectedPrefix": "enemy_spawn_point3_d",
+      "methodCount": 1,
+      "sampleMethods": [
+        "SetPrefabPath"
+      ]
+    },
+    {
       "kind": "FoliageInstancedMesh",
       "expectedPrefix": "foliage_instanced_mesh",
       "methodCount": 2,
@@ -47,6 +72,33 @@
       "methodCount": 1,
       "sampleMethods": [
         "SetOnItemReceived"
+      ]
+    },
+    {
+      "kind": "LastCheckpoint3D",
+      "expectedPrefix": "last_checkpoint3_d",
+      "methodCount": 2,
+      "sampleMethods": [
+        "SetCheckpointName",
+        "SetMapPath"
+      ]
+    },
+    {
+      "kind": "LevelPortal",
+      "expectedPrefix": "level_portal",
+      "methodCount": 2,
+      "sampleMethods": [
+        "SetDestinationScenePath",
+        "SetSpawnName"
+      ]
+    },
+    {
+      "kind": "ObjectiveMarker",
+      "expectedPrefix": "objective_marker",
+      "methodCount": 2,
+      "sampleMethods": [
+        "SetDisplayName",
+        "SetObjectiveId"
       ]
     },
     {
@@ -72,11 +124,38 @@
       ]
     },
     {
+      "kind": "Projectile3D",
+      "expectedPrefix": "projectile3_d",
+      "methodCount": 1,
+      "sampleMethods": [
+        "SetOnHit"
+      ]
+    },
+    {
+      "kind": "RigidMeshInstancedBatch",
+      "expectedPrefix": "rigid_mesh_instanced_batch",
+      "methodCount": 4,
+      "sampleMethods": [
+        "AppendInstanceRecords",
+        "RebuildInstanceCache",
+        "fn",
+        "if"
+      ]
+    },
+    {
       "kind": "Rigidbody3D",
       "expectedPrefix": "rigidbody3_d",
       "methodCount": 1,
       "sampleMethods": [
         "Rigidbody3DComponent"
+      ]
+    },
+    {
+      "kind": "WeaponPickup3D",
+      "expectedPrefix": "weapon_pickup3_d",
+      "methodCount": 1,
+      "sampleMethods": [
+        "SetWeaponId"
       ]
     }
   ],

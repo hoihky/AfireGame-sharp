@@ -13,7 +13,8 @@ public:
     struct Options {
         std::string runtimeConfigPath;
         std::string assemblyPath;
-        std::string typeName = "HelloCsGame.GameEntry, HelloCsGame";
+        /** Qualified type, e.g. <c>PlatformerCsGame.GameEntry, PlatformerCsGame</c>. Empty = host derives from assembly stem. */
+        std::string typeName;
         std::string methodName = "Initialize";
     };
 

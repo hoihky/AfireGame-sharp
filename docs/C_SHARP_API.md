@@ -14,6 +14,9 @@ This document maps the **Spark C++ engine API** to **Spark.Bindings** / **Spark.
 | `Spark::LitSceneSubmitOptions` | `LitSceneSubmitOptions` | Fluent `With*` helpers; `UseSceneFrustumCulling` for spatial cull |
 | `Spark::ScenePartitionKind` | `ScenePartitionKind` | On `SceneSpatialPolicyComponent.Partition` |
 | `Spark::AiSubsystem` | `WorldSimulation.RunAi` | Full frame via `AiSubsystem::RunFrame` in native |
+| `Spark::NavSubsystem` | `WorldSimulation.ProcessGridNav2D` | Explicit grid-nav pump when not using full `RunAi` |
+| `Spark::WorldGameplay` | `world.Gameplay` | `InteractPress` / `AfterPhysics2D` |
+| `WorldSimulation::RunGameplaySlice` | `world.Simulation.RunGameplaySlice` | Call after `Physics.Simulate2D` |
 | `Spark::SoundSubsystem` | `WorldSimulation.ProcessAudio` | `SoundSubsystem::ProcessFrame` in native |
 | `Spark::GameObject` | `GameObject` | Hierarchy + `Add*` / `Get*` components |
 | Components | `Spark.Bindings.Components.*` | ~120 generated mirrors |
@@ -30,6 +33,10 @@ world.Entities.SetParent(child, parent);
 world.Entities.FindWithTag("Enemy", includeInactive: false);
 world.Assets.LoadGltf(path);
 world.Assets.Pump();
+world.Physics.Simulate2D(timing, physicsSettings); // 2D games
+world.Simulation.RunGameplaySlice();               // after 2D physics
+world.Gameplay.InteractIfPressed2D(player, input.IsKeyPressedThisFrame(69)); // E
+world.Simulation.ProcessGridNav2D(timing.DeltaTimeSeconds); // optional; also inside RunAi
 world.Physics.Simulate3D(timing);
 world.Physics.Layers.DefaultQueryFilter();
 world.Simulation.RunDefaultSlice(timing, context); // or UpdateGameObjects + ProcessVfx + ProcessAudio
@@ -55,7 +62,8 @@ listener.SetCallback((owner, id, payload) =>
 | `Entities` | Create/destroy/find/reparent, immediate destroy |
 | `Assets` | Load/register GLTF & textures, pump, readiness (`WorldAssets` / C++ `world.Assets()`) |
 | `Physics` | 2D/3D step, character controllers, overlap queries, layer masks |
-| `Simulation` | `UpdateGameObjects`, VFX, sound, AI |
+| `Simulation` | `UpdateGameObjects`, VFX, sound, AI, `RunGameplaySlice`, `ProcessGridNav2D` |
+| `Gameplay` | `InteractPress` / `InteractIfPressed2D` / `AfterPhysics2D` |
 | `Rendering` | Standard-lit submit / param fill |
 | `RenderLayers` | `RenderLayerRegistry` |
 | `Query` | `WorldQuery`: `CollectWithTag`, `CollectWithComponent`, `Collect(filter, span)`, `Query(filter)`, `FindWithTag` / `FindByName` |
@@ -100,33 +108,47 @@ Recent `SparkInterop` exports aligned with `GameWorld.hpp`:
 - `DestroyGameObjectImmediate`
 - `Assets.Pump`, `Assets.IsGltfReady`, `Assets.IsSkinnedGltfReady`, `Assets.PendingLoadCount` (C ABI: `spark_world_pump_assets`, …)
 - `QueryCollectByTag`
+- `spark_world_run_gameplay_slice` / `spark_world_gameplay_*` / `spark_world_process_grid_nav_2d`
 
-Regenerate P/Invoke companions after editing `SparkInterop.h`:
+Regenerate after editing `SparkInterop.h` / the catalog:
 
 ```bash
-python3 tools/generate_native_pinvoke_companion.py
+SPARK_ENGINE_ROOT=../spark ./tools/generate-csharp-bindings.sh
 ```
 
-## Coverage gaps (demos / subsystems — not yet script-bound)
+## Milestone done bar (Platformer-scope C# API)
 
-These C++ areas still need catalog + interop entries before C# can mirror them cleanly:
+| Done | Notes |
+|------|--------|
+| `world.Gameplay` + `Simulation.RunGameplaySlice` | Interact press + post-physics flush |
+| `Simulation.ProcessGridNav2D` | Explicit nav pump (also inside `RunAi`) |
+| Primary-demo catalog coverage | Platformer2D kinds present; `Pickup.ResetForRespawn` added |
+| Binding regen hygiene | ClangSharp + companion P/Invoke |
+| Reference sample | `scripting/samples/PlatformerCsGame` on `SparkScriptHost` |
+
+## Explicitly out of this milestone
+
+| Deferred | Status |
+|----------|--------|
+| SparkForge / editor / ImGui interop | C++ / docs only |
+| `OnGltfReady`-style async callbacks | Keep `Assets.Pump` + `Is*Ready` |
+| Full 3D physics query parity | Beyond Platformer sample needs |
+| `GameFlowCoordinator` / save snapshot ABI | No C API yet |
+
+## Remaining gaps (later)
 
 | Area | C++ examples | Status |
 |------|----------------|--------|
 | **SceneManager** | additive load, prefabs | `world.Scenes` facet |
 | **Signals** | `OnSignal` on components | `ScriptSignalListenerComponent` + `SetCallback` |
-| **SceneLoadSession** | async load helper | Use `world.Scenes.BeginLoadAsync` + `Pump` |
-| **Game flow / save** | `GameFlowCoordinator`, `GameSave` | No C API |
-| **Async asset callbacks** | `OnGltfReady`, `RequestGltf` | Partial (pump + `Is*Ready` only) |
-| **Editor / ImGui** | `EditorApplication`, `IImGuiLayer` | Not exposed |
-| **Tilemap edit** | `TilemapEditSession`, TMX tools | Components only |
-| **Scene submit internals** | `LitSceneSubmitter`, `SceneDrawListSorter`, `spark/scene/spatial/*` | Run inside native fill; not script API |
+| **Game flow / save** | `GameFlowCoordinator`, `GameSave` | Deferred (above) |
+| **Async asset callbacks** | `OnGltfReady`, `RequestGltf` | Deferred (above) |
+| **Editor / ImGui / Forge** | panels, `IImGuiLayer` | Deferred |
 | **Physics 3D queries** | raycast/overlap (non-character) | Limited |
-| **GameplayInventoryCollector**, **PhysicsContactListener3D** | components | No interop prefix |
-| **Hierarchy signals / tags batch** | full `QueryGameObjects` filters | Tag query only |
-| **Subsystems as objects** | `PhysicsSubsystem`, `NavigationSubsystem` | World methods only |
+| **`Function<>` listeners** | inventory / contact handlers | Use **`SignalId`** |
+| **Subsystems as objects** | `PhysicsSubsystem` instance | Facet methods only |
 
-Component mirrors are the strongest layer (~120 types, ~1260 `spark_*` symbols). Subsystems and editor tooling are the main gap for full **SparkDemo** parity.
+Component mirrors are the strongest layer (~118 types, ~1300+ `spark_*` symbols).
 
 ## Lit scene submit (C++ refactor parity)
 

@@ -54,10 +54,25 @@ bool CoreClrHost::LoadAndInitialize(const SparkHostApi& hostApi, std::string& ou
 
     auto loadAssemblyAndGetFn = reinterpret_cast<load_assembly_and_get_function_pointer_fn>(loadAssemblyFn);
 
+    std::string typeName = options.typeName;
+    if (typeName.empty()) {
+        // Fallback when caller left type unset: <stem>.GameEntry, <stem>
+        const auto slash = options.assemblyPath.find_last_of("/\\");
+        const std::string file = slash == std::string::npos
+                                         ? options.assemblyPath
+                                         : options.assemblyPath.substr(slash + 1);
+        std::string stem = file;
+        const auto dot = stem.find_last_of('.');
+        if (dot != std::string::npos) {
+            stem = stem.substr(0, dot);
+        }
+        typeName = stem + ".GameEntry, " + stem;
+    }
+
     void* entryFn = nullptr;
     const int loadRc = loadAssemblyAndGetFn(
             options.assemblyPath.c_str(),
-            options.typeName.c_str(),
+            typeName.c_str(),
             options.methodName.c_str(),
             UNMANAGEDCALLERSONLY_METHOD,
             nullptr,

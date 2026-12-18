@@ -1921,6 +1921,9 @@ public static unsafe partial class Native
     public static extern int spark_pickup_is_collected(SparkGameComponent* component);
 
     [DllImport("SparkInterop", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+    public static extern void spark_pickup_reset_for_respawn(SparkGameComponent* component);
+
+    [DllImport("SparkInterop", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
     public static extern void spark_pickup_set_auto_collect_on_trigger_enter(SparkGameComponent* component, int value);
 
     [DllImport("SparkInterop", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]

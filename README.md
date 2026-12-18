@@ -40,6 +40,13 @@ cmake --preset interop-only
 cmake --build build-interop --target SparkInterop
 ```
 
+## Samples
+
+| Sample | Role |
+|--------|------|
+| `scripting/samples/HelloCsGame` | Minimal attach + sound |
+| `scripting/samples/PlatformerCsGame` | Platformer-scope reference (physics → gameplay slice → interact → lit submit) |
+
 ## Run HelloCsGame
 
 Working directory must be the **engine** tree (`SPARK_ENGINE_ROOT`) so `assets/` resolve.

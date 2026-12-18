@@ -231,6 +231,52 @@ public sealed partial class GameWorld
         }
     }
 
+    public void RunGameplaySlice()
+    {
+        unsafe
+        {
+            Native.spark_world_run_gameplay_slice(InteropPtr.World(Handle));
+        }
+    }
+
+    public void GameplayAfterPhysics2D()
+    {
+        unsafe
+        {
+            Native.spark_world_gameplay_after_physics_2d(InteropPtr.World(Handle));
+        }
+    }
+
+    public bool GameplayInteractPress(GameObject instigator)
+    {
+        unsafe
+        {
+            return Native.spark_world_gameplay_interact_press(
+                       InteropPtr.World(Handle),
+                       InteropPtr.Object(instigator.Handle))
+                   != 0;
+        }
+    }
+
+    public void GameplayInteractIfPressed2D(GameObject instigator, bool pressed)
+    {
+        unsafe
+        {
+            Native.spark_world_gameplay_interact_if_pressed_2d(
+                InteropPtr.World(Handle),
+                InteropPtr.Object(instigator.Handle),
+                pressed ? 1 : 0);
+        }
+    }
+
+    public void ProcessGridNav2D(float deltaTimeSeconds)
+    {
+        unsafe
+        {
+            Native.spark_world_process_grid_nav_2d(InteropPtr.World(Handle), deltaTimeSeconds);
+        }
+    }
+
     public GameObject CreateGameObject(string? name = null)
     {
         unsafe

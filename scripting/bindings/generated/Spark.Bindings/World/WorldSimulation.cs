@@ -33,6 +33,18 @@ public sealed class WorldSimulation : WorldFacet
         ProcessAudio(context);
     }
 
+    /// <summary>
+    /// Post-physics gameplay flush (mirrors C++ <c>WorldSimulation::RunGameplaySlice</c>).
+    /// Call after <see cref="WorldPhysics.Simulate2D"/>.
+    /// </summary>
+    public void RunGameplaySlice() => World.RunGameplaySlice();
+
+    /// <summary>
+    /// Grid-nav pump (mirrors C++ <c>NavSubsystem::ProcessGridNav2D</c>).
+    /// Use when placing nav before movement without a full <see cref="RunAi"/> frame.
+    /// </summary>
+    public void ProcessGridNav2D(float deltaTimeSeconds) => World.ProcessGridNav2D(deltaTimeSeconds);
+
     public void PlayVfx(string assetKeyOrBuiltin, float worldX, float worldY, float worldZ)
         => World.VfxPlay(assetKeyOrBuiltin, worldX, worldY, worldZ);
 }
