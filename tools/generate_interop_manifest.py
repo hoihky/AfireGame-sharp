@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build spark-interop-bindings.json from SparkInterop.h (prefix → C# class)."""
+"""Build afire-interop-bindings.json from AfireInterop.h (prefix → C# class)."""
 from __future__ import annotations
 
 import json
@@ -9,7 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from spark_sharp_paths import BINDINGS_MANIFEST, INTEROP_GEN_H, INTEROP_H, SHARP_ROOT  # noqa: E402
+from afire_sharp_paths import BINDINGS_MANIFEST, INTEROP_GEN_H, INTEROP_H, SHARP_ROOT  # noqa: E402
 
 ROOT = SHARP_ROOT
 INTEROP = INTEROP_H
@@ -77,7 +77,7 @@ PREFIX_MARKERS = (
 
 
 def extract_prefix(fn: str) -> str | None:
-    if not fn.startswith("spark_"):
+    if not fn.startswith("afire_"):
         return None
     body = fn[6:]
     for marker in PREFIX_MARKERS:
@@ -99,10 +99,10 @@ def main() -> int:
     if INTEROP_GENERATED.is_file():
         text += "\n" + INTEROP_GENERATED.read_text(encoding="utf-8")
     text = re.sub(r"\s+", " ", text)
-    names = re.findall(r"spark_[a-z0-9_]+", text)
+    names = re.findall(r"afire_[a-z0-9_]+", text)
     prefixes: set[str] = set()
     for name in names:
-        if name.startswith("spark_object_") or name.startswith("spark_component_"):
+        if name.startswith("afire_object_") or name.startswith("afire_component_"):
             continue
         p = extract_prefix(name)
         if p:
@@ -113,7 +113,7 @@ def main() -> int:
         cls = prefix_to_class_name(p)
         prefix_to_class[p] = {
             "class": cls,
-            "namespace": "Spark.Bindings.Components",
+            "namespace": "Afire.Bindings.Components",
             "base": "GameComponentHandle",
         }
 

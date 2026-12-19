@@ -1,17 +1,17 @@
 #nullable enable
 
-using Spark.Bindings;
-using Spark.Bindings.Components;
-using Spark.Scripting;
-using Spark.Scripting.Gameplay;
+using Afire.Bindings;
+using Afire.Bindings.Components;
+using Afire.Scripting;
+using Afire.Scripting.Gameplay;
 
 namespace PlatformerCsGame;
 
 /// <summary>
-/// Playable C# port of C++ <c>Platformer2DDemo</c> (SparkDemo #6):
+/// Playable C# port of C++ <c>Platformer2DDemo</c> (AfireDemo #6):
 /// platforms, lava, parallax, player combat, enemies, bullets, gems, goal, camera, and HUD.
 /// </summary>
-public sealed class PlatformerGame : SparkGame
+public sealed class PlatformerGame : AfireGame
 {
     private static readonly PhysicsWorld2DSettings PlatPhysics = new()
     {
@@ -122,7 +122,7 @@ public sealed class PlatformerGame : SparkGame
         _sceneTime += dt;
         var input = context.GetInput();
         var gameplayActive = _gameState is null
-                             || _gameState.IsState(SparkGameFlowState.SparkGameFlowState_Playing) != 0;
+                             || _gameState.IsState(AfireGameFlowState.AfireGameFlowState_Playing) != 0;
         var playerProfile = BulletProfile.Player();
         var enemyProfile = BulletProfile.Enemy();
 
@@ -251,7 +251,7 @@ public sealed class PlatformerGame : SparkGame
             _playerHealth.ResetToFull();
             RespawnPlayerAtSpawn(p.Z);
             _combat.ClearIncoming(_enemyBullets);
-            _gameState?.RequestState(SparkGameFlowState.SparkGameFlowState_Playing);
+            _gameState?.RequestState(AfireGameFlowState.AfireGameFlowState_Playing);
             _goalGlow?.SetActive(false);
             _victoryCelebrated = false;
         }
@@ -272,7 +272,7 @@ public sealed class PlatformerGame : SparkGame
             }
 
             RespawnPlayerAtSpawn(p.Z);
-            _gameState?.RequestState(SparkGameFlowState.SparkGameFlowState_Playing);
+            _gameState?.RequestState(AfireGameFlowState.AfireGameFlowState_Playing);
             _goalGlow?.SetActive(false);
             _victoryCelebrated = false;
         }
@@ -287,7 +287,7 @@ public sealed class PlatformerGame : SparkGame
         _enemies.FlushPendingDestroys(world);
         RefreshGems(world);
 
-        var victory = _gameState?.IsState(SparkGameFlowState.SparkGameFlowState_Victory) != 0;
+        var victory = _gameState?.IsState(AfireGameFlowState.AfireGameFlowState_Victory) != 0;
         if (victory && !_victoryCelebrated)
         {
             _victoryCelebrated = true;
@@ -331,7 +331,7 @@ public sealed class PlatformerGame : SparkGame
                 1.05f)
             .WithParticles(true, default, default)
             .WithSceneTime(_sceneTime)
-            .WithSpriteSortMode(SparkSpriteSortMode.SparkSpriteSortMode_SortOrderThenWorldY);
+            .WithSpriteSortMode(AfireSpriteSortMode.AfireSpriteSortMode_SortOrderThenWorldY);
 
         _ = World.Rendering.SubmitLitWithCamera(context, opts);
     }
@@ -447,7 +447,7 @@ public sealed class PlatformerGame : SparkGame
             return;
         }
 
-        parallax.SetDriftMode(SparkParallaxDriftMode.SparkParallaxDriftMode_SineHorizontal);
+        parallax.SetDriftMode(AfireParallaxDriftMode.AfireParallaxDriftMode_SineHorizontal);
         parallax.SetDriftAmplitude(amplitude);
         parallax.SetDriftFrequencyHz(frequencyHz);
         parallax.SetDriftPhase(phase);
@@ -595,11 +595,11 @@ public sealed class PlatformerGame : SparkGame
         _playerFsm?.SetLocomotionClips(0, 1);
         _playerFsm?.SetCombatClips(2, 3);
         _playerFsm?.SetLocomotionSource(
-            SparkSprite2DAnimLocomotionSource.SparkSprite2DAnimLocomotionSource_HorizontalAbsVelX);
+            AfireSprite2DAnimLocomotionSource.AfireSprite2DAnimLocomotionSource_HorizontalAbsVelX);
         _playerFsm?.SetMoveSpeedThreshold(Platformer2DConstants.MoveSpeedThreshold);
 
         _ = player.AddBoxCollider2D(new Vector2 { X = 0.5f, Y = 0.5f });
-        _playerRb = player.AddRigidbody2D(SparkRigidbodyBodyType2D.SparkRigidbodyBodyType2D_Dynamic, gravityScale: 1f);
+        _playerRb = player.AddRigidbody2D(AfireRigidbodyBodyType2D.AfireRigidbodyBodyType2D_Dynamic, gravityScale: 1f);
         _controller = player.GetOrAddCharacterController2D();
         if (_controller is not null)
         {
@@ -653,7 +653,7 @@ public sealed class PlatformerGame : SparkGame
             hurt.SetMaskBits(Platformer2DConstants.AllLayersMask);
         }
 
-        _ = hurtGo.AddRigidbody2D(SparkRigidbodyBodyType2D.SparkRigidbodyBodyType2D_Static, 0f);
+        _ = hurtGo.AddRigidbody2D(AfireRigidbodyBodyType2D.AfireRigidbodyBodyType2D_Static, 0f);
         _ = player.GetOrAddSoundCue();
     }
 
@@ -705,7 +705,7 @@ public sealed class PlatformerGame : SparkGame
     {
         var flow = world.CreateGameObject("PlatGameFlow");
         _gameState = flow.GetOrAddGameState();
-        _gameState?.PushState(SparkGameFlowState.SparkGameFlowState_Playing);
+        _gameState?.PushState(AfireGameFlowState.AfireGameFlowState_Playing);
 
         var goal = world.CreateGameObject("PlatGoalTrigger");
         goal.GetOrAddTransform().Translation = new Vector3
@@ -729,8 +729,8 @@ public sealed class PlatformerGame : SparkGame
         var flowTrig = goal.GetOrAddGameFlowTrigger();
         if (flowTrig is not null)
         {
-            flowTrig.Source = SparkGameFlowTriggerSource.SparkGameFlowTriggerSource_TriggerEnter;
-            flowTrig.TargetState = SparkGameFlowState.SparkGameFlowState_Victory;
+            flowTrig.Source = AfireGameFlowTriggerSource.AfireGameFlowTriggerSource_TriggerEnter;
+            flowTrig.TargetState = AfireGameFlowState.AfireGameFlowState_Victory;
             flowTrig.SetInstigatorNameFilter("Player");
             flowTrig.SetStateOwner(flow);
         }

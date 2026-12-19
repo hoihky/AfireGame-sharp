@@ -12,14 +12,14 @@ All of the above are listed in **`.gitignore`**.
 
 ## Engine sibling checkout
 
-Use a **sibling** directory layout (`../spark` next to this repo) or export **`SPARK_ENGINE_ROOT=/path/to/spark`** — never hardcode a developer home path in commits. Scene-submit refactor + C# sync: spark repo `docs/CSHARP_SCENE_SUBMIT_SYNC.md`.
+Use a **sibling** directory layout (`../afire` next to this repo) or export **`AFIRE_ENGINE_ROOT=/path/to/afire`** — never hardcode a developer home path in commits. Scene-submit refactor + C# sync: afire repo `docs/CSHARP_SCENE_SUBMIT_SYNC.md`.
 
 ## Source and scripts (OK)
 
-- **CMake / presets** use `${sourceDir}`, `SPARK_ENGINE_ROOT`, `CMAKE_BINARY_DIR` — no hardcoded user paths.
-- **Shell / Python tools** resolve roots from `$(dirname "$0")` or `SPARK_ENGINE_ROOT` / `SPARK_SHARP_ROOT` env vars.
+- **CMake / presets** use `${sourceDir}`, `AFIRE_ENGINE_ROOT`, `CMAKE_BINARY_DIR` — no hardcoded user paths.
+- **Shell / Python tools** resolve roots from `$(dirname "$0")` or `AFIRE_ENGINE_ROOT` / `AFIRE_SHARP_ROOT` env vars.
 - **CLion** shared run configs under `.idea/runConfigurations/` use `$PROJECT_DIR$` and `tools/clion-run-hello-cs-game-debug.sh` (not absolute paths).
-- **VS Code** uses `${workspaceFolder}` and a prompt for `SPARK_ENGINE_ROOT` (default `../spark`).
+- **VS Code** uses `${workspaceFolder}` and a prompt for `AFIRE_ENGINE_ROOT` (default `../afire`).
 
 ## Before pushing
 

@@ -159,5 +159,5 @@
       ]
     }
   ],
-  "notes": "Per-method coverage requires component-script-catalog.json + bindgen; kinds listed lack any spark_<prefix>_ symbol."
+  "notes": "Per-method coverage requires component-script-catalog.json + bindgen; kinds listed lack any afire_<prefix>_ symbol."
 }

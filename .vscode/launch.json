@@ -2,34 +2,34 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "SparkScriptHost (HelloCsGame Debug)",
+      "name": "AfireScriptHost (HelloCsGame Debug)",
       "type": "lldb",
       "request": "launch",
-      "program": "${workspaceFolder}/build/native/SparkScriptHost",
+      "program": "${workspaceFolder}/cmake-build-debug/native/AfireScriptHost",
       "args": [
         "${workspaceFolder}/scripting/samples/HelloCsGame/bin/Debug/net8.0/HelloCsGame.runtimeconfig.json",
         "${workspaceFolder}/scripting/samples/HelloCsGame/bin/Debug/net8.0/HelloCsGame.dll"
       ],
-      "cwd": "${input:sparkEngineRootLaunch}",
+      "cwd": "${input:afireEngineRootLaunch}",
       "env": {
-        "DYLD_LIBRARY_PATH": "${workspaceFolder}/build/native",
-        "LD_LIBRARY_PATH": "${workspaceFolder}/build/native"
+        "DYLD_LIBRARY_PATH": "${workspaceFolder}/cmake-build-debug/native",
+        "LD_LIBRARY_PATH": "${workspaceFolder}/cmake-build-debug/native"
       },
-      "preLaunchTask": "spark-sharp: build host + HelloCsGame (Debug)"
+      "preLaunchTask": "afire-sharp: build host + HelloCsGame (Debug)"
     },
     {
-      "name": "Attach .NET to SparkScriptHost",
+      "name": "Attach .NET to AfireScriptHost",
       "type": "coreclr",
       "request": "attach",
-      "processName": "SparkScriptHost"
+      "processName": "AfireScriptHost"
     }
   ],
   "inputs": [
     {
-      "id": "sparkEngineRootLaunch",
+      "id": "afireEngineRootLaunch",
       "type": "promptString",
-      "description": "Working directory (Spark engine repo with assets/)",
-      "default": "${workspaceFolder}/../spark"
+      "description": "Working directory (Afire engine repo with assets/)",
+      "default": "${workspaceFolder}/../afire"
     }
   ]
 }

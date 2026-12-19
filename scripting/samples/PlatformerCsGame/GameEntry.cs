@@ -1,6 +1,6 @@
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
-using Spark.Scripting;
+using Afire.Scripting;
 
 namespace PlatformerCsGame;
 

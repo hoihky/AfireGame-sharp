@@ -2,7 +2,7 @@
 
 #pragma warning disable CS0618 // CollisionFilter2D.LayerBit is the script mirror of the C++ helper.
 
-using Spark.Bindings;
+using Afire.Bindings;
 
 namespace PlatformerCsGame;
 
@@ -107,15 +107,15 @@ internal static class Platformer2DConstants
     public static ushort HazardQueryBits => CollisionFilter2D.LayerBit(HazardQuery);
     public static ushort AllLayersMask => CollisionFilter2D.AllLayersMask();
 
-    public const string EnemyAtlas = "spark/plat/enemy_atlas";
-    public const string PlayerBulletTexture = "spark/plat/player_bullet";
-    public const string EnemyBulletTexture = "spark/plat/enemy_bullet";
-    public const string BackgroundSky = "spark/plat/bg_sky";
-    public const string BackgroundMountains = "spark/plat/bg_mountains";
-    public const string BackgroundHills = "spark/plat/bg_hills";
-    public const string BackgroundCloud = "spark/plat/bg_cloud";
-    public const string GoalFlagTexture = "spark/plat/goal_flag";
-    public const string HudWhite = "spark/plat/hud_white";
+    public const string EnemyAtlas = "afire/plat/enemy_atlas";
+    public const string PlayerBulletTexture = "afire/plat/player_bullet";
+    public const string EnemyBulletTexture = "afire/plat/enemy_bullet";
+    public const string BackgroundSky = "afire/plat/bg_sky";
+    public const string BackgroundMountains = "afire/plat/bg_mountains";
+    public const string BackgroundHills = "afire/plat/bg_hills";
+    public const string BackgroundCloud = "afire/plat/bg_cloud";
+    public const string GoalFlagTexture = "afire/plat/goal_flag";
+    public const string HudWhite = "afire/plat/hud_white";
 
     public static readonly float PlayerSpawnY = GroundSurfaceY + PlayerHalfH;
 

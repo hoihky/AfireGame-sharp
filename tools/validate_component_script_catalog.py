@@ -7,14 +7,14 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-import spark_script_bindgen as bindgen  # noqa: E402
+import afire_script_bindgen as bindgen  # noqa: E402
 from component_script_catalog import (  # noqa: E402
     catalog_path,
     find_method_declaration,
     load_catalog,
     resolve_header_path,
 )
-from spark_sharp_paths import SHARP_ROOT  # noqa: E402
+from afire_sharp_paths import SHARP_ROOT  # noqa: E402
 
 
 def main() -> int:
@@ -62,12 +62,12 @@ def main() -> int:
                 errors.append(
                     f"{comp.class_name}::{entry.member}: not bindable (types unsupported for C ABI)"
                 )
-            fn = bindgen.spark_fn_name(
+            fn = bindgen.afire_fn_name(
                 comp.prefix or bindgen.PREFIX_OVERRIDES.get(comp.class_name, bindgen.pascal_to_prefix(comp.class_name)),
                 entry.suffix,
             )
-            if fn in bindgen.load_manual_spark_functions():
-                warnings.append(f"{fn} skipped in bindgen (manual SparkInterop.h)")
+            if fn in bindgen.load_manual_afire_functions():
+                warnings.append(f"{fn} skipped in bindgen (manual AfireInterop.h)")
 
     for w in warnings:
         print(f"warning: {w}", file=sys.stderr)

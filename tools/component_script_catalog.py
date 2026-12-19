@@ -28,7 +28,7 @@ METHOD_LINE_RE = re.compile(
     r"(?:\{[^{}]*\}\s*)?;?\s*$"
 )
 
-BIND_SUFFIX_RE = re.compile(r"SPARK_SCRIPT_BIND\(\s*(?P<suffix>[\w]+)\s*\)")
+BIND_SUFFIX_RE = re.compile(r"AFIRE_SCRIPT_BIND\(\s*(?P<suffix>[\w]+)\s*\)")
 
 
 @dataclass
@@ -166,7 +166,7 @@ def export_from_legacy_markers(
     is_bindable=None,
     parse_args_fn=None,
 ) -> Catalog:
-    """Build catalog from SPARK_SCRIPT_BIND markers (one-time / refresh)."""
+    """Build catalog from AFIRE_SCRIPT_BIND markers (one-time / refresh)."""
     components: list[CatalogComponent] = []
     for path in sorted(component_root.rglob("*Component.hpp")):
         text = path.read_text(encoding="utf-8", errors="ignore")
@@ -186,7 +186,7 @@ def export_from_legacy_markers(
             decl = None
             for j in range(i + 1, min(i + 6, len(lines))):
                 candidate = lines[j]
-                if "SPARK_SCRIPT_BIND" in candidate:
+                if "AFIRE_SCRIPT_BIND" in candidate:
                     continue
                 decl = METHOD_LINE_RE.match(candidate)
                 if decl is not None:
@@ -197,7 +197,7 @@ def export_from_legacy_markers(
             if member.startswith("~") or member == "Kind":
                 continue
             if is_bindable is not None and parse_args_fn is not None:
-                from spark_script_bindgen import BoundMethod  # local import avoids cycle at module load
+                from afire_script_bindgen import BoundMethod  # local import avoids cycle at module load
 
                 method = BoundMethod(
                     suffix=suffix,

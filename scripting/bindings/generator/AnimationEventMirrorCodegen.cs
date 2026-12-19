@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace Spark.Bindings.Generator;
+namespace Afire.Bindings.Generator;
 
 /// <summary>Generates <see cref="AnimationEventReceiverComponent"/> mirror + callback registry (not expressible via generic interop codegen).</summary>
 internal static class AnimationEventMirrorCodegen
@@ -27,7 +27,7 @@ internal static class AnimationEventMirrorCodegen
         sb.AppendLine();
         sb.AppendLine("using System.Runtime.InteropServices;");
         sb.AppendLine();
-        sb.AppendLine("namespace Spark.Bindings.Components;");
+        sb.AppendLine("namespace Afire.Bindings.Components;");
         sb.AppendLine();
         sb.AppendLine("public readonly struct AnimationEventPayload");
         sb.AppendLine("{");
@@ -85,7 +85,7 @@ internal static class AnimationEventMirrorCodegen
         sb.AppendLine("            var fn = callback is null");
         sb.AppendLine("                ? IntPtr.Zero");
         sb.AppendLine("                : Marshal.GetFunctionPointerForDelegate(AnimationEventCallbackRegistry.NativeCallback);");
-        sb.AppendLine("            Native.spark_anim_event_receiver_set_callback(");
+        sb.AppendLine("            Native.afire_anim_event_receiver_set_callback(");
         sb.AppendLine("                InteropPtr.Component(Handle),");
         sb.AppendLine("                fn,");
         sb.AppendLine("                (void*)Handle);");
@@ -108,14 +108,14 @@ internal static class AnimationEventMirrorCodegen
 
             using System.Collections.Generic;
 
-            namespace Spark.Bindings.Components;
+            namespace Afire.Bindings.Components;
 
             internal static unsafe class AnimationEventCallbackRegistry
             {
                 private static readonly Dictionary<nint, AnimationEventCallback> Callbacks = new();
-                private static readonly SparkAnimationEventCallbackFn NativeCallbackImpl = OnNativeCallback;
+                private static readonly AfireAnimationEventCallbackFn NativeCallbackImpl = OnNativeCallback;
 
-                public static SparkAnimationEventCallbackFn NativeCallback => NativeCallbackImpl;
+                public static AfireAnimationEventCallbackFn NativeCallback => NativeCallbackImpl;
 
                 public static void Set(nint receiverHandle, AnimationEventCallback? callback)
                 {
@@ -128,7 +128,7 @@ internal static class AnimationEventMirrorCodegen
                     Callbacks[receiverHandle] = callback;
                 }
 
-                private static void OnNativeCallback(void* userData, SparkGameObject* owner, SparkAnimationEventPayload* payload)
+                private static void OnNativeCallback(void* userData, AfireGameObject* owner, AfireAnimationEventPayload* payload)
                 {
                     var receiverHandle = (nint)userData;
                     if (!Callbacks.TryGetValue(receiverHandle, out var callback) || payload is null)

@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
 
-namespace Spark.Bindings.Generator;
+namespace Afire.Bindings.Generator;
 
 internal sealed record InteropParameter(string Type, string Name);
 
@@ -11,13 +11,13 @@ internal sealed record InteropFunction(
 {
     public bool IsComponentApi =>
         Parameters.Count > 0 &&
-        Parameters[0].Type.Contains("SparkGameComponent", StringComparison.Ordinal);
+        Parameters[0].Type.Contains("AfireGameComponent", StringComparison.Ordinal);
 }
 
 internal static class InteropHeaderParser
 {
     private static readonly Regex ApiLine = new(
-        @"SPARK_SCRIPT_API\s+(?<ret>[\w\s\*]+?)\s+(?<name>spark_\w+)\s*\((?<args>[^;]*)\)\s*;",
+        @"AFIRE_SCRIPT_API\s+(?<ret>[\w\s\*]+?)\s+(?<name>afire_\w+)\s*\((?<args>[^;]*)\)\s*;",
         RegexOptions.Compiled);
 
     public static IReadOnlyList<InteropFunction> ParseFile(string headerPath)

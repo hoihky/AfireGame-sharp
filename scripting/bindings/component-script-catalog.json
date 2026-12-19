@@ -4,7 +4,7 @@
     {
       "class": "AiAgentComponent",
       "prefix": "ai_agent",
-      "header": "spark/ecs/components/ai/AiAgentComponent.hpp",
+      "header": "afire/ecs/components/ai/AiAgentComponent.hpp",
       "methods": [
         {
           "suffix": "get_goap_goal_mask",
@@ -83,7 +83,7 @@
     {
       "class": "AimIkComponent",
       "prefix": "aim_ik",
-      "header": "spark/ecs/components/animation/AimIkComponent.hpp",
+      "header": "afire/ecs/components/animation/AimIkComponent.hpp",
       "methods": [
         {
           "suffix": "get_target_object",
@@ -130,7 +130,7 @@
     {
       "class": "AmbientZoneComponent",
       "prefix": "ambient_zone",
-      "header": "spark/ecs/components/audio/AmbientZoneComponent.hpp",
+      "header": "afire/ecs/components/audio/AmbientZoneComponent.hpp",
       "methods": [
         {
           "suffix": "get_half_extents",
@@ -185,7 +185,7 @@
     {
       "class": "AnimationEventReceiverComponent",
       "prefix": "anim_event_receiver",
-      "header": "spark/ecs/components/animation/AnimationEventReceiverComponent.hpp",
+      "header": "afire/ecs/components/animation/AnimationEventReceiverComponent.hpp",
       "methods": [
         {
           "suffix": "add_marker",
@@ -200,7 +200,7 @@
     {
       "class": "AnimationEventVfxComponent",
       "prefix": "animation_event_vfx",
-      "header": "spark/ecs/components/animation/AnimationEventVfxComponent.hpp",
+      "header": "afire/ecs/components/animation/AnimationEventVfxComponent.hpp",
       "methods": [
         {
           "suffix": "add_binding",
@@ -223,7 +223,7 @@
     {
       "class": "AnimationHitbox2DComponent",
       "prefix": "animation_hitbox2_d",
-      "header": "spark/ecs/components/animation/AnimationHitbox2DComponent.hpp",
+      "header": "afire/ecs/components/animation/AnimationHitbox2DComponent.hpp",
       "methods": [
         {
           "suffix": "add_target",
@@ -282,7 +282,7 @@
     {
       "class": "AnimationLayerStackComponent",
       "prefix": "animation_layer_stack",
-      "header": "spark/ecs/components/animation/AnimationLayerStackComponent.hpp",
+      "header": "afire/ecs/components/animation/AnimationLayerStackComponent.hpp",
       "methods": [
         {
           "suffix": "clear_overlay",
@@ -317,7 +317,7 @@
     {
       "class": "AnimationMeleeHitComponent",
       "prefix": "animation_melee_hit",
-      "header": "spark/ecs/components/animation/AnimationMeleeHitComponent.hpp",
+      "header": "afire/ecs/components/animation/AnimationMeleeHitComponent.hpp",
       "methods": [
         {
           "suffix": "add_target",
@@ -388,7 +388,7 @@
     {
       "class": "AnimatorComponent",
       "prefix": "animator",
-      "header": "spark/ecs/components/animation/AnimatorComponent.hpp",
+      "header": "afire/ecs/components/animation/AnimatorComponent.hpp",
       "methods": [
         {
           "suffix": "get_crossfade_from_clip",
@@ -407,7 +407,7 @@
     {
       "class": "AttachmentSocketComponent",
       "prefix": "attachment_socket",
-      "header": "spark/ecs/components/animation/AttachmentSocketComponent.hpp",
+      "header": "afire/ecs/components/animation/AttachmentSocketComponent.hpp",
       "methods": [
         {
           "suffix": "get_attached_object",
@@ -434,7 +434,7 @@
     {
       "class": "AudioListenerComponent",
       "prefix": "audio_listener",
-      "header": "spark/ecs/components/audio/AudioListenerComponent.hpp",
+      "header": "afire/ecs/components/audio/AudioListenerComponent.hpp",
       "methods": [
         {
           "suffix": "get_priority",
@@ -457,7 +457,7 @@
     {
       "class": "BillboardComponent",
       "prefix": "billboard",
-      "header": "spark/ecs/components/rendering/BillboardComponent.hpp",
+      "header": "afire/ecs/components/rendering/BillboardComponent.hpp",
       "methods": [
         {
           "suffix": "get_mode",
@@ -480,7 +480,7 @@
     {
       "class": "BlendModeComponent",
       "prefix": "blend_mode",
-      "header": "spark/ecs/components/rendering/BlendModeComponent.hpp",
+      "header": "afire/ecs/components/rendering/BlendModeComponent.hpp",
       "methods": [
         {
           "suffix": "get_mode",
@@ -495,7 +495,7 @@
     {
       "class": "BoxCollider2DComponent",
       "prefix": "box_collider_2d",
-      "header": "spark/ecs/components/physics/2d/BoxCollider2DComponent.hpp",
+      "header": "afire/ecs/components/physics/2d/BoxCollider2DComponent.hpp",
       "methods": [
         {
           "suffix": "get_half_extents",
@@ -534,7 +534,7 @@
     {
       "class": "BoxCollider3DComponent",
       "prefix": "box_collider3_d",
-      "header": "spark/ecs/components/physics/3d/BoxCollider3DComponent.hpp",
+      "header": "afire/ecs/components/physics/3d/BoxCollider3DComponent.hpp",
       "methods": [
         {
           "suffix": "get_half_extents",
@@ -573,7 +573,7 @@
     {
       "class": "Camera2DComponent",
       "prefix": "camera_2d",
-      "header": "spark/ecs/components/camera/Camera2DComponent.hpp",
+      "header": "afire/ecs/components/camera/Camera2DComponent.hpp",
       "methods": [
         {
           "suffix": "get_clip_far_z",
@@ -624,7 +624,7 @@
     {
       "class": "Camera2DRigComponent",
       "prefix": "camera_2d_rig",
-      "header": "spark/ecs/components/camera/Camera2DRigComponent.hpp",
+      "header": "afire/ecs/components/camera/Camera2DRigComponent.hpp",
       "methods": [
         {
           "suffix": "get_bounds_max",
@@ -715,7 +715,7 @@
     {
       "class": "CameraBounds2DComponent",
       "prefix": "camera_bounds2_d",
-      "header": "spark/ecs/components/camera/CameraBounds2DComponent.hpp",
+      "header": "afire/ecs/components/camera/CameraBounds2DComponent.hpp",
       "methods": [
         {
           "suffix": "get_half_extents",
@@ -758,7 +758,7 @@
     {
       "class": "CameraComponent",
       "prefix": "camera",
-      "header": "spark/ecs/components/camera/CameraComponent.hpp",
+      "header": "afire/ecs/components/camera/CameraComponent.hpp",
       "methods": [
         {
           "suffix": "get_far_plane",
@@ -825,7 +825,7 @@
     {
       "class": "CameraFollow3DComponent",
       "prefix": "camera_follow3_d",
-      "header": "spark/ecs/components/camera/CameraFollow3DComponent.hpp",
+      "header": "afire/ecs/components/camera/CameraFollow3DComponent.hpp",
       "methods": [
         {
           "suffix": "get_follow_smooth_rate",
@@ -864,7 +864,7 @@
     {
       "class": "CapsuleCollider3DComponent",
       "prefix": "capsule_collider3_d",
-      "header": "spark/ecs/components/physics/3d/CapsuleCollider3DComponent.hpp",
+      "header": "afire/ecs/components/physics/3d/CapsuleCollider3DComponent.hpp",
       "methods": [
         {
           "suffix": "get_direction",
@@ -919,7 +919,7 @@
     {
       "class": "Character3DAnimFsmComponent",
       "prefix": "char_3d_fsm",
-      "header": "spark/ecs/components/animation/Character3DAnimFsmComponent.hpp",
+      "header": "afire/ecs/components/animation/Character3DAnimFsmComponent.hpp",
       "methods": [
         {
           "suffix": "clear_manual_clip",
@@ -1086,7 +1086,7 @@
     {
       "class": "Character3DBodyComponent",
       "prefix": "character_3d_body",
-      "header": "spark/ecs/components/character/Character3DBodyComponent.hpp",
+      "header": "afire/ecs/components/character/Character3DBodyComponent.hpp",
       "methods": [
         {
           "suffix": "begin_attack_root_motion_window",
@@ -1125,7 +1125,7 @@
     {
       "class": "Character3DVisualComponent",
       "prefix": "character_3d_visual",
-      "header": "spark/ecs/components/character/Character3DVisualComponent.hpp",
+      "header": "afire/ecs/components/character/Character3DVisualComponent.hpp",
       "methods": [
         {
           "suffix": "get_body_object",
@@ -1144,7 +1144,7 @@
     {
       "class": "CharacterController2DComponent",
       "prefix": "character_controller2_d",
-      "header": "spark/ecs/components/physics/2d/CharacterController2DComponent.hpp",
+      "header": "afire/ecs/components/physics/2d/CharacterController2DComponent.hpp",
       "methods": [
         {
           "suffix": "get_coyote_time_seconds",
@@ -1243,7 +1243,7 @@
     {
       "class": "CharacterController3DComponent",
       "prefix": "character_controller3_d",
-      "header": "spark/ecs/components/physics/3d/CharacterController3DComponent.hpp",
+      "header": "afire/ecs/components/physics/3d/CharacterController3DComponent.hpp",
       "methods": [
         {
           "suffix": "get_center_offset",
@@ -1314,7 +1314,7 @@
     {
       "class": "CircleCollider2DComponent",
       "prefix": "circle_collider_2d",
-      "header": "spark/ecs/components/physics/2d/CircleCollider2DComponent.hpp",
+      "header": "afire/ecs/components/physics/2d/CircleCollider2DComponent.hpp",
       "methods": [
         {
           "suffix": "get_is_trigger",
@@ -1353,7 +1353,7 @@
     {
       "class": "CollisionComponent",
       "prefix": "collision",
-      "header": "spark/ecs/components/physics/CollisionComponent.hpp",
+      "header": "afire/ecs/components/physics/CollisionComponent.hpp",
       "methods": [
         {
           "suffix": "get_local_center",
@@ -1380,7 +1380,7 @@
     {
       "class": "CombatHurtFlash3DComponent",
       "prefix": "combat_hurt_flash_3d",
-      "header": "spark/ecs/components/gameplay/CombatHurtFlash3DComponent.hpp",
+      "header": "afire/ecs/components/gameplay/CombatHurtFlash3DComponent.hpp",
       "methods": [
         {
           "suffix": "set_flash_duration",
@@ -1395,7 +1395,7 @@
     {
       "class": "DamageZone2DComponent",
       "prefix": "damage_zone2_d",
-      "header": "spark/ecs/components/gameplay/DamageZone2DComponent.hpp",
+      "header": "afire/ecs/components/gameplay/DamageZone2DComponent.hpp",
       "methods": [
         {
           "suffix": "get_damage_per_second",
@@ -1466,7 +1466,7 @@
     {
       "class": "DamageableComponent",
       "prefix": "damageable",
-      "header": "spark/ecs/components/gameplay/DamageableComponent.hpp",
+      "header": "afire/ecs/components/gameplay/DamageableComponent.hpp",
       "methods": [
         {
           "suffix": "get_apply_damage",
@@ -1493,7 +1493,7 @@
     {
       "class": "DecalProjectorComponent",
       "prefix": "decal_projector",
-      "header": "spark/ecs/components/rendering/DecalProjectorComponent.hpp",
+      "header": "afire/ecs/components/rendering/DecalProjectorComponent.hpp",
       "methods": [
         {
           "suffix": "get_opacity",
@@ -1524,7 +1524,7 @@
     {
       "class": "DirectionalLightComponent",
       "prefix": "directional_light",
-      "header": "spark/ecs/components/lighting/DirectionalLightComponent.hpp",
+      "header": "afire/ecs/components/lighting/DirectionalLightComponent.hpp",
       "methods": [
         {
           "suffix": "get_color",
@@ -1563,7 +1563,7 @@
     {
       "class": "DistanceJoint2DComponent",
       "prefix": "distance_joint2_d",
-      "header": "spark/ecs/components/physics/2d/DistanceJoint2DComponent.hpp",
+      "header": "afire/ecs/components/physics/2d/DistanceJoint2DComponent.hpp",
       "methods": [
         {
           "suffix": "get_connected_body",
@@ -1610,7 +1610,7 @@
     {
       "class": "DistanceJoint3DComponent",
       "prefix": "distance_joint3_d",
-      "header": "spark/ecs/components/physics/3d/DistanceJoint3DComponent.hpp",
+      "header": "afire/ecs/components/physics/3d/DistanceJoint3DComponent.hpp",
       "methods": [
         {
           "suffix": "get_connected_body",
@@ -1641,7 +1641,7 @@
     {
       "class": "FogOfWar2DComponent",
       "prefix": "fog_of_war2_d",
-      "header": "spark/ecs/components/gameplay/FogOfWar2DComponent.hpp",
+      "header": "afire/ecs/components/gameplay/FogOfWar2DComponent.hpp",
       "methods": [
         {
           "suffix": "get_reveal_target",
@@ -1668,7 +1668,7 @@
     {
       "class": "FogVolumeComponent",
       "prefix": "fog_volume",
-      "header": "spark/ecs/components/rendering/FogVolumeComponent.hpp",
+      "header": "afire/ecs/components/rendering/FogVolumeComponent.hpp",
       "methods": [
         {
           "suffix": "get_fog_color",
@@ -1739,7 +1739,7 @@
     {
       "class": "FoliageInstancedMeshComponent",
       "prefix": "foliage_instanced",
-      "header": "spark/ecs/components/foliage/FoliageInstancedMeshComponent.hpp",
+      "header": "afire/ecs/components/foliage/FoliageInstancedMeshComponent.hpp",
       "methods": [
         {
           "suffix": "configure_grid",
@@ -1786,7 +1786,7 @@
     {
       "class": "FootIkComponent",
       "prefix": "foot_ik",
-      "header": "spark/ecs/components/animation/FootIkComponent.hpp",
+      "header": "afire/ecs/components/animation/FootIkComponent.hpp",
       "methods": [
         {
           "suffix": "get_ray_max_distance",
@@ -1833,7 +1833,7 @@
     {
       "class": "GameFlowTriggerComponent",
       "prefix": "game_flow_trigger",
-      "header": "spark/ecs/components/gameplay/GameFlowTriggerComponent.hpp",
+      "header": "afire/ecs/components/gameplay/GameFlowTriggerComponent.hpp",
       "methods": [
         {
           "suffix": "get_source",
@@ -1876,7 +1876,7 @@
     {
       "class": "GameStateComponent",
       "prefix": "game_state",
-      "header": "spark/ecs/components/gameplay/GameStateComponent.hpp",
+      "header": "afire/ecs/components/gameplay/GameStateComponent.hpp",
       "methods": [
         {
           "suffix": "get_previous_state",
@@ -1915,7 +1915,7 @@
     {
       "class": "GameplayTeamComponent",
       "prefix": "gameplay_team",
-      "header": "spark/ecs/components/gameplay/GameplayTeamComponent.hpp",
+      "header": "afire/ecs/components/gameplay/GameplayTeamComponent.hpp",
       "methods": [
         {
           "suffix": "get_team_id",
@@ -1934,7 +1934,7 @@
     {
       "class": "GltfInstanceNodeComponent",
       "prefix": "gltf_instance_node",
-      "header": "spark/ecs/components/rendering/GltfInstanceNodeComponent.hpp",
+      "header": "afire/ecs/components/rendering/GltfInstanceNodeComponent.hpp",
       "methods": [
         {
           "suffix": "get_node_index",
@@ -1949,7 +1949,7 @@
     {
       "class": "GltfSceneSourceComponent",
       "prefix": "gltf_scene_source",
-      "header": "spark/ecs/components/rendering/GltfSceneSourceComponent.hpp",
+      "header": "afire/ecs/components/rendering/GltfSceneSourceComponent.hpp",
       "methods": [
         {
           "suffix": "set_gltf_asset_rel",
@@ -1960,7 +1960,7 @@
     {
       "class": "GrassFieldComponent",
       "prefix": "grass_field",
-      "header": "spark/ecs/components/foliage/GrassFieldComponent.hpp",
+      "header": "afire/ecs/components/foliage/GrassFieldComponent.hpp",
       "methods": [
         {
           "suffix": "bounds_set_half_extents",
@@ -2063,7 +2063,7 @@
     {
       "class": "GridNavAgent2DComponent",
       "prefix": "grid_nav_agent2_d",
-      "header": "spark/ecs/components/ai/GridNavAgent2DComponent.hpp",
+      "header": "afire/ecs/components/ai/GridNavAgent2DComponent.hpp",
       "methods": [
         {
           "suffix": "clear_path",
@@ -2154,7 +2154,7 @@
     {
       "class": "GridNavTarget2DComponent",
       "prefix": "grid_nav_target2_d",
-      "header": "spark/ecs/components/ai/GridNavTarget2DComponent.hpp",
+      "header": "afire/ecs/components/ai/GridNavTarget2DComponent.hpp",
       "methods": [
         {
           "suffix": "get_snap_to_walkable_cell",
@@ -2177,7 +2177,7 @@
     {
       "class": "GridPathFollower2DComponent",
       "prefix": "grid_path_follower2_d",
-      "header": "spark/ecs/components/ai/GridPathFollower2DComponent.hpp",
+      "header": "afire/ecs/components/ai/GridPathFollower2DComponent.hpp",
       "methods": [
         {
           "suffix": "get_arrive_radius",
@@ -2224,7 +2224,7 @@
     {
       "class": "HealthComponent",
       "prefix": "health",
-      "header": "spark/ecs/components/gameplay/HealthComponent.hpp",
+      "header": "afire/ecs/components/gameplay/HealthComponent.hpp",
       "methods": [
         {
           "suffix": "get_apply_damage",
@@ -2259,7 +2259,7 @@
     {
       "class": "HingeJoint2DComponent",
       "prefix": "hinge_joint2_d",
-      "header": "spark/ecs/components/physics/2d/HingeJoint2DComponent.hpp",
+      "header": "afire/ecs/components/physics/2d/HingeJoint2DComponent.hpp",
       "methods": [
         {
           "suffix": "get_connected_body",
@@ -2298,7 +2298,7 @@
     {
       "class": "HingeJoint3DComponent",
       "prefix": "hinge_joint3_d",
-      "header": "spark/ecs/components/physics/3d/HingeJoint3DComponent.hpp",
+      "header": "afire/ecs/components/physics/3d/HingeJoint3DComponent.hpp",
       "methods": [
         {
           "suffix": "get_connected_body",
@@ -2337,7 +2337,7 @@
     {
       "class": "Hurtbox2DComponent",
       "prefix": "hurtbox2_d",
-      "header": "spark/ecs/components/physics/2d/Hurtbox2DComponent.hpp",
+      "header": "afire/ecs/components/physics/2d/Hurtbox2DComponent.hpp",
       "methods": [
         {
           "suffix": "get_half_extents",
@@ -2408,7 +2408,7 @@
     {
       "class": "Hurtbox3DComponent",
       "prefix": "hurtbox3_d",
-      "header": "spark/ecs/components/physics/3d/Hurtbox3DComponent.hpp",
+      "header": "afire/ecs/components/physics/3d/Hurtbox3DComponent.hpp",
       "methods": [
         {
           "suffix": "get_invulnerability_seconds",
@@ -2463,7 +2463,7 @@
     {
       "class": "InputActionMapComponent",
       "prefix": "input_action_map",
-      "header": "spark/ecs/components/input/InputActionMapComponent.hpp",
+      "header": "afire/ecs/components/input/InputActionMapComponent.hpp",
       "methods": [
         {
           "suffix": "bind_button",
@@ -2490,7 +2490,7 @@
     {
       "class": "InteractableComponent",
       "prefix": "interactable",
-      "header": "spark/ecs/components/gameplay/InteractableComponent.hpp",
+      "header": "afire/ecs/components/gameplay/InteractableComponent.hpp",
       "methods": [
         {
           "suffix": "get_interaction_radius",
@@ -2529,7 +2529,7 @@
     {
       "class": "MaterialComponent",
       "prefix": "material",
-      "header": "spark/ecs/components/rendering/MaterialComponent.hpp",
+      "header": "afire/ecs/components/rendering/MaterialComponent.hpp",
       "methods": [
         {
           "suffix": "clear_shadow_cast_override",
@@ -2676,7 +2676,7 @@
     {
       "class": "MeshCollider3DComponent",
       "prefix": "mesh_collider3_d",
-      "header": "spark/ecs/components/physics/3d/MeshCollider3DComponent.hpp",
+      "header": "afire/ecs/components/physics/3d/MeshCollider3DComponent.hpp",
       "methods": [
         {
           "suffix": "get_is_trigger",
@@ -2707,7 +2707,7 @@
     {
       "class": "MultiMaterialComponent",
       "prefix": "multi_material",
-      "header": "spark/ecs/components/rendering/MultiMaterialComponent.hpp",
+      "header": "afire/ecs/components/rendering/MultiMaterialComponent.hpp",
       "methods": [
         {
           "suffix": "clear",
@@ -2742,7 +2742,7 @@
     {
       "class": "NavMeshAgentComponent",
       "prefix": "nav_mesh_agent",
-      "header": "spark/ecs/components/ai/NavMeshAgentComponent.hpp",
+      "header": "afire/ecs/components/ai/NavMeshAgentComponent.hpp",
       "methods": [
         {
           "suffix": "get_grid_cell_size",
@@ -2805,7 +2805,7 @@
     {
       "class": "OneWayPlatform2DComponent",
       "prefix": "one_way_platform_2d",
-      "header": "spark/ecs/components/physics/2d/OneWayPlatform2DComponent.hpp",
+      "header": "afire/ecs/components/physics/2d/OneWayPlatform2DComponent.hpp",
       "methods": [
         {
           "suffix": "is_one_way_platform",
@@ -2816,7 +2816,7 @@
     {
       "class": "ParallaxLayerComponent",
       "prefix": "parallax",
-      "header": "spark/ecs/components/rendering/ParallaxLayerComponent.hpp",
+      "header": "afire/ecs/components/rendering/ParallaxLayerComponent.hpp",
       "methods": [
         {
           "suffix": "get_anchor_world",
@@ -2895,7 +2895,7 @@
     {
       "class": "ParticleEmitterComponent",
       "prefix": "particle_emitter",
-      "header": "spark/ecs/components/rendering/ParticleEmitterComponent.hpp",
+      "header": "afire/ecs/components/rendering/ParticleEmitterComponent.hpp",
       "methods": [
         {
           "suffix": "clear_particles",
@@ -3030,7 +3030,7 @@
     {
       "class": "PatrolPathComponent",
       "prefix": "patrol_path",
-      "header": "spark/ecs/components/ai/PatrolPathComponent.hpp",
+      "header": "afire/ecs/components/ai/PatrolPathComponent.hpp",
       "methods": [
         {
           "suffix": "get_wait_seconds_per_point",
@@ -3053,7 +3053,7 @@
     {
       "class": "PerceptionSensorComponent",
       "prefix": "perception_sensor",
-      "header": "spark/ecs/components/ai/PerceptionSensorComponent.hpp",
+      "header": "afire/ecs/components/ai/PerceptionSensorComponent.hpp",
       "methods": [
         {
           "suffix": "clear_detected",
@@ -3100,7 +3100,7 @@
     {
       "class": "PhysicsAttachedBody3DComponent",
       "prefix": "physics_attached_body_3d",
-      "header": "spark/ecs/components/physics/3d/PhysicsAttachedBody3DComponent.hpp",
+      "header": "afire/ecs/components/physics/3d/PhysicsAttachedBody3DComponent.hpp",
       "methods": [
         {
           "suffix": "get_carrier",
@@ -3119,7 +3119,7 @@
     {
       "class": "PhysicsLayer3DComponent",
       "prefix": "physics_layer3_d",
-      "header": "spark/ecs/components/physics/3d/PhysicsLayer3DComponent.hpp",
+      "header": "afire/ecs/components/physics/3d/PhysicsLayer3DComponent.hpp",
       "methods": [
         {
           "suffix": "get_is_trigger",
@@ -3142,7 +3142,7 @@
     {
       "class": "PhysicsMaterial2DComponent",
       "prefix": "physics_material2_d",
-      "header": "spark/ecs/components/physics/2d/PhysicsMaterial2DComponent.hpp",
+      "header": "afire/ecs/components/physics/2d/PhysicsMaterial2DComponent.hpp",
       "methods": [
         {
           "suffix": "get_dynamic_friction",
@@ -3165,7 +3165,7 @@
     {
       "class": "PhysicsMaterial3DComponent",
       "prefix": "physics_material3_d",
-      "header": "spark/ecs/components/physics/3d/PhysicsMaterial3DComponent.hpp",
+      "header": "afire/ecs/components/physics/3d/PhysicsMaterial3DComponent.hpp",
       "methods": [
         {
           "suffix": "get_dynamic_friction",
@@ -3196,7 +3196,7 @@
     {
       "class": "PickupComponent",
       "prefix": "pickup",
-      "header": "spark/ecs/components/gameplay/PickupComponent.hpp",
+      "header": "afire/ecs/components/gameplay/PickupComponent.hpp",
       "methods": [
         {
           "suffix": "get_auto_collect_on_trigger_enter",
@@ -3239,7 +3239,7 @@
     {
       "class": "PlayerInputComponent",
       "prefix": "player_input",
-      "header": "spark/ecs/components/input/PlayerInputComponent.hpp",
+      "header": "afire/ecs/components/input/PlayerInputComponent.hpp",
       "methods": [
         {
           "suffix": "get_action_axis1_d",
@@ -3274,7 +3274,7 @@
     {
       "class": "PointLight2DComponent",
       "prefix": "point_light2_d",
-      "header": "spark/ecs/components/lighting/PointLight2DComponent.hpp",
+      "header": "afire/ecs/components/lighting/PointLight2DComponent.hpp",
       "methods": [
         {
           "suffix": "get_color",
@@ -3349,7 +3349,7 @@
     {
       "class": "PointLightComponent",
       "prefix": "point_light",
-      "header": "spark/ecs/components/lighting/PointLightComponent.hpp",
+      "header": "afire/ecs/components/lighting/PointLightComponent.hpp",
       "methods": [
         {
           "suffix": "get_color",
@@ -3380,7 +3380,7 @@
     {
       "class": "PolygonCollider2DComponent",
       "prefix": "polygon_collider2_d",
-      "header": "spark/ecs/components/physics/2d/PolygonCollider2DComponent.hpp",
+      "header": "afire/ecs/components/physics/2d/PolygonCollider2DComponent.hpp",
       "methods": [
         {
           "suffix": "clear_vertices",
@@ -3407,7 +3407,7 @@
     {
       "class": "PostProcessVolumeComponent",
       "prefix": "post_process_volume",
-      "header": "spark/ecs/components/rendering/PostProcessVolumeComponent.hpp",
+      "header": "afire/ecs/components/rendering/PostProcessVolumeComponent.hpp",
       "methods": [
         {
           "suffix": "get_ambient_scale",
@@ -3470,7 +3470,7 @@
     {
       "class": "Projectile2DComponent",
       "prefix": "projectile2_d",
-      "header": "spark/ecs/components/physics/2d/Projectile2DComponent.hpp",
+      "header": "afire/ecs/components/physics/2d/Projectile2DComponent.hpp",
       "methods": [
         {
           "suffix": "deactivate",
@@ -3561,7 +3561,7 @@
     {
       "class": "RenderLayerComponent",
       "prefix": "render_layer",
-      "header": "spark/ecs/components/rendering/RenderLayerComponent.hpp",
+      "header": "afire/ecs/components/rendering/RenderLayerComponent.hpp",
       "methods": [
         {
           "suffix": "clear_explicit_order_in_layer",
@@ -3584,7 +3584,7 @@
     {
       "class": "Rigidbody2DComponent",
       "prefix": "rigidbody_2d",
-      "header": "spark/ecs/components/physics/2d/Rigidbody2DComponent.hpp",
+      "header": "afire/ecs/components/physics/2d/Rigidbody2DComponent.hpp",
       "methods": [
         {
           "suffix": "get_body_type",
@@ -3631,7 +3631,7 @@
     {
       "class": "Rigidbody3DComponent",
       "prefix": "rigidbody_3d",
-      "header": "spark/ecs/components/physics/3d/Rigidbody3DComponent.hpp",
+      "header": "afire/ecs/components/physics/3d/Rigidbody3DComponent.hpp",
       "methods": [
         {
           "suffix": "get_angular_damping",
@@ -3710,7 +3710,7 @@
     {
       "class": "RootMotionComponent",
       "prefix": "root_motion",
-      "header": "spark/ecs/components/animation/RootMotionComponent.hpp",
+      "header": "afire/ecs/components/animation/RootMotionComponent.hpp",
       "methods": [
         {
           "suffix": "get_animator_object",
@@ -3789,7 +3789,7 @@
     {
       "class": "Scene2DCompositeViewComponent",
       "prefix": "scene2_d_composite_view",
-      "header": "spark/ecs/components/rendering/Scene2DCompositeViewComponent.hpp",
+      "header": "afire/ecs/components/rendering/Scene2DCompositeViewComponent.hpp",
       "methods": [
         {
           "suffix": "get_feature",
@@ -3812,7 +3812,7 @@
     {
       "class": "SceneSpatialPolicyComponent",
       "prefix": "scene_spatial_policy",
-      "header": "spark/ecs/components/world/SceneSpatialPolicyComponent.hpp",
+      "header": "afire/ecs/components/world/SceneSpatialPolicyComponent.hpp",
       "methods": [
         {
           "suffix": "get_partition_kind",
@@ -3827,7 +3827,7 @@
     {
       "class": "ScreenShakeComponent",
       "prefix": "screen_shake",
-      "header": "spark/ecs/components/camera/ScreenShakeComponent.hpp",
+      "header": "afire/ecs/components/camera/ScreenShakeComponent.hpp",
       "methods": [
         {
           "suffix": "add_impulse",
@@ -3858,7 +3858,7 @@
     {
       "class": "SkeletonDebugDrawComponent",
       "prefix": "skeleton_debug_draw",
-      "header": "spark/ecs/components/animation/SkeletonDebugDrawComponent.hpp",
+      "header": "afire/ecs/components/animation/SkeletonDebugDrawComponent.hpp",
       "methods": [
         {
           "suffix": "get_bone_thickness",
@@ -3909,7 +3909,7 @@
     {
       "class": "SkinnedAnimationBudgetComponent",
       "prefix": "skinned_animation_budget",
-      "header": "spark/ecs/components/animation/SkinnedAnimationBudgetComponent.hpp",
+      "header": "afire/ecs/components/animation/SkinnedAnimationBudgetComponent.hpp",
       "methods": [
         {
           "suffix": "get_max_palette_updates_per_frame",
@@ -3948,7 +3948,7 @@
     {
       "class": "SkinnedMeshComponent",
       "prefix": "skinned_mesh",
-      "header": "spark/ecs/components/rendering/SkinnedMeshComponent.hpp",
+      "header": "afire/ecs/components/rendering/SkinnedMeshComponent.hpp",
       "methods": [
         {
           "suffix": "is_mesh_loaded",
@@ -3963,7 +3963,7 @@
     {
       "class": "SkyComponent",
       "prefix": "sky",
-      "header": "spark/ecs/components/rendering/SkyComponent.hpp",
+      "header": "afire/ecs/components/rendering/SkyComponent.hpp",
       "methods": [
         {
           "suffix": "get_sky_mode",
@@ -3990,7 +3990,7 @@
     {
       "class": "SortingGroupComponent",
       "prefix": "sorting_group",
-      "header": "spark/ecs/components/rendering/SortingGroupComponent.hpp",
+      "header": "afire/ecs/components/rendering/SortingGroupComponent.hpp",
       "methods": [
         {
           "suffix": "get_sorting_order",
@@ -4009,7 +4009,7 @@
     {
       "class": "SoundCueComponent",
       "prefix": "sound_cue",
-      "header": "spark/ecs/components/audio/SoundCueComponent.hpp",
+      "header": "afire/ecs/components/audio/SoundCueComponent.hpp",
       "methods": [
         {
           "suffix": "queue_bundled_clip",
@@ -4024,7 +4024,7 @@
     {
       "class": "SpawnPoint2DComponent",
       "prefix": "spawn_point2_d",
-      "header": "spark/ecs/components/world/SpawnPoint2DComponent.hpp",
+      "header": "afire/ecs/components/world/SpawnPoint2DComponent.hpp",
       "methods": [
         {
           "suffix": "get_facing_radians",
@@ -4059,7 +4059,7 @@
     {
       "class": "SpawnPointComponent",
       "prefix": "spawn_point",
-      "header": "spark/ecs/components/world/SpawnPointComponent.hpp",
+      "header": "afire/ecs/components/world/SpawnPointComponent.hpp",
       "methods": [
         {
           "suffix": "set_spawn_name",
@@ -4070,7 +4070,7 @@
     {
       "class": "SphereCollider3DComponent",
       "prefix": "sphere_collider3_d",
-      "header": "spark/ecs/components/physics/3d/SphereCollider3DComponent.hpp",
+      "header": "afire/ecs/components/physics/3d/SphereCollider3DComponent.hpp",
       "methods": [
         {
           "suffix": "get_is_trigger",
@@ -4109,7 +4109,7 @@
     {
       "class": "SpotLightComponent",
       "prefix": "spot_light",
-      "header": "spark/ecs/components/lighting/SpotLightComponent.hpp",
+      "header": "afire/ecs/components/lighting/SpotLightComponent.hpp",
       "methods": [
         {
           "suffix": "get_color",
@@ -4156,7 +4156,7 @@
     {
       "class": "SpringArm3DComponent",
       "prefix": "spring_arm3_d",
-      "header": "spark/ecs/components/camera/SpringArm3DComponent.hpp",
+      "header": "afire/ecs/components/camera/SpringArm3DComponent.hpp",
       "methods": [
         {
           "suffix": "get_arm_length",
@@ -4219,7 +4219,7 @@
     {
       "class": "SpringJoint3DComponent",
       "prefix": "spring_joint3_d",
-      "header": "spark/ecs/components/physics/3d/SpringJoint3DComponent.hpp",
+      "header": "afire/ecs/components/physics/3d/SpringJoint3DComponent.hpp",
       "methods": [
         {
           "suffix": "get_connected_body",
@@ -4258,7 +4258,7 @@
     {
       "class": "Sprite2DCharacterAnimFsmComponent",
       "prefix": "sprite_2d_fsm",
-      "header": "spark/ecs/components/animation/Sprite2DCharacterAnimFsmComponent.hpp",
+      "header": "afire/ecs/components/animation/Sprite2DCharacterAnimFsmComponent.hpp",
       "methods": [
         {
           "suffix": "request_attack",
@@ -4293,7 +4293,7 @@
     {
       "class": "SpriteAnimationEventReceiverComponent",
       "prefix": "sprite_animation_event_receiver",
-      "header": "spark/ecs/components/animation/SpriteAnimationEventReceiverComponent.hpp",
+      "header": "afire/ecs/components/animation/SpriteAnimationEventReceiverComponent.hpp",
       "methods": [
         {
           "suffix": "add_marker",
@@ -4308,7 +4308,7 @@
     {
       "class": "SpriteAnimationEventVfxComponent",
       "prefix": "sprite_animation_event_vfx",
-      "header": "spark/ecs/components/animation/SpriteAnimationEventVfxComponent.hpp",
+      "header": "afire/ecs/components/animation/SpriteAnimationEventVfxComponent.hpp",
       "methods": [
         {
           "suffix": "add_binding",
@@ -4331,7 +4331,7 @@
     {
       "class": "SpriteAnimatorComponent",
       "prefix": "sprite_animator",
-      "header": "spark/ecs/components/animation/SpriteAnimatorComponent.hpp",
+      "header": "afire/ecs/components/animation/SpriteAnimatorComponent.hpp",
       "methods": [
         {
           "suffix": "get_current_local_frame",
@@ -4346,7 +4346,7 @@
     {
       "class": "SpriteComponent",
       "prefix": "sprite",
-      "header": "spark/ecs/components/rendering/SpriteComponent.hpp",
+      "header": "afire/ecs/components/rendering/SpriteComponent.hpp",
       "methods": [
         {
           "suffix": "get_sort_order",
@@ -4357,7 +4357,7 @@
     {
       "class": "SpriteLighting2DComponent",
       "prefix": "sprite_lighting2_d",
-      "header": "spark/ecs/components/rendering/SpriteLighting2DComponent.hpp",
+      "header": "afire/ecs/components/rendering/SpriteLighting2DComponent.hpp",
       "methods": [
         {
           "suffix": "get_mode",
@@ -4380,7 +4380,7 @@
     {
       "class": "TerrainComponent",
       "prefix": "terrain",
-      "header": "spark/ecs/components/rendering/TerrainComponent.hpp",
+      "header": "afire/ecs/components/rendering/TerrainComponent.hpp",
       "methods": [
         {
           "suffix": "apply_height_brush_local",
@@ -4479,7 +4479,7 @@
     {
       "class": "TextOverlayComponent",
       "prefix": "text_overlay",
-      "header": "spark/ecs/components/rendering/TextOverlayComponent.hpp",
+      "header": "afire/ecs/components/rendering/TextOverlayComponent.hpp",
       "methods": [
         {
           "suffix": "get_alpha",
@@ -4510,7 +4510,7 @@
     {
       "class": "TilemapAutotileComponent",
       "prefix": "tilemap_autotile",
-      "header": "spark/ecs/components/tilemap/TilemapAutotileComponent.hpp",
+      "header": "afire/ecs/components/tilemap/TilemapAutotileComponent.hpp",
       "methods": [
         {
           "suffix": "clear_rebuild_request",
@@ -4537,7 +4537,7 @@
     {
       "class": "TilemapCollider2DComponent",
       "prefix": "tilemap_collider2_d",
-      "header": "spark/ecs/components/physics/2d/TilemapCollider2DComponent.hpp",
+      "header": "afire/ecs/components/physics/2d/TilemapCollider2DComponent.hpp",
       "methods": [
         {
           "suffix": "get_is_trigger",
@@ -4560,7 +4560,7 @@
     {
       "class": "TilemapComponent",
       "prefix": "tilemap",
-      "header": "spark/ecs/components/rendering/TilemapComponent.hpp",
+      "header": "afire/ecs/components/rendering/TilemapComponent.hpp",
       "methods": [
         {
           "suffix": "get_add_layer",
@@ -4615,7 +4615,7 @@
     {
       "class": "TilemapGameplayGridComponent",
       "prefix": "tilemap_gameplay_grid",
-      "header": "spark/ecs/components/tilemap/TilemapGameplayGridComponent.hpp",
+      "header": "afire/ecs/components/tilemap/TilemapGameplayGridComponent.hpp",
       "methods": [
         {
           "suffix": "get_auto_rebake",
@@ -4638,7 +4638,7 @@
     {
       "class": "TilemapMapSourceComponent",
       "prefix": "tilemap_map_source",
-      "header": "spark/ecs/components/tilemap/TilemapMapSourceComponent.hpp",
+      "header": "afire/ecs/components/tilemap/TilemapMapSourceComponent.hpp",
       "methods": [
         {
           "suffix": "get_hot_reload",
@@ -4665,8 +4665,8 @@
           "member": "SetPixelsPerWorldUnit"
         },
         {
-          "suffix": "set_spark_map_path",
-          "member": "SetSparkMapPath"
+          "suffix": "set_afire_map_path",
+          "member": "SetAfireMapPath"
         },
         {
           "suffix": "set_tmx_path",
@@ -4677,7 +4677,7 @@
     {
       "class": "TilemapObjectGizmoComponent",
       "prefix": "tilemap_object_gizmo",
-      "header": "spark/ecs/components/tilemap/TilemapObjectGizmoComponent.hpp",
+      "header": "afire/ecs/components/tilemap/TilemapObjectGizmoComponent.hpp",
       "methods": [
         {
           "suffix": "get_draw_gizmos",
@@ -4692,7 +4692,7 @@
     {
       "class": "TilemapObjectLayerComponent",
       "prefix": "tilemap_object_layer",
-      "header": "spark/ecs/components/tilemap/TilemapObjectLayerComponent.hpp",
+      "header": "afire/ecs/components/tilemap/TilemapObjectLayerComponent.hpp",
       "methods": [
         {
           "suffix": "clear_markers",
@@ -4719,7 +4719,7 @@
     {
       "class": "TilemapObjectSpawnComponent",
       "prefix": "tilemap_object_spawn",
-      "header": "spark/ecs/components/tilemap/TilemapObjectSpawnComponent.hpp",
+      "header": "afire/ecs/components/tilemap/TilemapObjectSpawnComponent.hpp",
       "methods": [
         {
           "suffix": "get_spawn_on_attach",
@@ -4734,7 +4734,7 @@
     {
       "class": "TilemapTileAnimatorComponent",
       "prefix": "tilemap_tile_animator",
-      "header": "spark/ecs/components/tilemap/TilemapTileAnimatorComponent.hpp",
+      "header": "afire/ecs/components/tilemap/TilemapTileAnimatorComponent.hpp",
       "methods": [
         {
           "suffix": "get_animation_time_seconds",
@@ -4761,7 +4761,7 @@
     {
       "class": "TimeOfDayDriverComponent",
       "prefix": "time_of_day_driver",
-      "header": "spark/ecs/components/world/TimeOfDayDriverComponent.hpp",
+      "header": "afire/ecs/components/world/TimeOfDayDriverComponent.hpp",
       "methods": [
         {
           "suffix": "get_day_length_seconds",
@@ -4808,7 +4808,7 @@
     {
       "class": "TriggerVolume2DComponent",
       "prefix": "trigger_volume2_d",
-      "header": "spark/ecs/components/physics/2d/TriggerVolume2DComponent.hpp",
+      "header": "afire/ecs/components/physics/2d/TriggerVolume2DComponent.hpp",
       "methods": [
         {
           "suffix": "get_half_extents",
@@ -4855,7 +4855,7 @@
     {
       "class": "TriggerVolume3DComponent",
       "prefix": "trigger_volume3_d",
-      "header": "spark/ecs/components/physics/3d/TriggerVolume3DComponent.hpp",
+      "header": "afire/ecs/components/physics/3d/TriggerVolume3DComponent.hpp",
       "methods": [
         {
           "suffix": "get_capsule_direction",
@@ -4926,7 +4926,7 @@
     {
       "class": "UiCanvasComponent",
       "prefix": "ui_canvas",
-      "header": "spark/ecs/components/ui/UiCanvasComponent.hpp",
+      "header": "afire/ecs/components/ui/UiCanvasComponent.hpp",
       "methods": [
         {
           "suffix": "clear_keyboard_focus",
@@ -4965,7 +4965,7 @@
     {
       "class": "VfxPlayerComponent",
       "prefix": "vfx_player",
-      "header": "spark/ecs/components/rendering/VfxPlayerComponent.hpp",
+      "header": "afire/ecs/components/rendering/VfxPlayerComponent.hpp",
       "methods": [
         {
           "suffix": "get_play_on_start",
@@ -5004,7 +5004,7 @@
     {
       "class": "WaterBodyComponent",
       "prefix": "water_body",
-      "header": "spark/ecs/components/water/WaterBodyComponent.hpp",
+      "header": "afire/ecs/components/water/WaterBodyComponent.hpp",
       "methods": [
         {
           "suffix": "clear_clipmap_camera_override",
@@ -5143,7 +5143,7 @@
     {
       "class": "WindEnvironmentComponent",
       "prefix": "wind_environment",
-      "header": "spark/ecs/components/foliage/WindEnvironmentComponent.hpp",
+      "header": "afire/ecs/components/foliage/WindEnvironmentComponent.hpp",
       "methods": [
         {
           "suffix": "get_base_speed",

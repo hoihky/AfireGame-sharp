@@ -1,7 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace Spark.Bindings.Generator;
+namespace Afire.Bindings.Generator;
 
 internal sealed class PrefixBinding
 {
@@ -9,7 +9,7 @@ internal sealed class PrefixBinding
     public string Class { get; set; } = "";
 
     [JsonPropertyName("namespace")]
-    public string Namespace { get; set; } = "Spark.Bindings.Components";
+    public string Namespace { get; set; } = "Afire.Bindings.Components";
 
     [JsonPropertyName("base")]
     public string Base { get; set; } = "GameComponentHandle";
@@ -36,12 +36,12 @@ internal sealed class ComponentBindingManifest
 
     public string? MatchPrefix(string functionName)
     {
-        if (!functionName.StartsWith("spark_", StringComparison.Ordinal))
+        if (!functionName.StartsWith("afire_", StringComparison.Ordinal))
         {
             return null;
         }
 
-        var rest = functionName["spark_".Length..];
+        var rest = functionName["afire_".Length..];
         var ordered = PrefixToClass.Keys.OrderByDescending(static k => k.Length);
         foreach (var prefix in ordered)
         {

@@ -1,20 +1,20 @@
 #!/usr/bin/env bash
-# Regenerates C# bindings from SparkInterop headers via ClangSharp.
-# Requires: Spark engine checkout at SPARK_ENGINE_ROOT, dotnet 8+.
+# Regenerates C# bindings from AfireInterop headers via ClangSharp.
+# Requires: Afire engine checkout at AFIRE_ENGINE_ROOT, dotnet 8+.
 set -euo pipefail
 
 SHARP_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-ENGINE_ROOT="${SPARK_ENGINE_ROOT:-${SHARP_ROOT}/../spark}"
-export SPARK_SHARP_ROOT="${SHARP_ROOT}"
-export SPARK_ENGINE_ROOT="${ENGINE_ROOT}"
+ENGINE_ROOT="${AFIRE_ENGINE_ROOT:-${SHARP_ROOT}/../afire}"
+export AFIRE_SHARP_ROOT="${SHARP_ROOT}"
+export AFIRE_ENGINE_ROOT="${ENGINE_ROOT}"
 
 CONFIG="${SHARP_ROOT}/scripting/bindings/bindings.config.json"
-GENERATOR="${SHARP_ROOT}/scripting/bindings/generator/Spark.Bindings.Generator.csproj"
-OUT="${SHARP_ROOT}/scripting/bindings/generated/Spark.Bindings"
+GENERATOR="${SHARP_ROOT}/scripting/bindings/generator/Afire.Bindings.Generator.csproj"
+OUT="${SHARP_ROOT}/scripting/bindings/generated/Afire.Bindings"
 
 cd "${SHARP_ROOT}"
 python3 "${SHARP_ROOT}/tools/validate_component_script_catalog.py"
-python3 "${SHARP_ROOT}/tools/spark_script_bindgen.py"
+python3 "${SHARP_ROOT}/tools/afire_script_bindgen.py"
 python3 "${SHARP_ROOT}/tools/generate_interop_manifest.py"
 dotnet tool restore >/dev/null
 export PATH="${PATH}:${HOME}/.dotnet/tools"

@@ -2,46 +2,46 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "spark-sharp: cmake configure (debug preset)",
+      "label": "afire-sharp: cmake configure (debug preset)",
       "type": "shell",
-      "command": "cmake --preset debug -DSPARK_ENGINE_ROOT=\"${input:sparkEngineRoot}\"",
+      "command": "cmake --preset debug -DAFIRE_ENGINE_ROOT=\"${input:afireEngineRoot}\"",
       "options": {
         "cwd": "${workspaceFolder}",
         "env": {
-          "SPARK_ENGINE_ROOT": "${input:sparkEngineRoot}"
+          "AFIRE_ENGINE_ROOT": "${input:afireEngineRoot}"
         }
       },
       "problemMatcher": []
     },
     {
-      "label": "spark-sharp: build SparkScriptHost",
+      "label": "afire-sharp: build AfireScriptHost",
       "type": "shell",
-      "command": "cmake --build ${workspaceFolder}/build --target SparkScriptHost -j",
-      "dependsOn": ["spark-sharp: cmake configure (debug preset)"],
+      "command": "cmake --build ${workspaceFolder}/cmake-build-debug --target AfireScriptHost -j",
+      "dependsOn": ["afire-sharp: cmake configure (debug preset)"],
       "problemMatcher": ["$gcc"]
     },
     {
-      "label": "spark-sharp: build HelloCsGame (Debug)",
+      "label": "afire-sharp: build HelloCsGame (Debug)",
       "type": "shell",
-      "command": "cmake --build ${workspaceFolder}/build --target SparkHelloCsGameDebug",
-      "dependsOn": ["spark-sharp: cmake configure (debug preset)"],
+      "command": "cmake --build ${workspaceFolder}/cmake-build-debug --target AfireHelloCsGameDebug",
+      "dependsOn": ["afire-sharp: cmake configure (debug preset)"],
       "problemMatcher": ["$msCompile"]
     },
     {
-      "label": "spark-sharp: build host + HelloCsGame (Debug)",
+      "label": "afire-sharp: build host + HelloCsGame (Debug)",
       "dependsOn": [
-        "spark-sharp: build SparkScriptHost",
-        "spark-sharp: build HelloCsGame (Debug)"
+        "afire-sharp: build AfireScriptHost",
+        "afire-sharp: build HelloCsGame (Debug)"
       ],
       "problemMatcher": []
     }
   ],
   "inputs": [
     {
-      "id": "sparkEngineRoot",
+      "id": "afireEngineRoot",
       "type": "promptString",
-      "description": "Spark C++ engine root (assets/)",
-      "default": "${workspaceFolder}/../spark"
+      "description": "Afire C++ engine root (assets/)",
+      "default": "${workspaceFolder}/../afire"
     }
   ]
 }

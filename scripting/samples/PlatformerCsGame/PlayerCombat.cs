@@ -1,7 +1,7 @@
 #nullable enable
 
-using Spark.Bindings;
-using Spark.Bindings.Components;
+using Afire.Bindings;
+using Afire.Bindings.Components;
 
 namespace PlatformerCsGame;
 

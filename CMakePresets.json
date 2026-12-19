@@ -8,29 +8,31 @@
   "configurePresets": [
     {
       "name": "debug",
-      "displayName": "Debug (SparkInterop + SparkScriptHost)",
-      "description": "Native Debug build with CoreCLR host; SPARK_ENGINE_ROOT defaults to ../spark",
-      "binaryDir": "${sourceDir}/build",
+      "displayName": "Debug (AfireInterop + AfireScriptHost)",
+      "description": "Default CLion profile: native Debug with CoreCLR host; AFIRE_ENGINE_ROOT defaults to ../afire",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/cmake-build-debug",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Debug",
-        "SPARK_SHARP_BUILD_SCRIPT_HOST": "ON",
-        "SPARK_ENGINE_ROOT": {
+        "AFIRE_SHARP_BUILD_SCRIPT_HOST": "ON",
+        "AFIRE_ENGINE_ROOT": {
           "type": "PATH",
-          "value": "${sourceDir}/../spark"
+          "value": "${sourceDir}/../afire"
         }
       }
     },
     {
       "name": "interop-only",
-      "displayName": "Debug (SparkInterop only)",
-      "description": "Shared interop library without SparkScriptHost",
-      "binaryDir": "${sourceDir}/build-interop",
+      "displayName": "Debug (AfireInterop only)",
+      "description": "Shared interop library without AfireScriptHost",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/cmake-build-interop",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Debug",
-        "SPARK_SHARP_BUILD_SCRIPT_HOST": "OFF",
-        "SPARK_ENGINE_ROOT": {
+        "AFIRE_SHARP_BUILD_SCRIPT_HOST": "OFF",
+        "AFIRE_ENGINE_ROOT": {
           "type": "PATH",
-          "value": "${sourceDir}/../spark"
+          "value": "${sourceDir}/../afire"
         }
       }
     }

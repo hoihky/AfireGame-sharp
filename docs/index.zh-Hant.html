@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SparkSharp — Spark 的 C# 繫結與腳本</title>
-  <meta name="description" content="SparkSharp 提供 SparkInterop、產生的 Spark.Bindings、Spark.Scripting 與 SparkScriptHost，在 Spark C++ 引擎上執行 .NET 8 託管遊戲（CoreCLR、穩定 C ABI）。">
+  <title>AfireSharp — Afire 的 C# 繫結與腳本</title>
+  <meta name="description" content="AfireSharp 提供 AfireInterop、產生的 Afire.Bindings、Afire.Scripting 與 AfireScriptHost，在 Afire C++ 引擎上執行 .NET 8 託管遊戲（CoreCLR、穩定 C ABI）。">
   <link rel="alternate" hreflang="en" href="index.html">
   <link rel="alternate" hreflang="zh-Hans" href="index.zh-Hans.html">
   <link rel="alternate" hreflang="zh-Hant" href="index.zh-Hant.html">
@@ -13,7 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.8/dist/mermaid.min.js"></script>
   <script>mermaid.initialize({ startOnLoad: true, theme: 'dark', securityLevel: 'loose' });</script>
-  <style id="spark-inline-theme">
+  <style id="afire-inline-theme">
 :root {
   --bg: #f8fafc;
   --bg-elevated: #ffffff;
@@ -304,14 +304,14 @@ a:hover { color: var(--accent-hover); text-decoration: underline; }
 <body>
   <div class="site">
     <header class="topbar">
-      <a href="index.html" class="brand">SparkSharp</a>
+      <a href="index.html" class="brand">AfireSharp</a>
       <nav class="topbar-nav" aria-label="主導覽">
         <a href="#overview">概覽</a>
         <a href="#architecture">架構</a>
         <a href="#quick-start">快速上手</a>
         <a href="#debugging">偵錯</a>
-        <a href="https://github.com/hoihky/spark" target="_blank" rel="noopener">Spark 引擎 ↗</a>
-        <a href="https://github.com/hoihky/spark-sharp" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/hoihky/afire" target="_blank" rel="noopener">Afire 引擎 ↗</a>
+        <a href="https://github.com/hoihky/afire-sharp" target="_blank" rel="noopener">GitHub</a>
       </nav>
       <div class="lang-switch" aria-label="Language">
           <a href="index.html" hreflang="en" lang="en">EN</a>
@@ -325,19 +325,19 @@ a:hover { color: var(--accent-hover); text-decoration: underline; }
         <section class="hero" id="top">
           <div class="hero-badge" aria-hidden="true">C#</div>
           <div class="hero-text">
-            <h1>SparkSharp</h1>
+            <h1>AfireSharp</h1>
             <p class="hero-tagline">
-              <strong>SparkSharp</strong> 是
-              <a href="https://github.com/hoihky/spark" target="_blank" rel="noopener">Spark</a> 的配套儲存庫：提供穩定的 <strong>C 互操作</strong>層（<code>SparkInterop</code>）、產生的
-              <strong>Spark.Bindings</strong>、<strong>Spark.Scripting</strong> 引導層，以及可選的
-              <strong>CoreCLR</strong> 宿主（<code>SparkScriptHost</code>），以 .NET 8 類別庫形式載入你的遊戲。
+              <strong>AfireSharp</strong> 是
+              <a href="https://github.com/hoihky/afire" target="_blank" rel="noopener">Afire</a> 的配套儲存庫：提供穩定的 <strong>C 互操作</strong>層（<code>AfireInterop</code>）、產生的
+              <strong>Afire.Bindings</strong>、<strong>Afire.Scripting</strong> 引導層，以及可選的
+              <strong>CoreCLR</strong> 宿主（<code>AfireScriptHost</code>），以 .NET 8 類別庫形式載入你的遊戲。
               C++ 引擎實作元件邏輯；可腳本化介面於
-              <code>scripting/bindings/component-script-catalog.json</code>（spark-sharp）中宣告。互操作、繫結與宿主皆在本儲存庫。
+              <code>scripting/bindings/component-script-catalog.json</code>（afire-sharp）中宣告。互操作、繫結與宿主皆在本儲存庫。
             </p>
             <div class="hero-links">
-              <a href="https://github.com/hoihky/spark-sharp" target="_blank" rel="noopener">GitHub 儲存庫 ↗</a>
+              <a href="https://github.com/hoihky/afire-sharp" target="_blank" rel="noopener">GitHub 儲存庫 ↗</a>
               <a href="#quick-start">快速上手</a>
-              <a href="https://github.com/hoihky/spark/tree/main/docs/index.html" target="_blank" rel="noopener">Spark 引擎文件 ↗</a>
+              <a href="https://github.com/hoihky/afire/tree/main/docs/index.html" target="_blank" rel="noopener">Afire 引擎文件 ↗</a>
               <a href="../README.md">README</a>
               <a href="PATHS_AND_PRIVACY.md">路徑与隱私</a>
             </div>
@@ -345,31 +345,35 @@ a:hover { color: var(--accent-hover); text-decoration: underline; }
         </section>
 
         <blockquote>
-          <strong>說明：</strong>本项目为实验性原型，在「氛围编程」辅助下持续迭代。功能可能不完整，建置脚本亦可能失效，仅供学习与兴趣交流。
+          <strong>說明：</strong>本專案為實驗性原型，在「氛圍編程」輔助下持續迭代。功能可能不完整，建置腳本亦可能失效，僅供學習與興趣交流。
+        </blockquote>
+        <blockquote>
+          <strong>更名說明（2026 年 12 月 19 日）：</strong>引擎已由 <strong>Spark</strong> 更名為
+          <strong>Afire</strong>。本儲存庫原為 <code>spark-sharp</code>，現為 <code>afire-sharp</code>。
         </blockquote>
 
         <section id="overview">
           <h2 class="section-title">概覽</h2>
           <p>
-            在本技术栈中，托管游戏<strong>并非</strong>独立可执行文件：你交付 <code>YourGame.dll</code> 与 <code>runtimeconfig.json</code>，原生 <code>SparkScriptHost</code> 通过 <strong>hostfxr</strong> 加载 CoreCLR，调用 <code>GameEntry.Initialize</code>，并注册 <code>Spark.Scripting</code> 回调，驱动与 C++ 项目相同的 <code>IGame</code> 循环。元件 API 由目錄与 <code>SparkInterop.h</code> 经 ClangSharp 与 <code>ComponentMirrorCodegen</code> 鏡像產生。
+            在本技术栈中，托管游戏<strong>并非</strong>独立可执行文件：你交付 <code>YourGame.dll</code> 与 <code>runtimeconfig.json</code>，原生 <code>AfireScriptHost</code> 通过 <strong>hostfxr</strong> 加载 CoreCLR，调用 <code>GameEntry.Initialize</code>，并注册 <code>Afire.Scripting</code> 回调，驱动与 C++ 项目相同的 <code>IGame</code> 循环。元件 API 由目錄与 <code>AfireInterop.h</code> 经 ClangSharp 与 <code>ComponentMirrorCodegen</code> 鏡像產生。
           </p>
 
           <div class="pillar-grid">
             <article class="pillar-card">
               <h3>稳定 C ABI</h3>
-              <p><code>SparkInterop</code> 导出由 SparkEngine 与 SparkGameplay 类型支撑的 <code>spark_*</code> 函数。</p>
+              <p><code>AfireInterop</code> 导出由 AfireEngine 与 AfireGameplay 类型支撑的 <code>afire_*</code> 函数。</p>
             </article>
             <article class="pillar-card">
               <h3>產生式繫結</h3>
-              <p><code>Spark.Bindings</code>：P/Invoke、<code>FromInterop</code> 元件鏡像与 <code>GameObject</code> 存取器。</p>
+              <p><code>Afire.Bindings</code>：P/Invoke、<code>FromInterop</code> 元件鏡像与 <code>GameObject</code> 存取器。</p>
             </article>
             <article class="pillar-card">
               <h3>輕量 SDK</h3>
-              <p><code>Spark.Scripting</code>：<code>ScriptHostEntry</code>、<code>GameBootstrap</code> 与 <code>SparkGame</code> 基类。</p>
+              <p><code>Afire.Scripting</code>：<code>ScriptHostEntry</code>、<code>GameBootstrap</code> 与 <code>AfireGame</code> 基类。</p>
             </article>
             <article class="pillar-card">
               <h3>同級引擎儲存庫</h3>
-              <p>通过 <code>SPARK_ENGINE_ROOT</code> 指向 Spark C++ 检出目錄（資源、標頭檔、CMake 目標）。</p>
+              <p>通过 <code>AFIRE_ENGINE_ROOT</code> 指向 Afire C++ 检出目錄（資源、標頭檔、CMake 目標）。</p>
             </article>
           </div>
 
@@ -391,17 +395,17 @@ a:hover { color: var(--accent-hover); text-decoration: underline; }
             <pre class="mermaid">
 flowchart LR
   subgraph native [Native C++]
-    Host[SparkScriptHost]
-    Engine[SparkEngine]
-    Interop[SparkInterop]
+    Host[AfireScriptHost]
+    Engine[AfireEngine]
+    Interop[AfireInterop]
     Host --> Engine
     Host --> Interop
     Engine --> Interop
   end
   subgraph managed [.NET 8]
     Entry[GameEntry.Initialize]
-    Game[YourGame : SparkGame]
-    Bindings[Spark.Bindings]
+    Game[YourGame : AfireGame]
+    Bindings[Afire.Bindings]
     Entry --> Game
     Game --> Bindings
   end
@@ -416,13 +420,13 @@ flowchart LR
               <tr><th>路徑</th><th>職責</th></tr>
             </thead>
             <tbody>
-              <tr><td><code>native/</code></td><td><code>SparkInterop</code> 源码与公开 C ABI 標頭檔。</td></tr>
-              <tr><td><code>scripting/bindings/</code></td><td>目錄（<code>component-script-catalog.json</code>）、產生器与 <code>Spark.Bindings</code> 输出。</td></tr>
-              <tr><td><code>scripting/Spark.Scripting/</code></td><td>托管引導层与 <code>SparkGame</code> 辅助类型。</td></tr>
-              <tr><td><code>scripting/samples/HelloCsGame/</code></td><td>供 <code>SparkScriptHost</code> 加载的参考游戏 DLL。</td></tr>
+              <tr><td><code>native/</code></td><td><code>AfireInterop</code> 源码与公开 C ABI 標頭檔。</td></tr>
+              <tr><td><code>scripting/bindings/</code></td><td>目錄（<code>component-script-catalog.json</code>）、產生器与 <code>Afire.Bindings</code> 输出。</td></tr>
+              <tr><td><code>scripting/Afire.Scripting/</code></td><td>托管引導层与 <code>AfireGame</code> 辅助类型。</td></tr>
+              <tr><td><code>scripting/samples/HelloCsGame/</code></td><td>供 <code>AfireScriptHost</code> 加载的参考游戏 DLL。</td></tr>
               <tr><td><code>scripting/samples/PlatformerCsGame/</code></td><td>横版平台类参考示例。</td></tr>
-              <tr><td><em>同級</em> <code>spark-template/C#/</code></td><td>完整 shell 演示目錄与 Kenney ARPG（可运行游戏）。</td></tr>
-              <tr><td><code>tools/</code></td><td>Bindgen、C# 注册表、<code>run-spark-script-host.sh</code>、CLion 启动器。</td></tr>
+              <tr><td><em>同級</em> <code>afire-template/C#/</code></td><td>完整 shell 演示目錄与 Kenney ARPG（可运行游戏）。</td></tr>
+              <tr><td><code>tools/</code></td><td>Bindgen、C# 注册表、<code>run-afire-script-host.sh</code>、CLion 启动器。</td></tr>
               <tr><td><code>CMakePresets.json</code></td><td><code>debug</code>（宿主 + 互操作）与 <code>interop-only</code>。</td></tr>
             </tbody>
           </table>
@@ -433,38 +437,38 @@ flowchart LR
               <tr><th>目標</th><th>用途</th></tr>
             </thead>
             <tbody>
-              <tr><td><code>SparkInterop</code></td><td>共用库 — 面向 C# 的 C ABI。</td></tr>
-              <tr><td><code>SparkBindingsBuild</code></td><td>建置 <code>Spark.Bindings</code> 与 <code>Spark.Scripting</code>（Release）。</td></tr>
-              <tr><td><code>SparkHelloCsGameDebug</code></td><td>建置示例游戏（Debug）以便偵錯。</td></tr>
-              <tr><td><code>SparkScriptHost</code></td><td>原生可执行文件 + CoreCLR 桥接。</td></tr>
-              <tr><td><code>SparkRunHelloCsGameDebug</code></td><td>通过启动脚本建置并运行 HelloCsGame。</td></tr>
+              <tr><td><code>AfireInterop</code></td><td>共用库 — 面向 C# 的 C ABI。</td></tr>
+              <tr><td><code>AfireBindingsBuild</code></td><td>建置 <code>Afire.Bindings</code> 与 <code>Afire.Scripting</code>（Release）。</td></tr>
+              <tr><td><code>AfireHelloCsGameDebug</code></td><td>建置示例游戏（Debug）以便偵錯。</td></tr>
+              <tr><td><code>AfireScriptHost</code></td><td>原生可执行文件 + CoreCLR 桥接。</td></tr>
+              <tr><td><code>AfireRunHelloCsGameDebug</code></td><td>通过启动脚本建置并运行 HelloCsGame。</td></tr>
             </tbody>
           </table>
         </section>
 
         <section id="codegen">
           <h2 class="section-title">繫結流水线</h2>
-          <p>修改本儲存庫中的 <code>component-script-catalog.json</code>、引擎元件標頭檔或 <code>SparkInterop.h</code> 后请重新產生：</p>
-          <pre><code>export SPARK_ENGINE_ROOT=/path/to/spark
+          <p>修改本儲存庫中的 <code>component-script-catalog.json</code>、引擎元件標頭檔或 <code>AfireInterop.h</code> 后请重新產生：</p>
+          <pre><code>export AFIRE_ENGINE_ROOT=/path/to/afire
 ./tools/generate-csharp-bindings.sh</code></pre>
           <p>
-            Python 工具校驗目錄并產生 C thunk；ClangSharp 输出 <code>Native.g.cs</code>；鏡像代码產生器產出 <code>Components/FromInterop/*.g.cs</code>。完整流程见 <code>scripting/bindings/COMPONENT_SCRIPT_CATALOG.md</code> 与 Spark 引擎文件
-            <a href="https://github.com/hoihky/spark/blob/main/docs/COMPONENT_SCRIPT_CODEGEN.md" target="_blank" rel="noopener">元件脚本代码產生</a>（工具与输出路徑以 <strong>spark-sharp</strong> 为准）。
+            Python 工具校驗目錄并產生 C thunk；ClangSharp 输出 <code>Native.g.cs</code>；鏡像代码產生器產出 <code>Components/FromInterop/*.g.cs</code>。完整流程见 <code>scripting/bindings/COMPONENT_SCRIPT_CATALOG.md</code> 与 Afire 引擎文件
+            <a href="https://github.com/hoihky/afire/blob/main/docs/COMPONENT_SCRIPT_CODEGEN.md" target="_blank" rel="noopener">元件脚本代码產生</a>（工具与输出路徑以 <strong>afire-sharp</strong> 为准）。
           </p>
         </section>
 
         <section id="quick-start">
           <h2 class="section-title">快速上手</h2>
-          <p><strong>環境要求：</strong>CMake ≥ 3.28、C++23、Vulkan SDK（与 Spark 相同）、<a href="https://dotnet.microsoft.com/download">.NET 8 SDK</a>，以及同級 <strong>spark</strong> 检出或 <code>SPARK_ENGINE_ROOT</code>。</p>
+          <p><strong>環境要求：</strong>CMake ≥ 3.28、C++23、Vulkan SDK（与 Afire 相同）、<a href="https://dotnet.microsoft.com/download">.NET 8 SDK</a>，以及同級 <strong>afire</strong> 检出或 <code>AFIRE_ENGINE_ROOT</code>。</p>
           <pre><code>cmake --preset debug
-cmake --build build --target SparkInterop SparkScriptHost SparkHelloCsGameDebug
-cmake --build build --target SparkRunHelloCsGameDebug</code></pre>
+cmake --build cmake-build-debug --target AfireInterop AfireScriptHost AfireHelloCsGameDebug
+cmake --build cmake-build-debug --target AfireRunHelloCsGameDebug</code></pre>
           <p>
-            <code>SparkRunHelloCsGameDebug</code> 将工作目錄设为<strong>引擎</strong>儲存庫，以便解析 <code>assets/</code>。可用 <code>SPARK_ENGINE_ROOT</code> 覆盖。
+            <code>AfireRunHelloCsGameDebug</code> 将工作目錄设为<strong>引擎</strong>儲存庫，以便解析 <code>assets/</code>。可用 <code>AFIRE_ENGINE_ROOT</code> 覆盖。
           </p>
           <p>
-            <strong>背景音乐：</strong>使用 <code>IEngineContext.TrySetBackgroundMusic</code> / <code>ClearBackgroundMusic</code>（无托管 <code>SoundEngine</code>）。Spark 的 <code>Engine::Run</code> 会在 <code>OnAttach</code> 之前启动音频。完整演示见同級
-            <a href="https://github.com/hoihky/spark-template" target="_blank" rel="noopener">spark-template</a>
+            <strong>背景音乐：</strong>使用 <code>IEngineContext.TrySetBackgroundMusic</code> / <code>ClearBackgroundMusic</code>（无托管 <code>SoundEngine</code>）。Afire 的 <code>Engine::Run</code> 会在 <code>OnAttach</code> 之前启动音频。完整演示见同級
+            <a href="https://github.com/hoihky/afire-template" target="_blank" rel="noopener">afire-template</a>
             <code>C#/</code>（<code>DEMO_CATALOG.md</code>）。
           </p>
         </section>
@@ -472,7 +476,7 @@ cmake --build build --target SparkRunHelloCsGameDebug</code></pre>
         <section id="debugging">
           <h2 class="section-title">偵錯 C#</h2>
           <p>
-            在 CLion 或 VS Code（<code>.vscode/launch.json</code>）中使用 <strong>SparkScriptHost (HelloCsGame Debug)</strong>：原生 LLDB 附加宿主，再挂接 .NET 偵錯器于 <code>HelloGame.cs</code> 设断点。Shell 快捷方式：<code>tools/clion-run-hello-cs-game-debug.sh</code>。
+            在 CLion 或 VS Code（<code>.vscode/launch.json</code>）中使用 <strong>AfireScriptHost (HelloCsGame Debug)</strong>：原生 LLDB 附加宿主，再挂接 .NET 偵錯器于 <code>HelloGame.cs</code> 设断点。Shell 快捷方式：<code>tools/clion-run-hello-cs-game-debug.sh</code>。
           </p>
           <p>详情：<a href="../README.md">README</a> · <a href="../.run/README.md">CLion 运行配置</a>。</p>
         </section>
@@ -480,17 +484,17 @@ cmake --build build --target SparkRunHelloCsGameDebug</code></pre>
         <section id="license">
           <h2 class="section-title">授權</h2>
           <p>
-            SparkSharp 採用
+            AfireSharp 採用
             <a href="../LICENSE">MIT 授權條款</a>，並附帶
             <a href="https://commonsclause.com" target="_blank" rel="noopener">Commons Clause</a>
-            限制（與 Spark C++ 引擎條款一致）。
+            限制（與 Afire C++ 引擎條款一致）。
           </p>
         </section>
 
         <footer class="site-footer">
           <p>
-            <a href="https://github.com/hoihky/spark-sharp" target="_blank" rel="noopener">SparkSharp on GitHub</a>
-            · <a href="https://github.com/hoihky/spark" target="_blank" rel="noopener">Spark 引擎</a>
+            <a href="https://github.com/hoihky/afire-sharp" target="_blank" rel="noopener">AfireSharp on GitHub</a>
+            · <a href="https://github.com/hoihky/afire" target="_blank" rel="noopener">Afire 引擎</a>
             · <a href="https://hoihky.github.io/" target="_blank" rel="noopener">Hoi Kwan Yeung</a>
           </p>
         </footer>

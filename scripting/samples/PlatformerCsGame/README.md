@@ -1,6 +1,6 @@
 # PlatformerCsGame
 
-Playable C# port of SparkDemo **#6** (`Platformer2DDemo`). Level tables, physics, combat filters, and the frame order follow the C++ demo.
+Playable C# port of AfireDemo **#6** (`Platformer2DDemo`). Level tables, physics, combat filters, and the frame order follow the C++ demo.
 
 ## Feature checklist vs `Platformer2DDemo`
 
@@ -10,7 +10,7 @@ Playable C# port of SparkDemo **#6** (`Platformer2DDemo`). Level tables, physics
 | One-way platforms (indices 5, 11) | Yes | Yes |
 | Ice friction on platform 10 | Yes | Yes |
 | Lava damage zone on platform 9 | Yes | Hazard query vs player hurtbox |
-| Parallax sky, hills, mountains, clouds | Yes | Keys `spark/plat/bg_*` |
+| Parallax sky, hills, mountains, clouds | Yes | Keys `afire/plat/bg_*` |
 | Player move / jump / facing | Config | Same constants |
 | Sprite anim FSM (idle / move / attack / hurt) | Yes | Horizontal abs vel X |
 | Melee arc hitbox | Yes | Clip 2, weapon query vs enemy hurtbox |
@@ -18,7 +18,7 @@ Playable C# port of SparkDemo **#6** (`Platformer2DDemo`). Level tables, physics
 | Physics gravity −32 / max fall 46 | Yes | Yes |
 | 16 gems + auto-collect + pickup VFX | Yes | Yes |
 | 4 patrol enemies | Yes | `Config` spawn table, circle hurtbox r=0.68, 1 HP |
-| Player and enemy bullet pools | Yes | Additive blend, `spark/plat/player_bullet` and `enemy_bullet` |
+| Player and enemy bullet pools | Yes | Additive blend, `afire/plat/player_bullet` and `enemy_bullet` |
 | Enemy shots + lava hurt the player | Yes | Polled from `Health.Current` (no OnHit callback) |
 | Bullet and melee defeats | Yes | Polled from enemy `Health` |
 | Fall damage and fall respawn | Yes | Y &lt; −8, 5 damage |
@@ -61,13 +61,13 @@ hurt cooldown
 
 ## Build & run
 
-From **spark-sharp** (cwd for the host becomes the engine root automatically):
+From **afire-sharp** (cwd for the host becomes the engine root automatically):
 
 ```bash
-cmake --build build --target SparkScriptHost -j8
+cmake --build cmake-build-debug --target AfireScriptHost -j8
 dotnet build scripting/samples/PlatformerCsGame/PlatformerCsGame.csproj -c Debug
 
-./tools/run-spark-script-host.sh build Debug \
+./tools/run-afire-script-host.sh build Debug \
   scripting/samples/PlatformerCsGame/bin/Debug/net8.0/PlatformerCsGame.runtimeconfig.json \
   scripting/samples/PlatformerCsGame/bin/Debug/net8.0/PlatformerCsGame.dll
 ```

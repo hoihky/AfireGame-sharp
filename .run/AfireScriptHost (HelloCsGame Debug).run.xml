@@ -1,0 +1,13 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="true" name="AfireScriptHost (HelloCsGame Debug)" type="CMakeRunConfiguration" factoryName="Application" PROGRAM_PARAMS="$PROJECT_DIR$/scripting/samples/HelloCsGame/bin/Debug/net8.0/HelloCsGame.runtimeconfig.json $PROJECT_DIR$/scripting/samples/HelloCsGame/bin/Debug/net8.0/HelloCsGame.dll" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="true" PASS_PARENT_ENVS_2="true" PROJECT_NAME="AfireSharp" TARGET_NAME="AfireScriptHost" CONFIG_NAME="debug" RUN_TARGET_PROJECT_NAME="AfireSharp" RUN_TARGET_NAME="AfireScriptHost">
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/../afire" />
+    <envs>
+      <env name="AFIRE_ENGINE_ROOT" value="$PROJECT_DIR$/../afire" />
+      <env name="DYLD_LIBRARY_PATH" value="$PROJECT_DIR$/cmake-build-debug/native" />
+      <env name="LD_LIBRARY_PATH" value="$PROJECT_DIR$/cmake-build-debug/native" />
+    </envs>
+    <method v="2">
+      <option name="CMake.Build.Before.Run" value="true" />
+    </method>
+  </configuration>
+</component>

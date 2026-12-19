@@ -1,7 +1,7 @@
 #nullable enable
 
-using Spark.Bindings;
-using Spark.Bindings.Components;
+using Afire.Bindings;
+using Afire.Bindings.Components;
 
 namespace PlatformerCsGame;
 
@@ -243,7 +243,7 @@ internal sealed class EnemySquad
             hurt.SetMaskBits(Platformer2DConstants.AllLayersMask);
         }
 
-        _ = ego.AddRigidbody2D(SparkRigidbodyBodyType2D.SparkRigidbodyBodyType2D_Static, 0f);
+        _ = ego.AddRigidbody2D(AfireRigidbodyBodyType2D.AfireRigidbodyBodyType2D_Static, 0f);
         var health = ego.GetOrAddHealth();
         if (health is not null)
         {

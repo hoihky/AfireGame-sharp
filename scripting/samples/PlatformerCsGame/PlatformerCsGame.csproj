@@ -10,6 +10,6 @@
     <NoWarn>$(NoWarn);CA2255</NoWarn>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="../../Spark.Scripting/Spark.Scripting.csproj" />
+    <ProjectReference Include="../../Afire.Scripting/Afire.Scripting.csproj" />
   </ItemGroup>
 </Project>

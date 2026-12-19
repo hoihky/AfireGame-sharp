@@ -1,28 +1,28 @@
 {
-  "outputPath": "generated/Spark.Bindings",
-  "namespace": "Spark.Bindings",
-  "libraryName": "SparkInterop",
+  "outputPath": "generated/Afire.Bindings",
+  "namespace": "Afire.Bindings",
+  "libraryName": "AfireInterop",
   "headers": [
-    "../../native/include/spark/scripting/SparkInteropTypes.h",
-    "../../native/include/spark/scripting/SparkInterop.h"
+    "../../native/include/afire/scripting/AfireInteropTypes.h",
+    "../../native/include/afire/scripting/AfireInterop.h"
   ],
   "includeDirectories": [
     "../../native/include",
-    "../../../spark/include"
+    "../../../afire/include"
   ],
   "clangArgs": [
-    "-DSPARK_BINDINGS_GENERATION",
-    "-DSPARK_INTEROP_EXPORTS"
+    "-DAFIRE_BINDINGS_GENERATION",
+    "-DAFIRE_INTEROP_EXPORTS"
   ],
   "exclusions": [
-    "spark_script_host_run",
-    "SparkHostApi",
-    "SparkManagedGameCallbacks",
-    "SparkScriptEntryInitializeFn",
-    "SparkGameOnAttachFn",
-    "SparkGameOnDetachFn",
-    "SparkGameOnUpdateFn",
-    "SparkGameOnRenderFn"
+    "afire_script_host_run",
+    "AfireHostApi",
+    "AfireManagedGameCallbacks",
+    "AfireScriptEntryInitializeFn",
+    "AfireGameOnAttachFn",
+    "AfireGameOnDetachFn",
+    "AfireGameOnUpdateFn",
+    "AfireGameOnRenderFn"
   ],
   "compileCommands": null
 }

@@ -1,20 +1,20 @@
 # Locates nethost + hostfxr headers and libnethost from the installed .NET SDK host pack.
 
-function (spark_find_dotnet_host out_include_dir out_nethost_lib)
-    find_program(SPARK_DOTNET_EXECUTABLE dotnet)
-    if (NOT SPARK_DOTNET_EXECUTABLE)
+function (afire_find_dotnet_host out_include_dir out_nethost_lib)
+    find_program(AFIRE_DOTNET_EXECUTABLE dotnet)
+    if (NOT AFIRE_DOTNET_EXECUTABLE)
         message(FATAL_ERROR
-                "dotnet not found on PATH (required when SPARK_BUILD_SCRIPT_HOST=ON)")
+                "dotnet not found on PATH (required when AFIRE_BUILD_SCRIPT_HOST=ON)")
     endif ()
 
-    get_filename_component(_dotnet_root "${SPARK_DOTNET_EXECUTABLE}" DIRECTORY)
+    get_filename_component(_dotnet_root "${AFIRE_DOTNET_EXECUTABLE}" DIRECTORY)
     if (NOT EXISTS "${_dotnet_root}/packs")
         get_filename_component(_dotnet_root "${_dotnet_root}" DIRECTORY)
     endif ()
 
     if (NOT EXISTS "${_dotnet_root}/packs")
         message(FATAL_ERROR
-                "Could not find dotnet packs under ${_dotnet_root} (from ${SPARK_DOTNET_EXECUTABLE})")
+                "Could not find dotnet packs under ${_dotnet_root} (from ${AFIRE_DOTNET_EXECUTABLE})")
     endif ()
 
     if (APPLE)
@@ -94,6 +94,6 @@ function (spark_find_dotnet_host out_include_dir out_nethost_lib)
 
     set(${out_include_dir} "${_native_dir}" PARENT_SCOPE)
     set(${out_nethost_lib} "${_native_dir}/${_nethost_name}" PARENT_SCOPE)
-    set(SPARK_DOTNET_ROOT "${_dotnet_root}" PARENT_SCOPE)
-    message(STATUS "Spark scripting: nethost from ${_native_dir}")
+    set(AFIRE_DOTNET_ROOT "${_dotnet_root}" PARENT_SCOPE)
+    message(STATUS "Afire scripting: nethost from ${_native_dir}")
 endfunction ()

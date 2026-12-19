@@ -24,8 +24,11 @@ compile_commands.json
 **/project.nuget.cache
 **/*FileListAbsolute.txt
 
-# IDE (keep shared run configurations only)
+# IDE (keep CLion CMake profile + shared run configurations)
 .idea/*
+!.idea/cmake.xml
+!.idea/modules.xml
+!.idea/.name
 !.idea/runConfigurations/
 .vs/
 *.user

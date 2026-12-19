@@ -1,25 +1,25 @@
-# C# script API (spark-sharp)
+# C# script API (afire-sharp)
 
-This document maps the **Spark C++ engine API** to **Spark.Bindings** / **Spark.Scripting**, notes coverage gaps for demo ports, and describes the **object-oriented facet layout** (SOLID-friendly, minimal static surface).
+This document maps the **Afire C++ engine API** to **Afire.Bindings** / **Afire.Scripting**, notes coverage gaps for demo ports, and describes the **object-oriented facet layout** (SOLID-friendly, minimal static surface).
 
 ## Recommended entry points
 
 | C++ concept | C# type | Notes |
 |-------------|---------|--------|
-| `Spark::Game` | `Spark.Bindings.Game` / `Spark.Scripting.SparkGame` | Override lifecycle hooks |
-| `Spark::IEngineContext` | `IEngineContext` | Input, scene, window |
-| `Spark::Scene` | `Scene` | `GetWorld()` |
-| `Spark::GameWorld` | `GameWorld` | Use **facets** below (preferred; mirrors C++ `Entities()` / `Simulation()` / …) |
-| `Spark::WorldRendering` | `world.Rendering` | **Blessed** `SubmitLit` / `SubmitLitWithCamera` / `FillLit` |
-| `Spark::LitSceneSubmitOptions` | `LitSceneSubmitOptions` | Fluent `With*` helpers; `UseSceneFrustumCulling` for spatial cull |
-| `Spark::ScenePartitionKind` | `ScenePartitionKind` | On `SceneSpatialPolicyComponent.Partition` |
-| `Spark::AiSubsystem` | `WorldSimulation.RunAi` | Full frame via `AiSubsystem::RunFrame` in native |
-| `Spark::NavSubsystem` | `WorldSimulation.ProcessGridNav2D` | Explicit grid-nav pump when not using full `RunAi` |
-| `Spark::WorldGameplay` | `world.Gameplay` | `InteractPress` / `AfterPhysics2D` |
+| `Afire::Game` | `Afire.Bindings.Game` / `Afire.Scripting.AfireGame` | Override lifecycle hooks |
+| `Afire::IEngineContext` | `IEngineContext` | Input, scene, window |
+| `Afire::Scene` | `Scene` | `GetWorld()` |
+| `Afire::GameWorld` | `GameWorld` | Use **facets** below (preferred; mirrors C++ `Entities()` / `Simulation()` / …) |
+| `Afire::WorldRendering` | `world.Rendering` | **Blessed** `SubmitLit` / `SubmitLitWithCamera` / `FillLit` |
+| `Afire::LitSceneSubmitOptions` | `LitSceneSubmitOptions` | Fluent `With*` helpers; `UseSceneFrustumCulling` for spatial cull |
+| `Afire::ScenePartitionKind` | `ScenePartitionKind` | On `SceneSpatialPolicyComponent.Partition` |
+| `Afire::AiSubsystem` | `WorldSimulation.RunAi` | Full frame via `AiSubsystem::RunFrame` in native |
+| `Afire::NavSubsystem` | `WorldSimulation.ProcessGridNav2D` | Explicit grid-nav pump when not using full `RunAi` |
+| `Afire::WorldGameplay` | `world.Gameplay` | `InteractPress` / `AfterPhysics2D` |
 | `WorldSimulation::RunGameplaySlice` | `world.Simulation.RunGameplaySlice` | Call after `Physics.Simulate2D` |
-| `Spark::SoundSubsystem` | `WorldSimulation.ProcessAudio` | `SoundSubsystem::ProcessFrame` in native |
-| `Spark::GameObject` | `GameObject` | Hierarchy + `Add*` / `Get*` components |
-| Components | `Spark.Bindings.Components.*` | ~120+ FromInterop mirrors; `ComponentKind` has **142** values (incl. `Unknown`) |
+| `Afire::SoundSubsystem` | `WorldSimulation.ProcessAudio` | `SoundSubsystem::ProcessFrame` in native |
+| `Afire::GameObject` | `GameObject` | Hierarchy + `Add*` / `Get*` components |
+| Components | `Afire.Bindings.Components.*` | ~120+ FromInterop mirrors; `ComponentKind` has **142** values (incl. `Unknown`) |
 
 ### GameWorld facets (instance API)
 
@@ -44,8 +44,8 @@ world.Rendering.SubmitLit(context, viewProj, ...);
 world.RenderLayers.Register("Foreground", 100);
 world.Query.CollectWithTag("Pickup", buffer);
 world.Entities.Query.CollectFresh(pickups, GameObjectQueryFilter.WithTag("Pickup"));
-var all = world.Query.Query(GameObjectQueryFilter.WithComponent(SparkComponentKind.Mesh));
-world.Scenes.BeginLoadAsync("levels/hub.sparkscene");
+var all = world.Query.Query(GameObjectQueryFilter.WithComponent(AfireComponentKind.Mesh));
+world.Scenes.BeginLoadAsync("levels/hub.afirescene");
 world.Scenes.Pump();
 player.EmitSignal(SignalId.UserSignal(0));
 
@@ -69,7 +69,7 @@ listener.SetCallback((owner, id, payload) =>
 | `Query` | `WorldQuery`: `CollectWithTag`, `CollectWithComponent`, `Collect(filter, span)`, `Query(filter)`, `FindWithTag` / `FindByName` |
 | `Scenes` | `SceneManager` load/unload, spawn points, prefabs |
 
-`SparkGame` exposes the same facets as `protected` members (`Entities`, `Assets`, …).
+`AfireGame` exposes the same facets as `protected` members (`Entities`, `Assets`, …).
 
 ### Signals
 
@@ -83,13 +83,13 @@ listener.SetCallback((owner, id, payload) =>
 
 These remain for compatibility but are marked `[Obsolete]`:
 
-- `SparkMath.Mul` → `Matrix4.Multiply` / `operator *`
+- `AfireMath.Mul` → `Matrix4.Multiply` / `operator *`
 - `CollisionFilter2D.*` → `world.Physics.Layers.*`
 - `RenderLayer.*` → `world.RenderLayers.*`
 - `GameWorld.LoadGltf` / `LoadTexture` / `AssetCache` → `world.Assets.*`
 - `SceneSubmit.StandardLit` → `world.Rendering.SubmitLit` or `StandardLitSceneSubmit`
 
-## Reusable gameplay library (`Spark.Scripting.Gameplay`)
+## Reusable gameplay library (`Afire.Scripting.Gameplay`)
 
 | Type | Purpose |
 |------|---------|
@@ -100,20 +100,20 @@ These remain for compatibility but are marked `[Obsolete]`:
 
 ## Native interop added (non-component)
 
-Recent `SparkInterop` exports aligned with `GameWorld.hpp`:
+Recent `AfireInterop` exports aligned with `GameWorld.hpp`:
 
 - `FindGameObjectWithTag` (with `includeInactive`)
 - `FindGameObjectByName`
 - `SetParent` (world-level)
 - `DestroyGameObjectImmediate`
-- `Assets.Pump`, `Assets.IsGltfReady`, `Assets.IsSkinnedGltfReady`, `Assets.PendingLoadCount` (C ABI: `spark_world_pump_assets`, …)
+- `Assets.Pump`, `Assets.IsGltfReady`, `Assets.IsSkinnedGltfReady`, `Assets.PendingLoadCount` (C ABI: `afire_world_pump_assets`, …)
 - `QueryCollectByTag`
-- `spark_world_run_gameplay_slice` / `spark_world_gameplay_*` / `spark_world_process_grid_nav_2d`
+- `afire_world_run_gameplay_slice` / `afire_world_gameplay_*` / `afire_world_process_grid_nav_2d`
 
-Regenerate after editing `SparkInterop.h` / the catalog:
+Regenerate after editing `AfireInterop.h` / the catalog:
 
 ```bash
-SPARK_ENGINE_ROOT=../spark ./tools/generate-csharp-bindings.sh
+AFIRE_ENGINE_ROOT=../afire ./tools/generate-csharp-bindings.sh
 ```
 
 ## Milestone done bar (Platformer-scope C# API)
@@ -124,13 +124,13 @@ SPARK_ENGINE_ROOT=../spark ./tools/generate-csharp-bindings.sh
 | `Simulation.ProcessGridNav2D` | Explicit nav pump (also inside `RunAi`) |
 | Primary-demo catalog coverage | Platformer2D kinds present; `Pickup.ResetForRespawn` added |
 | Binding regen hygiene | ClangSharp + companion P/Invoke |
-| Reference sample | `scripting/samples/PlatformerCsGame` on `SparkScriptHost` |
+| Reference sample | `scripting/samples/PlatformerCsGame` on `AfireScriptHost` |
 
 ## Explicitly out of this milestone
 
 | Deferred | Status |
 |----------|--------|
-| SparkForge / editor / ImGui interop | C++ / docs only |
+| AfireForge / editor / ImGui interop | C++ / docs only |
 | `OnGltfReady`-style async callbacks | Keep `Assets.Pump` + `Is*Ready` |
 | Full 3D physics query parity | Beyond Platformer sample needs |
 | `GameFlowCoordinator` / save snapshot ABI | No C API yet |
@@ -148,7 +148,7 @@ SPARK_ENGINE_ROOT=../spark ./tools/generate-csharp-bindings.sh
 | **`Function<>` listeners** | inventory / contact handlers | Use **`SignalId`** |
 | **Subsystems as objects** | `PhysicsSubsystem` instance | Facet methods only |
 
-Component mirrors are the strongest layer (~118 types, ~1300+ `spark_*` symbols).
+Component mirrors are the strongest layer (~118 types, ~1300+ `afire_*` symbols).
 
 ## Lit scene submit (C++ refactor parity)
 
@@ -159,7 +159,7 @@ var opts = LitSceneSubmitOptions.Default3D
         new Vector3 { X = 1f, Y = 0.97f, Z = 0.9f },
         0.92f)
     .WithSceneFrustumCulling(true)
-    .WithSpriteSortMode(SparkSpriteSortMode.SparkSpriteSortMode_SortOrderThenWorldY);
+    .WithSpriteSortMode(AfireSpriteSortMode.AfireSpriteSortMode_SortOrderThenWorldY);
 
 // Spatial policy on a GameObject (Octree → native OctTree):
 worldObject.GetOrAddSceneSpatialPolicy()!.Partition = ScenePartitionKind.Octree;
@@ -170,23 +170,23 @@ world.Rendering.SubmitLitWithCamera(context, opts);
 world.Rendering.SubmitLit(context, viewProjection, cameraPos, opts);
 ```
 
-Engine doc: [LIT_RENDER_API](https://github.com/hoihky/spark/blob/main/docs/LIT_RENDER_API.md). `LitScene.Builder` and `SubmitStandardLit*` names remain for compatibility.
+Engine doc: [LIT_RENDER_API](https://github.com/hoihky/afire/blob/main/docs/LIT_RENDER_API.md). `LitScene.Builder` and `SubmitStandardLit*` names remain for compatibility.
 
 **`Vector3`:** generated bindings expose `X` / `Y` / `Z` properties only — use object initializers in options and lighting helpers, not a three-float constructor.
 
-**Paths / privacy:** set `SPARK_ENGINE_ROOT` to your engine checkout; run `./tools/check-paths-privacy.sh` before push ([PATHS_AND_PRIVACY.md](PATHS_AND_PRIVACY.md)). Engine factoring log: [SCENE_SUBMIT_AND_SPATIAL_REFACTOR](https://github.com/hoihky/spark/blob/main/docs/SCENE_SUBMIT_AND_SPATIAL_REFACTOR.md).
+**Paths / privacy:** set `AFIRE_ENGINE_ROOT` to your engine checkout; run `./tools/check-paths-privacy.sh` before push ([PATHS_AND_PRIVACY.md](PATHS_AND_PRIVACY.md)). Engine factoring log: [SCENE_SUBMIT_AND_SPATIAL_REFACTOR](https://github.com/hoihky/afire/blob/main/docs/SCENE_SUBMIT_AND_SPATIAL_REFACTOR.md).
 
 ## Porting checklist (C++ demo → C#)
 
-1. Rebuild **spark-sharp** `SparkInterop` + `Spark.Bindings` after pulling binding changes.
-2. Subclass `SparkGame`; use `World` facets in `OnAttach` / `OnUpdate` / `OnRender`.
+1. Rebuild **afire-sharp** `AfireInterop` + `Afire.Bindings` after pulling binding changes.
+2. Subclass `AfireGame`; use `World` facets in `OnAttach` / `OnUpdate` / `OnRender`.
 3. Map C++ `GameWorld::` calls to the matching facet (table above).
 4. Map components via `gameObject.GetOrAdd*` / generated properties.
-5. For shared camera/math, use `Spark.Scripting.Gameplay` instead of copying into the game project.
+5. For shared camera/math, use `Afire.Scripting.Gameplay` instead of copying into the game project.
 6. Run `binding-coverage.json` + `scan-cpp-component-api.py` when adding catalog entries for new component methods.
 
 ## See also
 
 - [Component script catalog](../scripting/bindings/COMPONENT_SCRIPT_CATALOG.md)
-- [Spark engine: bindings coverage](https://github.com/hoihky/spark/blob/main/docs/BINDINGS_COVERAGE.md) (audit gaps)
-- [SparkSharp docs site](index.html)
+- [Afire engine: bindings coverage](https://github.com/hoihky/afire/blob/main/docs/BINDINGS_COVERAGE.md) (audit gaps)
+- [AfireSharp docs site](index.html)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Scan *Component.hpp public methods and compare to spark_* interop (coverage report)."""
+"""Scan *Component.hpp public methods and compare to afire_* interop (coverage report)."""
 from __future__ import annotations
 
 import json
@@ -9,7 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from spark_sharp_paths import (  # noqa: E402
+from afire_sharp_paths import (  # noqa: E402
     BINDINGS_COVERAGE,
     ENGINE_COMPONENTS,
     INTEROP_GEN_H,
@@ -21,7 +21,7 @@ METHOD_RE = re.compile(
     re.MULTILINE,
 )
 
-SPARK_FN_RE = re.compile(r"\b(spark_[a-z0-9_]+)\s*\(", re.MULTILINE)
+AFIRE_FN_RE = re.compile(r"\b(afire_[a-z0-9_]+)\s*\(", re.MULTILINE)
 
 SKIP_METHODS = {
     "Kind",
@@ -59,7 +59,7 @@ def load_interop_functions() -> set[str]:
     text = INTEROP_H.read_text(encoding="utf-8", errors="ignore")
     if INTEROP_GEN_H.is_file():
         text += INTEROP_GEN_H.read_text(encoding="utf-8", errors="ignore")
-    return set(SPARK_FN_RE.findall(text))
+    return set(AFIRE_FN_RE.findall(text))
 
 
 def scan_headers() -> dict[str, list[str]]:
@@ -87,11 +87,11 @@ def main() -> int:
         "componentsWithPublicMethods": len(headers),
         "interopFunctionCount": len(interop_fns),
         "kindsWithoutInteropPrefix": [],
-        "notes": "Per-method coverage requires component-script-catalog.json + bindgen; kinds listed lack any spark_<prefix>_ symbol.",
+        "notes": "Per-method coverage requires component-script-catalog.json + bindgen; kinds listed lack any afire_<prefix>_ symbol.",
     }
     for kind, methods in sorted(headers.items()):
         prefix = pascal_to_prefix(kind)
-        has_any = any(fn.startswith(f"spark_{prefix}_") for fn in interop_fns)
+        has_any = any(fn.startswith(f"afire_{prefix}_") for fn in interop_fns)
         if not has_any:
             report["kindsWithoutInteropPrefix"].append(
                 {"kind": kind, "expectedPrefix": prefix, "methodCount": len(methods), "sampleMethods": methods[:10]}
@@ -101,7 +101,7 @@ def main() -> int:
     print(
         f"Wrote {BINDINGS_COVERAGE} "
         f"({len(report['kindsWithoutInteropPrefix'])} kinds without interop prefix, "
-        f"{report['interopFunctionCount']} spark_* functions)"
+        f"{report['interopFunctionCount']} afire_* functions)"
     )
     return 0
 

@@ -1,13 +1,13 @@
 #nullable enable
 
-using Spark.Bindings;
-using Spark.Bindings.Components;
-using Spark.Scripting;
+using Afire.Bindings;
+using Afire.Bindings.Components;
+using Afire.Scripting;
 
 namespace HelloCsGame;
 
-/// <summary>Minimal gameplay sample: transform + sound cue + optional game state (compile-checked against Spark.Bindings).</summary>
-public sealed class HelloGame : SparkGame
+/// <summary>Minimal gameplay sample: transform + sound cue + optional game state (compile-checked against Afire.Bindings).</summary>
+public sealed class HelloGame : AfireGame
 {
     private GameObject? _player;
 
@@ -24,7 +24,7 @@ public sealed class HelloGame : SparkGame
         _player.GetOrAddTransform().Translation = new Vector3 { X = 0f, Y = 2f, Z = 0f };
         _player.AddSoundCue();
         var state = _player.GetOrAddGameState();
-        state?.PushState(SparkGameFlowState.SparkGameFlowState_Playing);
+        state?.PushState(AfireGameFlowState.AfireGameFlowState_Playing);
     }
 
     public override void OnUpdate(FrameTiming timing, IEngineContext context)

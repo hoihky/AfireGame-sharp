@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SparkSharp — C# bindings &amp; scripting for Spark</title>
-  <meta name="description" content="SparkSharp provides SparkInterop, generated Spark.Bindings, Spark.Scripting, and SparkScriptHost for managed games on the Spark C++ engine (.NET 8, CoreCLR, stable C ABI).">
+  <title>AfireSharp — C# bindings &amp; scripting for Afire</title>
+  <meta name="description" content="AfireSharp provides AfireInterop, generated Afire.Bindings, Afire.Scripting, and AfireScriptHost for managed games on the Afire C++ engine (.NET 8, CoreCLR, stable C ABI).">
   <link rel="alternate" hreflang="en" href="index.html">
   <link rel="alternate" hreflang="zh-Hans" href="index.zh-Hans.html">
   <link rel="alternate" hreflang="zh-Hant" href="index.zh-Hant.html">
@@ -13,7 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.8/dist/mermaid.min.js"></script>
   <script>mermaid.initialize({ startOnLoad: true, theme: 'dark', securityLevel: 'loose' });</script>
-  <style id="spark-inline-theme">
+  <style id="afire-inline-theme">
 :root {
   --bg: #f8fafc;
   --bg-elevated: #ffffff;
@@ -304,14 +304,14 @@ a:hover { color: var(--accent-hover); text-decoration: underline; }
 <body>
   <div class="site">
     <header class="topbar">
-      <a href="index.html" class="brand">SparkSharp</a>
+      <a href="index.html" class="brand">AfireSharp</a>
       <nav class="topbar-nav" aria-label="Primary">
         <a href="#overview">Overview</a>
         <a href="#architecture">Architecture</a>
         <a href="#quick-start">Quick start</a>
         <a href="#debugging">Debugging</a>
-        <a href="https://github.com/hoihky/spark" target="_blank" rel="noopener">Spark engine ↗</a>
-        <a href="https://github.com/hoihky/spark-sharp" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/hoihky/afire" target="_blank" rel="noopener">Afire engine ↗</a>
+        <a href="https://github.com/hoihky/afire-sharp" target="_blank" rel="noopener">GitHub</a>
       </nav>
       <div class="lang-switch" aria-label="Language">
           <a href="index.html" hreflang="en" lang="en" aria-current="page">EN</a>
@@ -325,20 +325,20 @@ a:hover { color: var(--accent-hover); text-decoration: underline; }
         <section class="hero" id="top">
           <div class="hero-badge" aria-hidden="true">C#</div>
           <div class="hero-text">
-            <h1>SparkSharp</h1>
+            <h1>AfireSharp</h1>
             <p class="hero-tagline">
-              <strong>SparkSharp</strong> is the companion repository for
-              <a href="https://github.com/hoihky/spark" target="_blank" rel="noopener">Spark</a>:
-              a stable <strong>C interop</strong> layer (<code>SparkInterop</code>), generated
-              <strong>Spark.Bindings</strong>, the <strong>Spark.Scripting</strong> bootstrap, and an optional
-              <strong>CoreCLR</strong> host (<code>SparkScriptHost</code>) that loads your game as a .NET 8 class library.
+              <strong>AfireSharp</strong> is the companion repository for
+              <a href="https://github.com/hoihky/afire" target="_blank" rel="noopener">Afire</a>:
+              a stable <strong>C interop</strong> layer (<code>AfireInterop</code>), generated
+              <strong>Afire.Bindings</strong>, the <strong>Afire.Scripting</strong> bootstrap, and an optional
+              <strong>CoreCLR</strong> host (<code>AfireScriptHost</code>) that loads your game as a .NET 8 class library.
               The C++ engine implements components; scriptable surface is declared in
-              <code>scripting/bindings/component-script-catalog.json</code> (spark-sharp). Interop, bindings, and host live here.
+              <code>scripting/bindings/component-script-catalog.json</code> (afire-sharp). Interop, bindings, and host live here.
             </p>
             <div class="hero-links">
-              <a href="https://github.com/hoihky/spark-sharp" target="_blank" rel="noopener">GitHub repository ↗</a>
+              <a href="https://github.com/hoihky/afire-sharp" target="_blank" rel="noopener">GitHub repository ↗</a>
               <a href="#quick-start">Quick start</a>
-              <a href="https://github.com/hoihky/spark/tree/main/docs/index.html" target="_blank" rel="noopener">Spark engine docs ↗</a>
+              <a href="https://github.com/hoihky/afire/tree/main/docs/index.html" target="_blank" rel="noopener">Afire engine docs ↗</a>
               <a href="../README.md">README</a>
               <a href="PATHS_AND_PRIVACY.md">Paths &amp; privacy</a>
             </div>
@@ -350,34 +350,39 @@ a:hover { color: var(--accent-hover); text-decoration: underline; }
           &ldquo;vibe coding&rdquo;. Things will break. Features are currently missing, and the build scripts might not work at all.
           It is shared purely for educational or entertainment purposes.
         </blockquote>
+        <blockquote>
+          <strong>Name change (19 Dec 2026):</strong> The engine was renamed from <strong>Spark</strong> to
+          <strong>Afire</strong>. This repository was formerly <code>spark-sharp</code> and is now
+          <code>afire-sharp</code>.
+        </blockquote>
 
         <section id="overview">
           <h2 class="section-title">Overview</h2>
           <p>
             Managed games are <strong>not</strong> standalone executables in this stack: you ship a
             <code>YourGame.dll</code> plus <code>runtimeconfig.json</code>, and the native
-            <code>SparkScriptHost</code> loads CoreCLR via <strong>hostfxr</strong>, calls your
-            <code>GameEntry.Initialize</code>, and registers <code>Spark.Scripting</code> callbacks that drive the same
-            <code>IGame</code> loop as C++ titles.             Component APIs are mirrored from the catalog + <code>SparkInterop.h</code> via ClangSharp and
+            <code>AfireScriptHost</code> loads CoreCLR via <strong>hostfxr</strong>, calls your
+            <code>GameEntry.Initialize</code>, and registers <code>Afire.Scripting</code> callbacks that drive the same
+            <code>IGame</code> loop as C++ titles.             Component APIs are mirrored from the catalog + <code>AfireInterop.h</code> via ClangSharp and
             <code>ComponentMirrorCodegen</code>.
           </p>
 
           <div class="pillar-grid">
             <article class="pillar-card">
               <h3>Stable C ABI</h3>
-              <p><code>SparkInterop</code> exports <code>spark_*</code> functions backed by SparkEngine + SparkGameplay types.</p>
+              <p><code>AfireInterop</code> exports <code>afire_*</code> functions backed by AfireEngine + AfireGameplay types.</p>
             </article>
             <article class="pillar-card">
               <h3>Generated bindings</h3>
-              <p><code>Spark.Bindings</code> — P/Invoke, <code>FromInterop</code> component mirrors, <code>GameObject</code> accessors.</p>
+              <p><code>Afire.Bindings</code> — P/Invoke, <code>FromInterop</code> component mirrors, <code>GameObject</code> accessors.</p>
             </article>
             <article class="pillar-card">
               <h3>Thin SDK</h3>
-              <p><code>Spark.Scripting</code> — <code>ScriptHostEntry</code>, <code>GameBootstrap</code>, <code>SparkGame</code> base class.</p>
+              <p><code>Afire.Scripting</code> — <code>ScriptHostEntry</code>, <code>GameBootstrap</code>, <code>AfireGame</code> base class.</p>
             </article>
             <article class="pillar-card">
               <h3>Sibling engine</h3>
-              <p>Configure with <code>SPARK_ENGINE_ROOT</code> pointing at the Spark C++ checkout (assets, headers, CMake target).</p>
+              <p>Configure with <code>AFIRE_ENGINE_ROOT</code> pointing at the Afire C++ checkout (assets, headers, CMake target).</p>
             </article>
           </div>
 
@@ -399,17 +404,17 @@ a:hover { color: var(--accent-hover); text-decoration: underline; }
             <pre class="mermaid">
 flowchart LR
   subgraph native [Native C++]
-    Host[SparkScriptHost]
-    Engine[SparkEngine]
-    Interop[SparkInterop]
+    Host[AfireScriptHost]
+    Engine[AfireEngine]
+    Interop[AfireInterop]
     Host --> Engine
     Host --> Interop
     Engine --> Interop
   end
   subgraph managed [.NET 8]
     Entry[GameEntry.Initialize]
-    Game[YourGame : SparkGame]
-    Bindings[Spark.Bindings]
+    Game[YourGame : AfireGame]
+    Bindings[Afire.Bindings]
     Entry --> Game
     Game --> Bindings
   end
@@ -424,13 +429,13 @@ flowchart LR
               <tr><th>Path</th><th>Role</th></tr>
             </thead>
             <tbody>
-              <tr><td><code>native/</code></td><td><code>SparkInterop</code> sources and public C ABI headers.</td></tr>
-              <tr><td><code>scripting/bindings/</code></td><td>Catalog (<code>component-script-catalog.json</code>), generator, generated <code>Spark.Bindings</code>.</td></tr>
-              <tr><td><code>scripting/Spark.Scripting/</code></td><td>Managed bootstrap and <code>SparkGame</code> helpers.</td></tr>
-              <tr><td><code>scripting/samples/HelloCsGame/</code></td><td>Reference game DLL for <code>SparkScriptHost</code>.</td></tr>
+              <tr><td><code>native/</code></td><td><code>AfireInterop</code> sources and public C ABI headers.</td></tr>
+              <tr><td><code>scripting/bindings/</code></td><td>Catalog (<code>component-script-catalog.json</code>), generator, generated <code>Afire.Bindings</code>.</td></tr>
+              <tr><td><code>scripting/Afire.Scripting/</code></td><td>Managed bootstrap and <code>AfireGame</code> helpers.</td></tr>
+              <tr><td><code>scripting/samples/HelloCsGame/</code></td><td>Reference game DLL for <code>AfireScriptHost</code>.</td></tr>
               <tr><td><code>scripting/samples/PlatformerCsGame/</code></td><td>Platformer-scope reference sample.</td></tr>
-              <tr><td><em>sibling</em> <code>spark-template/C#/</code></td><td>Full shell-demo catalog + Kenney ARPG (consumer games).</td></tr>
-              <tr><td><code>tools/</code></td><td>Bindgen, C# registry, <code>run-spark-script-host.sh</code>, CLion launcher.</td></tr>
+              <tr><td><em>sibling</em> <code>afire-template/C#/</code></td><td>Full shell-demo catalog + Kenney ARPG (consumer games).</td></tr>
+              <tr><td><code>tools/</code></td><td>Bindgen, C# registry, <code>run-afire-script-host.sh</code>, CLion launcher.</td></tr>
               <tr><td><code>CMakePresets.json</code></td><td><code>debug</code> (host + interop) and <code>interop-only</code>.</td></tr>
             </tbody>
           </table>
@@ -441,44 +446,44 @@ flowchart LR
               <tr><th>Target</th><th>Purpose</th></tr>
             </thead>
             <tbody>
-              <tr><td><code>SparkInterop</code></td><td>Shared library — C ABI for C#.</td></tr>
-              <tr><td><code>SparkBindingsBuild</code></td><td>Build <code>Spark.Bindings</code> + <code>Spark.Scripting</code> (Release).</td></tr>
-              <tr><td><code>SparkHelloCsGameDebug</code></td><td>Build sample game (Debug) for debugging.</td></tr>
-              <tr><td><code>SparkScriptHost</code></td><td>Native executable + CoreCLR bridge.</td></tr>
-              <tr><td><code>SparkRunHelloCsGameDebug</code></td><td>Build and run HelloCsGame via launcher script.</td></tr>
+              <tr><td><code>AfireInterop</code></td><td>Shared library — C ABI for C#.</td></tr>
+              <tr><td><code>AfireBindingsBuild</code></td><td>Build <code>Afire.Bindings</code> + <code>Afire.Scripting</code> (Release).</td></tr>
+              <tr><td><code>AfireHelloCsGameDebug</code></td><td>Build sample game (Debug) for debugging.</td></tr>
+              <tr><td><code>AfireScriptHost</code></td><td>Native executable + CoreCLR bridge.</td></tr>
+              <tr><td><code>AfireRunHelloCsGameDebug</code></td><td>Build and run HelloCsGame via launcher script.</td></tr>
             </tbody>
           </table>
         </section>
 
         <section id="codegen">
           <h2 class="section-title">Bindings pipeline</h2>
-          <p>Regenerate after changing <code>component-script-catalog.json</code>, engine component headers, or <code>SparkInterop.h</code> in this repo:</p>
-          <pre><code>export SPARK_ENGINE_ROOT=/path/to/spark
+          <p>Regenerate after changing <code>component-script-catalog.json</code>, engine component headers, or <code>AfireInterop.h</code> in this repo:</p>
+          <pre><code>export AFIRE_ENGINE_ROOT=/path/to/afire
 ./tools/generate-csharp-bindings.sh</code></pre>
           <p>
             Python tools validate the catalog and emit C thunks; ClangSharp emits
             <code>Native.g.cs</code>; mirror codegen produces <code>Components/FromInterop/*.g.cs</code>.
-            See <code>scripting/bindings/COMPONENT_SCRIPT_CATALOG.md</code> and the Spark engine doc
-            <a href="https://github.com/hoihky/spark/blob/main/docs/COMPONENT_SCRIPT_CODEGEN.md" target="_blank" rel="noopener">Component script codegen</a>
-            for the full pipeline (paths refer to <strong>spark-sharp</strong> for tools and outputs).
+            See <code>scripting/bindings/COMPONENT_SCRIPT_CATALOG.md</code> and the Afire engine doc
+            <a href="https://github.com/hoihky/afire/blob/main/docs/COMPONENT_SCRIPT_CODEGEN.md" target="_blank" rel="noopener">Component script codegen</a>
+            for the full pipeline (paths refer to <strong>afire-sharp</strong> for tools and outputs).
           </p>
         </section>
 
         <section id="quick-start">
           <h2 class="section-title">Quick start</h2>
-          <p><strong>Requirements:</strong> CMake ≥ 3.28, C++23, Vulkan SDK (same as Spark), <a href="https://dotnet.microsoft.com/download">.NET 8 SDK</a>, sibling <strong>spark</strong> checkout or <code>SPARK_ENGINE_ROOT</code>.</p>
+          <p><strong>Requirements:</strong> CMake ≥ 3.28, C++23, Vulkan SDK (same as Afire), <a href="https://dotnet.microsoft.com/download">.NET 8 SDK</a>, sibling <strong>afire</strong> checkout or <code>AFIRE_ENGINE_ROOT</code>.</p>
           <pre><code>cmake --preset debug
-cmake --build build --target SparkInterop SparkScriptHost SparkHelloCsGameDebug
-cmake --build build --target SparkRunHelloCsGameDebug</code></pre>
+cmake --build cmake-build-debug --target AfireInterop AfireScriptHost AfireHelloCsGameDebug
+cmake --build cmake-build-debug --target AfireRunHelloCsGameDebug</code></pre>
           <p>
-            <code>SparkRunHelloCsGameDebug</code> sets working directory to the <strong>engine</strong> repo so
-            <code>assets/</code> resolve. Override with <code>SPARK_ENGINE_ROOT</code>.
+            <code>AfireRunHelloCsGameDebug</code> sets working directory to the <strong>engine</strong> repo so
+            <code>assets/</code> resolve. Override with <code>AFIRE_ENGINE_ROOT</code>.
           </p>
           <p>
             <strong>BGM:</strong> use <code>IEngineContext.TrySetBackgroundMusic</code> / <code>ClearBackgroundMusic</code>
-            (no managed <code>SoundEngine</code>). Spark <code>Engine::Run</code> starts audio before <code>OnAttach</code>.
+            (no managed <code>SoundEngine</code>). Afire <code>Engine::Run</code> starts audio before <code>OnAttach</code>.
             Full demos: sibling
-            <a href="https://github.com/hoihky/spark-template" target="_blank" rel="noopener">spark-template</a>
+            <a href="https://github.com/hoihky/afire-template" target="_blank" rel="noopener">afire-template</a>
             <code>C#/</code> (<code>DEMO_CATALOG.md</code>).
           </p>
         </section>
@@ -486,7 +491,7 @@ cmake --build build --target SparkRunHelloCsGameDebug</code></pre>
         <section id="debugging">
           <h2 class="section-title">Debugging C#</h2>
           <p>
-            Use <strong>SparkScriptHost (HelloCsGame Debug)</strong> in CLion or VS Code (<code>.vscode/launch.json</code>):
+            Use <strong>AfireScriptHost (HelloCsGame Debug)</strong> in CLion or VS Code (<code>.vscode/launch.json</code>):
             native LLDB on the host, then attach a .NET debugger for breakpoints in <code>HelloGame.cs</code>.
             Shell shortcut: <code>tools/clion-run-hello-cs-game-debug.sh</code>.
           </p>
@@ -496,17 +501,17 @@ cmake --build build --target SparkRunHelloCsGameDebug</code></pre>
         <section id="license">
           <h2 class="section-title">License</h2>
           <p>
-            SparkSharp is licensed under the
+            AfireSharp is licensed under the
             <a href="../LICENSE">MIT License</a> with the
             <a href="https://commonsclause.com" target="_blank" rel="noopener">Commons Clause</a>
-            restriction (same terms as the Spark C++ engine).
+            restriction (same terms as the Afire C++ engine).
           </p>
         </section>
 
         <footer class="site-footer">
           <p>
-            <a href="https://github.com/hoihky/spark-sharp" target="_blank" rel="noopener">SparkSharp on GitHub</a>
-            · <a href="https://github.com/hoihky/spark" target="_blank" rel="noopener">Spark engine</a>
+            <a href="https://github.com/hoihky/afire-sharp" target="_blank" rel="noopener">AfireSharp on GitHub</a>
+            · <a href="https://github.com/hoihky/afire" target="_blank" rel="noopener">Afire engine</a>
             · <a href="https://hoihky.github.io/" target="_blank" rel="noopener">Hoi Kwan Yeung</a>
           </p>
         </footer>

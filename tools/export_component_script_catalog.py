@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export component-script-catalog.json from legacy SPARK_SCRIPT_BIND markers in engine headers."""
+"""Export component-script-catalog.json from legacy AFIRE_SCRIPT_BIND markers in engine headers."""
 from __future__ import annotations
 
 import sys
@@ -7,13 +7,13 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-import spark_script_bindgen as bindgen  # noqa: E402
+import afire_script_bindgen as bindgen  # noqa: E402
 from component_script_catalog import (  # noqa: E402
     catalog_path,
     export_from_legacy_markers,
     write_catalog,
 )
-from spark_sharp_paths import ENGINE_ROOT, SHARP_ROOT  # noqa: E402
+from afire_sharp_paths import ENGINE_ROOT, SHARP_ROOT  # noqa: E402
 
 
 def main() -> int:

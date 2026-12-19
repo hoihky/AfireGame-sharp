@@ -10,7 +10,7 @@
     <option name="INTERPRETER_PATH" value="/bin/bash" />
     <option name="INTERPRETER_OPTIONS" value="" />
     <envs>
-      <env name="SPARK_ENGINE_ROOT" value="$PROJECT_DIR$/../spark" />
+      <env name="AFIRE_ENGINE_ROOT" value="$PROJECT_DIR$/../afire" />
     </envs>
     <method v="2" />
   </configuration>

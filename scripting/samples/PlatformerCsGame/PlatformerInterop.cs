@@ -1,15 +1,15 @@
 #nullable enable
 
 using System.Runtime.InteropServices;
-using Spark.Bindings;
-using Spark.Bindings.Components;
+using Afire.Bindings;
+using Afire.Bindings.Components;
 
 namespace PlatformerCsGame;
 
 /// <summary>
 /// Script-side helpers for platformer combat APIs that are not wrapped on the generated component types.
-/// The four <c>spark_projectile2_d_*</c> / hit-filter entry points live in <see cref="PlatformerNative"/>
-/// because <c>Spark.Bindings.Native</c> is compiled in another assembly and cannot be extended with <c>partial</c>.
+/// The four <c>afire_projectile2_d_*</c> / hit-filter entry points live in <see cref="PlatformerNative"/>
+/// because <c>Afire.Bindings.Native</c> is compiled in another assembly and cannot be extended with <c>partial</c>.
 /// </summary>
 internal static class PlatformerInterop
 {
@@ -22,14 +22,14 @@ internal static class PlatformerInterop
 
     /// <summary>
     /// Registers the demo textures once and reads <c>enemyAtlasColumns</c>.
-    /// The generated <c>SparkPlatformer2DAssetsInfo</c> stops before that field.
+    /// The generated <c>AfirePlatformer2DAssetsInfo</c> stops before that field.
     /// </summary>
     public static unsafe PlatformerTextureInfo RegisterDemoTextures(GameWorld world)
     {
         var info = default(PlatformerAssetsInfoNative);
-        var ok = Native.spark_world_register_platformer2d_demo_textures(
-            (SparkGameWorld*)world.Handle,
-            (SparkPlatformer2DAssetsInfo*)&info);
+        var ok = Native.afire_world_register_platformer2d_demo_textures(
+            (AfireGameWorld*)world.Handle,
+            (AfirePlatformer2DAssetsInfo*)&info);
         _ = info.UsingKenneyPlayerAtlas;
         _ = info.UsingKenneyGem;
         var playerColumns = info.PlayerAtlasColumns == 0 ? 5u : info.PlayerAtlasColumns;
@@ -58,11 +58,11 @@ internal static class PlatformerInterop
     {
         var pos = position.ToNative();
         var vel = velocity.ToNative();
-        PlatformerNative.spark_projectile2_d_activate(
-            (SparkGameComponent*)projectile.Handle,
+        PlatformerNative.afire_projectile2_d_activate(
+            (AfireGameComponent*)projectile.Handle,
             &pos,
             &vel,
-            instigator is null ? null : (SparkGameObject*)instigator.Handle);
+            instigator is null ? null : (AfireGameObject*)instigator.Handle);
     }
 
     public static void SetTargetFilter(this Projectile2DComponent projectile, in PhysicsQueryFilter2D filter)
@@ -70,8 +70,8 @@ internal static class PlatformerInterop
         unsafe
         {
             var native = ToNativeFilter(filter);
-            PlatformerNative.spark_projectile2_d_set_target_filter(
-                (SparkGameComponent*)projectile.Handle,
+            PlatformerNative.afire_projectile2_d_set_target_filter(
+                (AfireGameComponent*)projectile.Handle,
                 &native);
         }
     }
@@ -81,8 +81,8 @@ internal static class PlatformerInterop
         unsafe
         {
             var native = ToNativeFilter(filter);
-            PlatformerNative.spark_animation_hitbox2_d_set_query_filter(
-                (SparkGameComponent*)hitbox.Handle,
+            PlatformerNative.afire_animation_hitbox2_d_set_query_filter(
+                (AfireGameComponent*)hitbox.Handle,
                 &native);
         }
     }
@@ -92,8 +92,8 @@ internal static class PlatformerInterop
         unsafe
         {
             var native = ToNativeFilter(filter);
-            PlatformerNative.spark_damage_zone2_d_set_target_filter(
-                (SparkGameComponent*)zone.Handle,
+            PlatformerNative.afire_damage_zone2_d_set_target_filter(
+                (AfireGameComponent*)zone.Handle,
                 &native);
         }
     }
@@ -105,20 +105,20 @@ internal static class PlatformerInterop
         float framesPerSecond,
         bool loop)
     {
-        var clip = new SparkSpriteAnimationClip
+        var clip = new AfireSpriteAnimationClip
         {
             firstFrame = firstFrame,
             frameCount = frameCount,
             framesPerSecond = framesPerSecond,
             loop = loop ? 1 : 0,
         };
-        Native.spark_sprite_animator_add_clip((SparkGameComponent*)animator.Handle, &clip);
+        Native.afire_sprite_animator_add_clip((AfireGameComponent*)animator.Handle, &clip);
     }
 
     public static unsafe Vector4 ComputeUniformGridUv(uint columns, uint rows, uint frame)
     {
-        SparkVector4 uv;
-        Native.spark_sprite_animator_compute_uniform_grid_uv(
+        AfireVector4 uv;
+        Native.afire_sprite_animator_compute_uniform_grid_uv(
             columns == 0 ? 1u : columns,
             rows == 0 ? 1u : rows,
             frame,
@@ -133,10 +133,10 @@ internal static class PlatformerInterop
     }
 
     /// <summary>Z-axis rotation matching <c>Quaternion::FromAxisAngle(Vector3::UnitZ, radians)</c>.</summary>
-    public static SparkQuaternion QuaternionZ(float radians)
+    public static AfireQuaternion QuaternionZ(float radians)
     {
         var half = radians * 0.5f;
-        return new SparkQuaternion
+        return new AfireQuaternion
         {
             x = 0f,
             y = 0f,
@@ -145,14 +145,14 @@ internal static class PlatformerInterop
         };
     }
 
-    public static SparkQuaternion QuaternionIdentity => new() { w = 1f };
+    public static AfireQuaternion QuaternionIdentity => new() { w = 1f };
 
     public static unsafe float ApplyDamage(DamageableComponent damageable, float amount, GameObject? instigator)
     {
-        return Native.spark_damageable_get_apply_damage(
-            (SparkGameComponent*)damageable.Handle,
+        return Native.afire_damageable_get_apply_damage(
+            (AfireGameComponent*)damageable.Handle,
             amount,
-            instigator is null ? null : (SparkGameObject*)instigator.Handle);
+            instigator is null ? null : (AfireGameObject*)instigator.Handle);
     }
 
     public static void NormalizeOrDefault(
@@ -176,7 +176,7 @@ internal static class PlatformerInterop
         outY = dy * inv;
     }
 
-    private static SparkPhysicsQueryFilter2D ToNativeFilter(in PhysicsQueryFilter2D filter) => new()
+    private static AfirePhysicsQueryFilter2D ToNativeFilter(in PhysicsQueryFilter2D filter) => new()
     {
         queryCategoryBits = filter.QueryCategoryBits,
         queryMaskBits = filter.QueryMaskBits,
@@ -200,27 +200,27 @@ internal static class PlatformerInterop
 /// </summary>
 internal static unsafe partial class PlatformerNative
 {
-    private const string Lib = "SparkInterop";
+    private const string Lib = "AfireInterop";
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-    public static extern void spark_projectile2_d_activate(
-        SparkGameComponent* projectile,
-        SparkVector2* worldPosition,
-        SparkVector2* velocity,
-        SparkGameObject* instigator);
+    public static extern void afire_projectile2_d_activate(
+        AfireGameComponent* projectile,
+        AfireVector2* worldPosition,
+        AfireVector2* velocity,
+        AfireGameObject* instigator);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-    public static extern void spark_projectile2_d_set_target_filter(
-        SparkGameComponent* projectile,
-        SparkPhysicsQueryFilter2D* filter);
+    public static extern void afire_projectile2_d_set_target_filter(
+        AfireGameComponent* projectile,
+        AfirePhysicsQueryFilter2D* filter);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-    public static extern void spark_animation_hitbox2_d_set_query_filter(
-        SparkGameComponent* hitbox,
-        SparkPhysicsQueryFilter2D* filter);
+    public static extern void afire_animation_hitbox2_d_set_query_filter(
+        AfireGameComponent* hitbox,
+        AfirePhysicsQueryFilter2D* filter);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-    public static extern void spark_damage_zone2_d_set_target_filter(
-        SparkGameComponent* zone,
-        SparkPhysicsQueryFilter2D* filter);
+    public static extern void afire_damage_zone2_d_set_target_filter(
+        AfireGameComponent* zone,
+        AfirePhysicsQueryFilter2D* filter);
 }
