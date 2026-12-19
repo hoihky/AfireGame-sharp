@@ -19,7 +19,7 @@ This document maps the **Spark C++ engine API** to **Spark.Bindings** / **Spark.
 | `WorldSimulation::RunGameplaySlice` | `world.Simulation.RunGameplaySlice` | Call after `Physics.Simulate2D` |
 | `Spark::SoundSubsystem` | `WorldSimulation.ProcessAudio` | `SoundSubsystem::ProcessFrame` in native |
 | `Spark::GameObject` | `GameObject` | Hierarchy + `Add*` / `Get*` components |
-| Components | `Spark.Bindings.Components.*` | ~120 generated mirrors |
+| Components | `Spark.Bindings.Components.*` | ~120+ FromInterop mirrors; `ComponentKind` has **142** values (incl. `Unknown`) |
 
 ### GameWorld facets (instance API)
 

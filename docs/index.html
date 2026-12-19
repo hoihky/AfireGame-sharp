@@ -407,6 +407,8 @@ flowchart LR
               <tr><td><code>scripting/bindings/</code></td><td>Catalog (<code>component-script-catalog.json</code>), generator, generated <code>Spark.Bindings</code>.</td></tr>
               <tr><td><code>scripting/Spark.Scripting/</code></td><td>Managed bootstrap and <code>SparkGame</code> helpers.</td></tr>
               <tr><td><code>scripting/samples/HelloCsGame/</code></td><td>Reference game DLL for <code>SparkScriptHost</code>.</td></tr>
+              <tr><td><code>scripting/samples/PlatformerCsGame/</code></td><td>Platformer-scope reference sample.</td></tr>
+              <tr><td><em>sibling</em> <code>spark-template/C#/</code></td><td>Full shell-demo catalog + Kenney ARPG (consumer games).</td></tr>
               <tr><td><code>tools/</code></td><td>Bindgen, C# registry, <code>run-spark-script-host.sh</code>, CLion launcher.</td></tr>
               <tr><td><code>CMakePresets.json</code></td><td><code>debug</code> (host + interop) and <code>interop-only</code>.</td></tr>
             </tbody>
@@ -450,6 +452,13 @@ cmake --build build --target SparkRunHelloCsGameDebug</code></pre>
           <p>
             <code>SparkRunHelloCsGameDebug</code> sets working directory to the <strong>engine</strong> repo so
             <code>assets/</code> resolve. Override with <code>SPARK_ENGINE_ROOT</code>.
+          </p>
+          <p>
+            <strong>BGM:</strong> use <code>IEngineContext.TrySetBackgroundMusic</code> / <code>ClearBackgroundMusic</code>
+            (no managed <code>SoundEngine</code>). Spark <code>Engine::Run</code> starts audio before <code>OnAttach</code>.
+            Full demos: sibling
+            <a href="https://github.com/hoihky/spark-template" target="_blank" rel="noopener">spark-template</a>
+            <code>C#/</code> (<code>DEMO_CATALOG.md</code>).
           </p>
         </section>
 

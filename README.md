@@ -40,12 +40,16 @@ cmake --preset interop-only
 cmake --build build-interop --target SparkInterop
 ```
 
-## Samples
+## Samples (this repo)
 
 | Sample | Role |
 |--------|------|
 | `scripting/samples/HelloCsGame` | Minimal attach + sound |
 | `scripting/samples/PlatformerCsGame` | Platformer-scope reference (physics → gameplay slice → interact → lit submit) |
+
+Full shell-demo ports and the Kenney ARPG live in sibling **[spark-template](https://github.com/hoihky/spark-template)** `C#/` (catalog: `C#/DEMO_CATALOG.md`). Those games are class libraries loaded by **SparkScriptHost** — same entry pattern as HelloCsGame (`GameBootstrap.Factory` + `GameEntry.Initialize`).
+
+**Audio:** use `IEngineContext.TrySetBackgroundMusic` / `ClearBackgroundMusic` (no managed `SoundEngine`). BGM requires native `SoundEngine::Startup` before `OnAttach` (Spark `Engine::Run` order). **Arcade atlases:** interop exposes `register_*` texture helpers used by template demos.
 
 ## Run HelloCsGame
 
