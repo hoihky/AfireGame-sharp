@@ -4,7 +4,7 @@
 
 # AfireSharp
 
-C# scripting and interop for the [Afire](https://github.com/hoihky/afire) C++ engine.
+C# scripting and interop for the [Afire](https://github.com/hoihky/AfireGame) C++ engine.
 
 This repository owns:
 
@@ -51,7 +51,7 @@ cmake --build cmake-build-interop --target AfireInterop
 | `scripting/samples/HelloCsGame` | Minimal attach + sound |
 | `scripting/samples/PlatformerCsGame` | Platformer-scope reference (physics → gameplay slice → interact → lit submit) |
 
-Full shell-demo ports and the Kenney ARPG live in sibling **[afire-template](https://github.com/hoihky/afire-template)** `C#/` (catalog: `C#/DEMO_CATALOG.md`). Those games are class libraries loaded by **AfireScriptHost** — same entry pattern as HelloCsGame (`GameBootstrap.Factory` + `GameEntry.Initialize`).
+Full shell-demo ports and the Kenney ARPG live in sibling **[afire-template](https://github.com/hoihky/AfireGame-template)** `C#/` (catalog: `C#/DEMO_CATALOG.md`). Those games are class libraries loaded by **AfireScriptHost** — same entry pattern as HelloCsGame (`GameBootstrap.Factory` + `GameEntry.Initialize`).
 
 **Audio:** use `IEngineContext.TrySetBackgroundMusic` / `ClearBackgroundMusic` (no managed `SoundEngine`). BGM requires native `SoundEngine::Startup` before `OnAttach` (Afire `Engine::Run` order). **Arcade atlases:** interop exposes `register_*` texture helpers used by template demos.
 

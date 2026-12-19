@@ -310,8 +310,8 @@ a:hover { color: var(--accent-hover); text-decoration: underline; }
         <a href="#architecture">架構</a>
         <a href="#quick-start">快速上手</a>
         <a href="#debugging">偵錯</a>
-        <a href="https://github.com/hoihky/afire" target="_blank" rel="noopener">Afire 引擎 ↗</a>
-        <a href="https://github.com/hoihky/afire-sharp" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/hoihky/AfireGame" target="_blank" rel="noopener">Afire 引擎 ↗</a>
+        <a href="https://github.com/hoihky/AfireGame-sharp" target="_blank" rel="noopener">GitHub</a>
       </nav>
       <div class="lang-switch" aria-label="Language">
           <a href="index.html" hreflang="en" lang="en">EN</a>
@@ -328,16 +328,16 @@ a:hover { color: var(--accent-hover); text-decoration: underline; }
             <h1>AfireSharp</h1>
             <p class="hero-tagline">
               <strong>AfireSharp</strong> 是
-              <a href="https://github.com/hoihky/afire" target="_blank" rel="noopener">Afire</a> 的配套儲存庫：提供穩定的 <strong>C 互操作</strong>層（<code>AfireInterop</code>）、產生的
+              <a href="https://github.com/hoihky/AfireGame" target="_blank" rel="noopener">Afire</a> 的配套儲存庫：提供穩定的 <strong>C 互操作</strong>層（<code>AfireInterop</code>）、產生的
               <strong>Afire.Bindings</strong>、<strong>Afire.Scripting</strong> 引導層，以及可選的
               <strong>CoreCLR</strong> 宿主（<code>AfireScriptHost</code>），以 .NET 8 類別庫形式載入你的遊戲。
               C++ 引擎實作元件邏輯；可腳本化介面於
               <code>scripting/bindings/component-script-catalog.json</code>（afire-sharp）中宣告。互操作、繫結與宿主皆在本儲存庫。
             </p>
             <div class="hero-links">
-              <a href="https://github.com/hoihky/afire-sharp" target="_blank" rel="noopener">GitHub 儲存庫 ↗</a>
+              <a href="https://github.com/hoihky/AfireGame-sharp" target="_blank" rel="noopener">GitHub 儲存庫 ↗</a>
               <a href="#quick-start">快速上手</a>
-              <a href="https://github.com/hoihky/afire/tree/main/docs/index.html" target="_blank" rel="noopener">Afire 引擎文件 ↗</a>
+              <a href="https://github.com/hoihky/AfireGame/tree/main/docs/index.html" target="_blank" rel="noopener">Afire 引擎文件 ↗</a>
               <a href="../README.md">README</a>
               <a href="PATHS_AND_PRIVACY.md">路徑与隱私</a>
             </div>
@@ -453,7 +453,7 @@ flowchart LR
 ./tools/generate-csharp-bindings.sh</code></pre>
           <p>
             Python 工具校驗目錄并產生 C thunk；ClangSharp 输出 <code>Native.g.cs</code>；鏡像代码產生器產出 <code>Components/FromInterop/*.g.cs</code>。完整流程见 <code>scripting/bindings/COMPONENT_SCRIPT_CATALOG.md</code> 与 Afire 引擎文件
-            <a href="https://github.com/hoihky/afire/blob/main/docs/COMPONENT_SCRIPT_CODEGEN.md" target="_blank" rel="noopener">元件脚本代码產生</a>（工具与输出路徑以 <strong>afire-sharp</strong> 为准）。
+            <a href="https://github.com/hoihky/AfireGame/blob/main/docs/COMPONENT_SCRIPT_CODEGEN.md" target="_blank" rel="noopener">元件脚本代码產生</a>（工具与输出路徑以 <strong>afire-sharp</strong> 为准）。
           </p>
         </section>
 
@@ -468,7 +468,7 @@ cmake --build cmake-build-debug --target AfireRunHelloCsGameDebug</code></pre>
           </p>
           <p>
             <strong>背景音乐：</strong>使用 <code>IEngineContext.TrySetBackgroundMusic</code> / <code>ClearBackgroundMusic</code>（无托管 <code>SoundEngine</code>）。Afire 的 <code>Engine::Run</code> 会在 <code>OnAttach</code> 之前启动音频。完整演示见同級
-            <a href="https://github.com/hoihky/afire-template" target="_blank" rel="noopener">afire-template</a>
+            <a href="https://github.com/hoihky/AfireGame-template" target="_blank" rel="noopener">afire-template</a>
             <code>C#/</code>（<code>DEMO_CATALOG.md</code>）。
           </p>
         </section>
@@ -493,8 +493,8 @@ cmake --build cmake-build-debug --target AfireRunHelloCsGameDebug</code></pre>
 
         <footer class="site-footer">
           <p>
-            <a href="https://github.com/hoihky/afire-sharp" target="_blank" rel="noopener">AfireSharp on GitHub</a>
-            · <a href="https://github.com/hoihky/afire" target="_blank" rel="noopener">Afire 引擎</a>
+            <a href="https://github.com/hoihky/AfireGame-sharp" target="_blank" rel="noopener">AfireSharp on GitHub</a>
+            · <a href="https://github.com/hoihky/AfireGame" target="_blank" rel="noopener">Afire 引擎</a>
             · <a href="https://hoihky.github.io/" target="_blank" rel="noopener">Hoi Kwan Yeung</a>
           </p>
         </footer>

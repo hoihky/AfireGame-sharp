@@ -310,8 +310,8 @@ a:hover { color: var(--accent-hover); text-decoration: underline; }
         <a href="#architecture">Architecture</a>
         <a href="#quick-start">Quick start</a>
         <a href="#debugging">Debugging</a>
-        <a href="https://github.com/hoihky/afire" target="_blank" rel="noopener">Afire engine ↗</a>
-        <a href="https://github.com/hoihky/afire-sharp" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/hoihky/AfireGame" target="_blank" rel="noopener">Afire engine ↗</a>
+        <a href="https://github.com/hoihky/AfireGame-sharp" target="_blank" rel="noopener">GitHub</a>
       </nav>
       <div class="lang-switch" aria-label="Language">
           <a href="index.html" hreflang="en" lang="en" aria-current="page">EN</a>
@@ -328,7 +328,7 @@ a:hover { color: var(--accent-hover); text-decoration: underline; }
             <h1>AfireSharp</h1>
             <p class="hero-tagline">
               <strong>AfireSharp</strong> is the companion repository for
-              <a href="https://github.com/hoihky/afire" target="_blank" rel="noopener">Afire</a>:
+              <a href="https://github.com/hoihky/AfireGame" target="_blank" rel="noopener">Afire</a>:
               a stable <strong>C interop</strong> layer (<code>AfireInterop</code>), generated
               <strong>Afire.Bindings</strong>, the <strong>Afire.Scripting</strong> bootstrap, and an optional
               <strong>CoreCLR</strong> host (<code>AfireScriptHost</code>) that loads your game as a .NET 8 class library.
@@ -336,9 +336,9 @@ a:hover { color: var(--accent-hover); text-decoration: underline; }
               <code>scripting/bindings/component-script-catalog.json</code> (afire-sharp). Interop, bindings, and host live here.
             </p>
             <div class="hero-links">
-              <a href="https://github.com/hoihky/afire-sharp" target="_blank" rel="noopener">GitHub repository ↗</a>
+              <a href="https://github.com/hoihky/AfireGame-sharp" target="_blank" rel="noopener">GitHub repository ↗</a>
               <a href="#quick-start">Quick start</a>
-              <a href="https://github.com/hoihky/afire/tree/main/docs/index.html" target="_blank" rel="noopener">Afire engine docs ↗</a>
+              <a href="https://github.com/hoihky/AfireGame/tree/main/docs/index.html" target="_blank" rel="noopener">Afire engine docs ↗</a>
               <a href="../README.md">README</a>
               <a href="PATHS_AND_PRIVACY.md">Paths &amp; privacy</a>
             </div>
@@ -464,7 +464,7 @@ flowchart LR
             Python tools validate the catalog and emit C thunks; ClangSharp emits
             <code>Native.g.cs</code>; mirror codegen produces <code>Components/FromInterop/*.g.cs</code>.
             See <code>scripting/bindings/COMPONENT_SCRIPT_CATALOG.md</code> and the Afire engine doc
-            <a href="https://github.com/hoihky/afire/blob/main/docs/COMPONENT_SCRIPT_CODEGEN.md" target="_blank" rel="noopener">Component script codegen</a>
+            <a href="https://github.com/hoihky/AfireGame/blob/main/docs/COMPONENT_SCRIPT_CODEGEN.md" target="_blank" rel="noopener">Component script codegen</a>
             for the full pipeline (paths refer to <strong>afire-sharp</strong> for tools and outputs).
           </p>
         </section>
@@ -483,7 +483,7 @@ cmake --build cmake-build-debug --target AfireRunHelloCsGameDebug</code></pre>
             <strong>BGM:</strong> use <code>IEngineContext.TrySetBackgroundMusic</code> / <code>ClearBackgroundMusic</code>
             (no managed <code>SoundEngine</code>). Afire <code>Engine::Run</code> starts audio before <code>OnAttach</code>.
             Full demos: sibling
-            <a href="https://github.com/hoihky/afire-template" target="_blank" rel="noopener">afire-template</a>
+            <a href="https://github.com/hoihky/AfireGame-template" target="_blank" rel="noopener">afire-template</a>
             <code>C#/</code> (<code>DEMO_CATALOG.md</code>).
           </p>
         </section>
@@ -510,8 +510,8 @@ cmake --build cmake-build-debug --target AfireRunHelloCsGameDebug</code></pre>
 
         <footer class="site-footer">
           <p>
-            <a href="https://github.com/hoihky/afire-sharp" target="_blank" rel="noopener">AfireSharp on GitHub</a>
-            · <a href="https://github.com/hoihky/afire" target="_blank" rel="noopener">Afire engine</a>
+            <a href="https://github.com/hoihky/AfireGame-sharp" target="_blank" rel="noopener">AfireSharp on GitHub</a>
+            · <a href="https://github.com/hoihky/AfireGame" target="_blank" rel="noopener">Afire engine</a>
             · <a href="https://hoihky.github.io/" target="_blank" rel="noopener">Hoi Kwan Yeung</a>
           </p>
         </footer>

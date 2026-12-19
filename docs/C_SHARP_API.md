@@ -170,11 +170,11 @@ world.Rendering.SubmitLitWithCamera(context, opts);
 world.Rendering.SubmitLit(context, viewProjection, cameraPos, opts);
 ```
 
-Engine doc: [LIT_RENDER_API](https://github.com/hoihky/afire/blob/main/docs/LIT_RENDER_API.md). `LitScene.Builder` and `SubmitStandardLit*` names remain for compatibility.
+Engine doc: [LIT_RENDER_API](https://github.com/hoihky/AfireGame/blob/main/docs/LIT_RENDER_API.md). `LitScene.Builder` and `SubmitStandardLit*` names remain for compatibility.
 
 **`Vector3`:** generated bindings expose `X` / `Y` / `Z` properties only — use object initializers in options and lighting helpers, not a three-float constructor.
 
-**Paths / privacy:** set `AFIRE_ENGINE_ROOT` to your engine checkout; run `./tools/check-paths-privacy.sh` before push ([PATHS_AND_PRIVACY.md](PATHS_AND_PRIVACY.md)). Engine factoring log: [SCENE_SUBMIT_AND_SPATIAL_REFACTOR](https://github.com/hoihky/afire/blob/main/docs/SCENE_SUBMIT_AND_SPATIAL_REFACTOR.md).
+**Paths / privacy:** set `AFIRE_ENGINE_ROOT` to your engine checkout; run `./tools/check-paths-privacy.sh` before push ([PATHS_AND_PRIVACY.md](PATHS_AND_PRIVACY.md)). Engine factoring log: [SCENE_SUBMIT_AND_SPATIAL_REFACTOR](https://github.com/hoihky/AfireGame/blob/main/docs/SCENE_SUBMIT_AND_SPATIAL_REFACTOR.md).
 
 ## Porting checklist (C++ demo → C#)
 
@@ -188,5 +188,5 @@ Engine doc: [LIT_RENDER_API](https://github.com/hoihky/afire/blob/main/docs/LIT_
 ## See also
 
 - [Component script catalog](../scripting/bindings/COMPONENT_SCRIPT_CATALOG.md)
-- [Afire engine: bindings coverage](https://github.com/hoihky/afire/blob/main/docs/BINDINGS_COVERAGE.md) (audit gaps)
+- [Afire engine: bindings coverage](https://github.com/hoihky/AfireGame/blob/main/docs/BINDINGS_COVERAGE.md) (audit gaps)
 - [AfireSharp docs site](index.html)
