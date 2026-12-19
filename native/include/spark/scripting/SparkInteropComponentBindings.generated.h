@@ -767,6 +767,9 @@ SPARK_SCRIPT_API void spark_post_process_volume_set_enabled(SparkGameComponent* 
 SPARK_SCRIPT_API void spark_post_process_volume_set_half_extents(SparkGameComponent* component, const SparkVector3* e);
 SPARK_SCRIPT_API void spark_post_process_volume_set_priority(SparkGameComponent* component, int32_t p);
 SPARK_SCRIPT_API void spark_post_process_volume_set_shape(SparkGameComponent* component, int s);
+SPARK_SCRIPT_API void spark_post_process_volume_set_ssao_enabled(SparkGameComponent* component, int e);
+SPARK_SCRIPT_API void spark_post_process_volume_set_exposure(SparkGameComponent* component, float e);
+SPARK_SCRIPT_API void spark_post_process_volume_set_ambient_scale(SparkGameComponent* component, float s);
 
 SPARK_SCRIPT_API void spark_projectile2_d_deactivate(SparkGameComponent* component);
 SPARK_SCRIPT_API int spark_projectile2_d_get_block_on_solid_hit(const SparkGameComponent* component);
@@ -1134,6 +1137,7 @@ SPARK_SCRIPT_API void spark_water_body_set_wave_amplitude_scale(SparkGameCompone
 SPARK_SCRIPT_API void spark_water_body_set_wave_preset_id(SparkGameComponent* component, int value);
 SPARK_SCRIPT_API void spark_water_body_set_wave_speed_scale(SparkGameComponent* component, float value);
 SPARK_SCRIPT_API void spark_water_body_set_wave_time_scale(SparkGameComponent* component, float value);
+SPARK_SCRIPT_API void spark_water_body_regenerate_surface(SparkGameComponent* component, SparkGameObject* owner);
 
 SPARK_SCRIPT_API float spark_wind_environment_get_base_speed(const SparkGameComponent* component);
 SPARK_SCRIPT_API float spark_wind_environment_get_base_speed_meters_per_second(const SparkGameComponent* component);

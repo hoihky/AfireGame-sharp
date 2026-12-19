@@ -767,6 +767,7 @@ public readonly struct Platformer2DAssetsInfo
     public bool UsingKenneyPlayerAtlas { get; init; }
     public bool UsingKenneyGem { get; init; }
     public uint PlayerAtlasColumns { get; init; }
+    public uint EnemyAtlasColumns { get; init; }
 
     internal static Platformer2DAssetsInfo FromNative(SparkPlatformer2DAssetsInfo native) => new()
     {
@@ -774,6 +775,7 @@ public readonly struct Platformer2DAssetsInfo
         UsingKenneyPlayerAtlas = native.usingKenneyPlayerAtlas != 0,
         UsingKenneyGem = native.usingKenneyGem != 0,
         PlayerAtlasColumns = native.playerAtlasColumns,
+        EnemyAtlasColumns = native.enemyAtlasColumns,
     };
 }
 

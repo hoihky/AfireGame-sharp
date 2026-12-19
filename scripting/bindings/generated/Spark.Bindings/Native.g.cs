@@ -177,6 +177,7 @@ namespace Spark.Bindings
 
         public int usingKenneyGem;
         public uint playerAtlasColumns;
+        public uint enemyAtlasColumns;
     }
 
     public partial struct SparkTerrainGeneratorSettings

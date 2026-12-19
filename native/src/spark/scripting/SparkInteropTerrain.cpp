@@ -82,6 +82,42 @@ void spark_terrain_reset_heights_to_procedural(
     }
 }
 
+void spark_terrain_apply_island_falloff(
+        SparkGameComponent* terrain,
+        SparkGameObject* owner,
+        float innerRadius,
+        float outerRadius,
+        float seabedY) {
+    if (terrain == nullptr || owner == nullptr) {
+        return;
+    }
+    Spark::TerrainComponent* t = ToTerrain(terrain);
+    if (t != nullptr) {
+        t->ApplyIslandFalloff(*ToObject(owner), innerRadius, outerRadius, seabedY);
+    }
+}
+
+int spark_terrain_try_sample_height_world(
+        SparkGameComponent* terrain,
+        SparkGameObject* owner,
+        float worldX,
+        float worldZ,
+        float* outHeightY) {
+    if (terrain == nullptr || owner == nullptr || outHeightY == nullptr) {
+        return 0;
+    }
+    Spark::TerrainComponent* t = ToTerrain(terrain);
+    if (t == nullptr) {
+        return 0;
+    }
+    float y = 0.0F;
+    if (!t->TrySampleHeightWorld(*ToObject(owner), worldX, worldZ, y)) {
+        return 0;
+    }
+    *outHeightY = y;
+    return 1;
+}
+
 int spark_terrain_try_raycast_world(
         SparkGameComponent* terrain,
         SparkGameObject* owner,

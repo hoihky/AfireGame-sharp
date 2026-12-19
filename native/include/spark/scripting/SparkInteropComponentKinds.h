@@ -2,7 +2,7 @@
 
 /**
  * Must match <c>Spark::ComponentKind</c> in <c>spark/ecs/GameComponent.hpp</c> (order and values).
- * Regenerate C# enum: tools/generate-csharp-bindings.sh
+ * Regenerate C# enum: tools/sync-component-kind-bindings.sh
  */
 typedef enum SparkComponentKind {
     SparkComponentKind_Unknown = 0,
@@ -72,6 +72,7 @@ typedef enum SparkComponentKind {
     SparkComponentKind_Pickup,
     SparkComponentKind_AnimationHitbox2D,
     SparkComponentKind_Hurtbox2D,
+    SparkComponentKind_Hurtbox3D,
     SparkComponentKind_Projectile2D,
     SparkComponentKind_DamageZone2D,
     SparkComponentKind_SpawnPoint2D,
@@ -96,6 +97,7 @@ typedef enum SparkComponentKind {
     SparkComponentKind_AmbientZone,
     SparkComponentKind_FogVolume,
     SparkComponentKind_PostProcessVolume,
+    SparkComponentKind_ReflectionProbe,
     SparkComponentKind_HingeJoint3D,
     SparkComponentKind_SpringJoint3D,
     SparkComponentKind_DistanceJoint2D,
@@ -109,6 +111,21 @@ typedef enum SparkComponentKind {
     SparkComponentKind_TilemapMapSource,
     SparkComponentKind_TimeOfDayDriver,
     SparkComponentKind_SpawnPoint,
+    SparkComponentKind_LevelPortal,
+    SparkComponentKind_LevelPresentation,
+    SparkComponentKind_EncounterMarker,
+    SparkComponentKind_HitscanWeapon3D,
+    SparkComponentKind_AmmoGrant3D,
+    SparkComponentKind_LastCheckpoint3D,
+    SparkComponentKind_CheckpointVolume3D,
+    SparkComponentKind_DamageZone3D,
+    SparkComponentKind_ShootingTarget3D,
+    SparkComponentKind_Projectile3D,
+    SparkComponentKind_Usable3D,
+    SparkComponentKind_WeaponPickup3D,
+    SparkComponentKind_WeaponLoadout3D,
+    SparkComponentKind_EnemySpawnPoint3D,
+    SparkComponentKind_ObjectiveMarker,
     SparkComponentKind_GltfSceneSource,
     SparkComponentKind_GltfInstanceNode,
     SparkComponentKind_WaterBody,
@@ -118,4 +135,16 @@ typedef enum SparkComponentKind {
     SparkComponentKind_WindEnvironment,
     SparkComponentKind_FoliageInstancedMesh,
     SparkComponentKind_GrassField,
+    SparkComponentKind_RigidMeshInstancedBatch,
+    SparkComponentKind_MeshLod,
+    SparkComponentKind_Character3DBody,
+    SparkComponentKind_Character3DVisual,
+    SparkComponentKind_AnimationLayerStack,
+    SparkComponentKind_PhysicsLayer3D,
+    SparkComponentKind_CombatHurtFlash3D,
+    SparkComponentKind_GameplayTeam,
+    SparkComponentKind_GameplayInventoryCollector,
+    SparkComponentKind_PhysicsContactListener3D,
+    SparkComponentKind_PhysicsAttachedBody3D,
+    SparkComponentKind_ScriptSignalListener,
 } SparkComponentKind;

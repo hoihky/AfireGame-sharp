@@ -1,5 +1,7 @@
 #include "spark/scripting/SparkInterop.h"
 
+#include "spark/audio/SoundEngine.hpp"
+#include "spark/audio/SoundFileLoader.hpp"
 #include "spark/audio/SoundSubsystem.hpp"
 #include "spark/scene/vfx/VfxSubsystemProcess.hpp"
 #include "spark/ecs/GameComponent.hpp"
@@ -98,6 +100,38 @@ void spark_context_request_window_close(SparkEngineContext* context) {
     }
     auto* ctx = reinterpret_cast<Spark::IEngineContext*>(context);
     glfwSetWindowShouldClose(ctx->GetWindow().Handle(), GLFW_TRUE);
+}
+
+int spark_context_try_set_background_music(
+        SparkEngineContext* context,
+        const char* assetPathUtf8,
+        float volume,
+        int loop) {
+    if (context == nullptr || assetPathUtf8 == nullptr || assetPathUtf8[0] == '\0') {
+        return 0;
+    }
+    auto* ctx = reinterpret_cast<Spark::IEngineContext*>(context);
+    Spark::SoundEngine* audio = ctx->TryGetSoundEngine();
+    if (audio == nullptr) {
+        return 0;
+    }
+    Spark::SharedPtr<Spark::SoundClip> clip = Spark::TryLoadSoundClipFromBundledAsset(assetPathUtf8);
+    if (!clip) {
+        return 0;
+    }
+    audio->SetBackgroundMusic(clip, volume, loop != 0);
+    return 1;
+}
+
+void spark_context_clear_background_music(SparkEngineContext* context) {
+    if (context == nullptr) {
+        return;
+    }
+    auto* ctx = reinterpret_cast<Spark::IEngineContext*>(context);
+    Spark::SoundEngine* audio = ctx->TryGetSoundEngine();
+    if (audio != nullptr) {
+        audio->ClearBackgroundMusic();
+    }
 }
 
 void spark_context_set_scene_render_params(

@@ -167,6 +167,16 @@ typedef struct SparkPlatformer2DAssetsInfo {
     uint32_t enemyAtlasColumns;
 } SparkPlatformer2DAssetsInfo;
 
+/** Result of <c>spark_world_register_space_invaders2d_art</c>. */
+typedef struct SparkSpaceInvaders2DArtInfo {
+    int usingBundledShipArt;
+    int usingBundledProjectileArt;
+    uint32_t shipCols;
+    uint32_t shipRows;
+    uint32_t projectileCols;
+    uint32_t projectileRows;
+} SparkSpaceInvaders2DArtInfo;
+
 /** Mirrors Spark::TerrainGeneratorSettings for demo terrain setup. */
 typedef struct SparkTerrainGeneratorSettings {
     int32_t subdivX;

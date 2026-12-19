@@ -662,6 +662,18 @@ public sealed partial class GameObject
         }
     }
 
+    public Components.Hurtbox3DComponent? GetHurtbox3D() =>
+        GetComponent(SparkComponentKind.SparkComponentKind_Hurtbox3D, static h => new Components.Hurtbox3DComponent(h));
+
+    public Components.Hurtbox3DComponent? GetOrAddHurtbox3D()
+    {
+        unsafe
+        {
+            var ptr = Native.spark_object_get_or_add_default_component(InteropPtr.Object(Handle), SparkComponentKind.SparkComponentKind_Hurtbox3D);
+            return ptr == null ? null : new Components.Hurtbox3DComponent(InteropPtr.From(ptr));
+        }
+    }
+
     public Components.Projectile2DComponent? GetProjectile2D() =>
         GetComponent(SparkComponentKind.SparkComponentKind_Projectile2D, static h => new Components.Projectile2DComponent(h));
 
@@ -950,6 +962,18 @@ public sealed partial class GameObject
         }
     }
 
+    public Components.ReflectionProbeComponent? GetReflectionProbe() =>
+        GetComponent(SparkComponentKind.SparkComponentKind_ReflectionProbe, static h => new Components.ReflectionProbeComponent(h));
+
+    public Components.ReflectionProbeComponent? GetOrAddReflectionProbe()
+    {
+        unsafe
+        {
+            var ptr = Native.spark_object_get_or_add_default_component(InteropPtr.Object(Handle), SparkComponentKind.SparkComponentKind_ReflectionProbe);
+            return ptr == null ? null : new Components.ReflectionProbeComponent(InteropPtr.From(ptr));
+        }
+    }
+
     public Components.HingeJoint3DComponent? GetHingeJoint3D() =>
         GetComponent(SparkComponentKind.SparkComponentKind_HingeJoint3D, static h => new Components.HingeJoint3DComponent(h));
 
@@ -1106,6 +1130,186 @@ public sealed partial class GameObject
         }
     }
 
+    public Components.LevelPortalComponent? GetLevelPortal() =>
+        GetComponent(SparkComponentKind.SparkComponentKind_LevelPortal, static h => new Components.LevelPortalComponent(h));
+
+    public Components.LevelPortalComponent? GetOrAddLevelPortal()
+    {
+        unsafe
+        {
+            var ptr = Native.spark_object_get_or_add_default_component(InteropPtr.Object(Handle), SparkComponentKind.SparkComponentKind_LevelPortal);
+            return ptr == null ? null : new Components.LevelPortalComponent(InteropPtr.From(ptr));
+        }
+    }
+
+    public Components.LevelPresentationComponent? GetLevelPresentation() =>
+        GetComponent(SparkComponentKind.SparkComponentKind_LevelPresentation, static h => new Components.LevelPresentationComponent(h));
+
+    public Components.LevelPresentationComponent? GetOrAddLevelPresentation()
+    {
+        unsafe
+        {
+            var ptr = Native.spark_object_get_or_add_default_component(InteropPtr.Object(Handle), SparkComponentKind.SparkComponentKind_LevelPresentation);
+            return ptr == null ? null : new Components.LevelPresentationComponent(InteropPtr.From(ptr));
+        }
+    }
+
+    public Components.EncounterMarkerComponent? GetEncounterMarker() =>
+        GetComponent(SparkComponentKind.SparkComponentKind_EncounterMarker, static h => new Components.EncounterMarkerComponent(h));
+
+    public Components.EncounterMarkerComponent? GetOrAddEncounterMarker()
+    {
+        unsafe
+        {
+            var ptr = Native.spark_object_get_or_add_default_component(InteropPtr.Object(Handle), SparkComponentKind.SparkComponentKind_EncounterMarker);
+            return ptr == null ? null : new Components.EncounterMarkerComponent(InteropPtr.From(ptr));
+        }
+    }
+
+    public Components.HitscanWeapon3DComponent? GetHitscanWeapon3D() =>
+        GetComponent(SparkComponentKind.SparkComponentKind_HitscanWeapon3D, static h => new Components.HitscanWeapon3DComponent(h));
+
+    public Components.HitscanWeapon3DComponent? GetOrAddHitscanWeapon3D()
+    {
+        unsafe
+        {
+            var ptr = Native.spark_object_get_or_add_default_component(InteropPtr.Object(Handle), SparkComponentKind.SparkComponentKind_HitscanWeapon3D);
+            return ptr == null ? null : new Components.HitscanWeapon3DComponent(InteropPtr.From(ptr));
+        }
+    }
+
+    public Components.AmmoGrant3DComponent? GetAmmoGrant3D() =>
+        GetComponent(SparkComponentKind.SparkComponentKind_AmmoGrant3D, static h => new Components.AmmoGrant3DComponent(h));
+
+    public Components.AmmoGrant3DComponent? GetOrAddAmmoGrant3D()
+    {
+        unsafe
+        {
+            var ptr = Native.spark_object_get_or_add_default_component(InteropPtr.Object(Handle), SparkComponentKind.SparkComponentKind_AmmoGrant3D);
+            return ptr == null ? null : new Components.AmmoGrant3DComponent(InteropPtr.From(ptr));
+        }
+    }
+
+    public Components.LastCheckpoint3DComponent? GetLastCheckpoint3D() =>
+        GetComponent(SparkComponentKind.SparkComponentKind_LastCheckpoint3D, static h => new Components.LastCheckpoint3DComponent(h));
+
+    public Components.LastCheckpoint3DComponent? GetOrAddLastCheckpoint3D()
+    {
+        unsafe
+        {
+            var ptr = Native.spark_object_get_or_add_default_component(InteropPtr.Object(Handle), SparkComponentKind.SparkComponentKind_LastCheckpoint3D);
+            return ptr == null ? null : new Components.LastCheckpoint3DComponent(InteropPtr.From(ptr));
+        }
+    }
+
+    public Components.CheckpointVolume3DComponent? GetCheckpointVolume3D() =>
+        GetComponent(SparkComponentKind.SparkComponentKind_CheckpointVolume3D, static h => new Components.CheckpointVolume3DComponent(h));
+
+    public Components.CheckpointVolume3DComponent? GetOrAddCheckpointVolume3D()
+    {
+        unsafe
+        {
+            var ptr = Native.spark_object_get_or_add_default_component(InteropPtr.Object(Handle), SparkComponentKind.SparkComponentKind_CheckpointVolume3D);
+            return ptr == null ? null : new Components.CheckpointVolume3DComponent(InteropPtr.From(ptr));
+        }
+    }
+
+    public Components.DamageZone3DComponent? GetDamageZone3D() =>
+        GetComponent(SparkComponentKind.SparkComponentKind_DamageZone3D, static h => new Components.DamageZone3DComponent(h));
+
+    public Components.DamageZone3DComponent? GetOrAddDamageZone3D()
+    {
+        unsafe
+        {
+            var ptr = Native.spark_object_get_or_add_default_component(InteropPtr.Object(Handle), SparkComponentKind.SparkComponentKind_DamageZone3D);
+            return ptr == null ? null : new Components.DamageZone3DComponent(InteropPtr.From(ptr));
+        }
+    }
+
+    public Components.ShootingTarget3DComponent? GetShootingTarget3D() =>
+        GetComponent(SparkComponentKind.SparkComponentKind_ShootingTarget3D, static h => new Components.ShootingTarget3DComponent(h));
+
+    public Components.ShootingTarget3DComponent? GetOrAddShootingTarget3D()
+    {
+        unsafe
+        {
+            var ptr = Native.spark_object_get_or_add_default_component(InteropPtr.Object(Handle), SparkComponentKind.SparkComponentKind_ShootingTarget3D);
+            return ptr == null ? null : new Components.ShootingTarget3DComponent(InteropPtr.From(ptr));
+        }
+    }
+
+    public Components.Projectile3DComponent? GetProjectile3D() =>
+        GetComponent(SparkComponentKind.SparkComponentKind_Projectile3D, static h => new Components.Projectile3DComponent(h));
+
+    public Components.Projectile3DComponent? GetOrAddProjectile3D()
+    {
+        unsafe
+        {
+            var ptr = Native.spark_object_get_or_add_default_component(InteropPtr.Object(Handle), SparkComponentKind.SparkComponentKind_Projectile3D);
+            return ptr == null ? null : new Components.Projectile3DComponent(InteropPtr.From(ptr));
+        }
+    }
+
+    public Components.Usable3DComponent? GetUsable3D() =>
+        GetComponent(SparkComponentKind.SparkComponentKind_Usable3D, static h => new Components.Usable3DComponent(h));
+
+    public Components.Usable3DComponent? GetOrAddUsable3D()
+    {
+        unsafe
+        {
+            var ptr = Native.spark_object_get_or_add_default_component(InteropPtr.Object(Handle), SparkComponentKind.SparkComponentKind_Usable3D);
+            return ptr == null ? null : new Components.Usable3DComponent(InteropPtr.From(ptr));
+        }
+    }
+
+    public Components.WeaponPickup3DComponent? GetWeaponPickup3D() =>
+        GetComponent(SparkComponentKind.SparkComponentKind_WeaponPickup3D, static h => new Components.WeaponPickup3DComponent(h));
+
+    public Components.WeaponPickup3DComponent? GetOrAddWeaponPickup3D()
+    {
+        unsafe
+        {
+            var ptr = Native.spark_object_get_or_add_default_component(InteropPtr.Object(Handle), SparkComponentKind.SparkComponentKind_WeaponPickup3D);
+            return ptr == null ? null : new Components.WeaponPickup3DComponent(InteropPtr.From(ptr));
+        }
+    }
+
+    public Components.WeaponLoadout3DComponent? GetWeaponLoadout3D() =>
+        GetComponent(SparkComponentKind.SparkComponentKind_WeaponLoadout3D, static h => new Components.WeaponLoadout3DComponent(h));
+
+    public Components.WeaponLoadout3DComponent? GetOrAddWeaponLoadout3D()
+    {
+        unsafe
+        {
+            var ptr = Native.spark_object_get_or_add_default_component(InteropPtr.Object(Handle), SparkComponentKind.SparkComponentKind_WeaponLoadout3D);
+            return ptr == null ? null : new Components.WeaponLoadout3DComponent(InteropPtr.From(ptr));
+        }
+    }
+
+    public Components.EnemySpawnPoint3DComponent? GetEnemySpawnPoint3D() =>
+        GetComponent(SparkComponentKind.SparkComponentKind_EnemySpawnPoint3D, static h => new Components.EnemySpawnPoint3DComponent(h));
+
+    public Components.EnemySpawnPoint3DComponent? GetOrAddEnemySpawnPoint3D()
+    {
+        unsafe
+        {
+            var ptr = Native.spark_object_get_or_add_default_component(InteropPtr.Object(Handle), SparkComponentKind.SparkComponentKind_EnemySpawnPoint3D);
+            return ptr == null ? null : new Components.EnemySpawnPoint3DComponent(InteropPtr.From(ptr));
+        }
+    }
+
+    public Components.ObjectiveMarkerComponent? GetObjectiveMarker() =>
+        GetComponent(SparkComponentKind.SparkComponentKind_ObjectiveMarker, static h => new Components.ObjectiveMarkerComponent(h));
+
+    public Components.ObjectiveMarkerComponent? GetOrAddObjectiveMarker()
+    {
+        unsafe
+        {
+            var ptr = Native.spark_object_get_or_add_default_component(InteropPtr.Object(Handle), SparkComponentKind.SparkComponentKind_ObjectiveMarker);
+            return ptr == null ? null : new Components.ObjectiveMarkerComponent(InteropPtr.From(ptr));
+        }
+    }
+
     public Components.GltfSceneSourceComponent? GetGltfSceneSource() =>
         GetComponent(SparkComponentKind.SparkComponentKind_GltfSceneSource, static h => new Components.GltfSceneSourceComponent(h));
 
@@ -1114,6 +1318,15 @@ public sealed partial class GameObject
 
     public Components.WaterBodyComponent? GetWaterBody() =>
         GetComponent(SparkComponentKind.SparkComponentKind_WaterBody, static h => new Components.WaterBodyComponent(h));
+
+    public Components.WaterBodyComponent? GetOrAddWaterBody()
+    {
+        unsafe
+        {
+            var ptr = Native.spark_object_get_or_add_default_component(InteropPtr.Object(Handle), SparkComponentKind.SparkComponentKind_WaterBody);
+            return ptr == null ? null : new Components.WaterBodyComponent(InteropPtr.From(ptr));
+        }
+    }
 
     public Components.PointLight2DComponent? GetPointLight2D() =>
         GetComponent(SparkComponentKind.SparkComponentKind_PointLight2D, static h => new Components.PointLight2DComponent(h));
@@ -1166,6 +1379,150 @@ public sealed partial class GameObject
         {
             var ptr = Native.spark_object_get_or_add_default_component(InteropPtr.Object(Handle), SparkComponentKind.SparkComponentKind_GrassField);
             return ptr == null ? null : new Components.GrassFieldComponent(InteropPtr.From(ptr));
+        }
+    }
+
+    public Components.RigidMeshInstancedBatchComponent? GetRigidMeshInstancedBatch() =>
+        GetComponent(SparkComponentKind.SparkComponentKind_RigidMeshInstancedBatch, static h => new Components.RigidMeshInstancedBatchComponent(h));
+
+    public Components.RigidMeshInstancedBatchComponent? GetOrAddRigidMeshInstancedBatch()
+    {
+        unsafe
+        {
+            var ptr = Native.spark_object_get_or_add_default_component(InteropPtr.Object(Handle), SparkComponentKind.SparkComponentKind_RigidMeshInstancedBatch);
+            return ptr == null ? null : new Components.RigidMeshInstancedBatchComponent(InteropPtr.From(ptr));
+        }
+    }
+
+    public Components.MeshLodComponent? GetMeshLod() =>
+        GetComponent(SparkComponentKind.SparkComponentKind_MeshLod, static h => new Components.MeshLodComponent(h));
+
+    public Components.MeshLodComponent? GetOrAddMeshLod()
+    {
+        unsafe
+        {
+            var ptr = Native.spark_object_get_or_add_default_component(InteropPtr.Object(Handle), SparkComponentKind.SparkComponentKind_MeshLod);
+            return ptr == null ? null : new Components.MeshLodComponent(InteropPtr.From(ptr));
+        }
+    }
+
+    public Components.Character3DBodyComponent? GetCharacter3DBody() =>
+        GetComponent(SparkComponentKind.SparkComponentKind_Character3DBody, static h => new Components.Character3DBodyComponent(h));
+
+    public Components.Character3DBodyComponent? GetOrAddCharacter3DBody()
+    {
+        unsafe
+        {
+            var ptr = Native.spark_object_get_or_add_default_component(InteropPtr.Object(Handle), SparkComponentKind.SparkComponentKind_Character3DBody);
+            return ptr == null ? null : new Components.Character3DBodyComponent(InteropPtr.From(ptr));
+        }
+    }
+
+    public Components.Character3DVisualComponent? GetCharacter3DVisual() =>
+        GetComponent(SparkComponentKind.SparkComponentKind_Character3DVisual, static h => new Components.Character3DVisualComponent(h));
+
+    public Components.Character3DVisualComponent? GetOrAddCharacter3DVisual()
+    {
+        unsafe
+        {
+            var ptr = Native.spark_object_get_or_add_default_component(InteropPtr.Object(Handle), SparkComponentKind.SparkComponentKind_Character3DVisual);
+            return ptr == null ? null : new Components.Character3DVisualComponent(InteropPtr.From(ptr));
+        }
+    }
+
+    public Components.AnimationLayerStackComponent? GetAnimationLayerStack() =>
+        GetComponent(SparkComponentKind.SparkComponentKind_AnimationLayerStack, static h => new Components.AnimationLayerStackComponent(h));
+
+    public Components.AnimationLayerStackComponent? GetOrAddAnimationLayerStack()
+    {
+        unsafe
+        {
+            var ptr = Native.spark_object_get_or_add_default_component(InteropPtr.Object(Handle), SparkComponentKind.SparkComponentKind_AnimationLayerStack);
+            return ptr == null ? null : new Components.AnimationLayerStackComponent(InteropPtr.From(ptr));
+        }
+    }
+
+    public Components.PhysicsLayer3DComponent? GetPhysicsLayer3D() =>
+        GetComponent(SparkComponentKind.SparkComponentKind_PhysicsLayer3D, static h => new Components.PhysicsLayer3DComponent(h));
+
+    public Components.PhysicsLayer3DComponent? GetOrAddPhysicsLayer3D()
+    {
+        unsafe
+        {
+            var ptr = Native.spark_object_get_or_add_default_component(InteropPtr.Object(Handle), SparkComponentKind.SparkComponentKind_PhysicsLayer3D);
+            return ptr == null ? null : new Components.PhysicsLayer3DComponent(InteropPtr.From(ptr));
+        }
+    }
+
+    public Components.CombatHurtFlash3DComponent? GetCombatHurtFlash3D() =>
+        GetComponent(SparkComponentKind.SparkComponentKind_CombatHurtFlash3D, static h => new Components.CombatHurtFlash3DComponent(h));
+
+    public Components.CombatHurtFlash3DComponent? GetOrAddCombatHurtFlash3D()
+    {
+        unsafe
+        {
+            var ptr = Native.spark_object_get_or_add_default_component(InteropPtr.Object(Handle), SparkComponentKind.SparkComponentKind_CombatHurtFlash3D);
+            return ptr == null ? null : new Components.CombatHurtFlash3DComponent(InteropPtr.From(ptr));
+        }
+    }
+
+    public Components.GameplayTeamComponent? GetGameplayTeam() =>
+        GetComponent(SparkComponentKind.SparkComponentKind_GameplayTeam, static h => new Components.GameplayTeamComponent(h));
+
+    public Components.GameplayTeamComponent? GetOrAddGameplayTeam()
+    {
+        unsafe
+        {
+            var ptr = Native.spark_object_get_or_add_default_component(InteropPtr.Object(Handle), SparkComponentKind.SparkComponentKind_GameplayTeam);
+            return ptr == null ? null : new Components.GameplayTeamComponent(InteropPtr.From(ptr));
+        }
+    }
+
+    public Components.GameplayInventoryCollectorComponent? GetGameplayInventoryCollector() =>
+        GetComponent(SparkComponentKind.SparkComponentKind_GameplayInventoryCollector, static h => new Components.GameplayInventoryCollectorComponent(h));
+
+    public Components.GameplayInventoryCollectorComponent? GetOrAddGameplayInventoryCollector()
+    {
+        unsafe
+        {
+            var ptr = Native.spark_object_get_or_add_default_component(InteropPtr.Object(Handle), SparkComponentKind.SparkComponentKind_GameplayInventoryCollector);
+            return ptr == null ? null : new Components.GameplayInventoryCollectorComponent(InteropPtr.From(ptr));
+        }
+    }
+
+    public Components.PhysicsContactListener3DComponent? GetPhysicsContactListener3D() =>
+        GetComponent(SparkComponentKind.SparkComponentKind_PhysicsContactListener3D, static h => new Components.PhysicsContactListener3DComponent(h));
+
+    public Components.PhysicsContactListener3DComponent? GetOrAddPhysicsContactListener3D()
+    {
+        unsafe
+        {
+            var ptr = Native.spark_object_get_or_add_default_component(InteropPtr.Object(Handle), SparkComponentKind.SparkComponentKind_PhysicsContactListener3D);
+            return ptr == null ? null : new Components.PhysicsContactListener3DComponent(InteropPtr.From(ptr));
+        }
+    }
+
+    public Components.PhysicsAttachedBody3DComponent? GetPhysicsAttachedBody3D() =>
+        GetComponent(SparkComponentKind.SparkComponentKind_PhysicsAttachedBody3D, static h => new Components.PhysicsAttachedBody3DComponent(h));
+
+    public Components.PhysicsAttachedBody3DComponent? GetOrAddPhysicsAttachedBody3D()
+    {
+        unsafe
+        {
+            var ptr = Native.spark_object_get_or_add_default_component(InteropPtr.Object(Handle), SparkComponentKind.SparkComponentKind_PhysicsAttachedBody3D);
+            return ptr == null ? null : new Components.PhysicsAttachedBody3DComponent(InteropPtr.From(ptr));
+        }
+    }
+
+    public Components.ScriptSignalListenerComponent? GetScriptSignalListener() =>
+        GetComponent(SparkComponentKind.SparkComponentKind_ScriptSignalListener, static h => new Components.ScriptSignalListenerComponent(h));
+
+    public Components.ScriptSignalListenerComponent? GetOrAddScriptSignalListener()
+    {
+        unsafe
+        {
+            var ptr = Native.spark_object_get_or_add_default_component(InteropPtr.Object(Handle), SparkComponentKind.SparkComponentKind_ScriptSignalListener);
+            return ptr == null ? null : new Components.ScriptSignalListenerComponent(InteropPtr.From(ptr));
         }
     }
 

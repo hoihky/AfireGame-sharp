@@ -7372,6 +7372,30 @@ void spark_post_process_volume_set_shape(SparkGameComponent* component, int s) {
     self->SetShape(static_cast<Spark::VolumeShape>(static_cast<std::uint8_t>(s)));
 }
 
+void spark_post_process_volume_set_ssao_enabled(SparkGameComponent* component, int e) {
+    auto self = AsPostProcessVolumeComponent(component);
+    if (self == nullptr) {
+        return;
+    }
+    self->SetSsaoEnabled(e != 0);
+}
+
+void spark_post_process_volume_set_exposure(SparkGameComponent* component, float e) {
+    auto self = AsPostProcessVolumeComponent(component);
+    if (self == nullptr) {
+        return;
+    }
+    self->SetExposure(e);
+}
+
+void spark_post_process_volume_set_ambient_scale(SparkGameComponent* component, float s) {
+    auto self = AsPostProcessVolumeComponent(component);
+    if (self == nullptr) {
+        return;
+    }
+    self->SetAmbientScale(s);
+}
+
 void spark_projectile2_d_deactivate(SparkGameComponent* component) {
     auto self = AsProjectile2DComponent(component);
     if (self == nullptr) {
@@ -10265,6 +10289,14 @@ void spark_water_body_set_wave_time_scale(SparkGameComponent* component, float v
 
     }
     self->SetWaveTimeScale(value);
+}
+
+void spark_water_body_regenerate_surface(SparkGameComponent* component, SparkGameObject* owner) {
+    auto self = AsWaterBodyComponent(component);
+    if (self == nullptr || owner == nullptr) {
+        return;
+    }
+    self->RegenerateSurface(*reinterpret_cast<Spark::GameObject*>(owner));
 }
 
 float spark_wind_environment_get_base_speed(const SparkGameComponent* component) {

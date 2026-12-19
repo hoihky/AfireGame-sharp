@@ -7,6 +7,30 @@ namespace Spark.Bindings;
 public static unsafe partial class Native
 {
     [DllImport("SparkInterop", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+    public static extern int spark_context_try_set_background_music(SparkEngineContext* context, sbyte* assetPathUtf8, float volume, int loop);
+
+    [DllImport("SparkInterop", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+    public static extern void spark_context_clear_background_music(SparkEngineContext* context);
+
+    [DllImport("SparkInterop", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+    public static extern void spark_terrain_apply_island_falloff(SparkGameComponent* terrain, SparkGameObject* owner, float innerRadius, float outerRadius, float seabedY);
+
+    [DllImport("SparkInterop", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+    public static extern int spark_terrain_try_sample_height_world(SparkGameComponent* terrain, SparkGameObject* owner, float worldX, float worldZ, float* outHeightY);
+
+    [DllImport("SparkInterop", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+    public static extern void spark_projectile2_d_activate(SparkGameComponent* projectile, SparkVector2* worldPosition, SparkVector2* velocity, SparkGameObject* instigator);
+
+    [DllImport("SparkInterop", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+    public static extern void spark_projectile2_d_set_target_filter(SparkGameComponent* projectile, SparkPhysicsQueryFilter2D* filter);
+
+    [DllImport("SparkInterop", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+    public static extern void spark_animation_hitbox2_d_set_query_filter(SparkGameComponent* hitbox, SparkPhysicsQueryFilter2D* filter);
+
+    [DllImport("SparkInterop", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+    public static extern void spark_damage_zone2_d_set_target_filter(SparkGameComponent* zone, SparkPhysicsQueryFilter2D* filter);
+
+    [DllImport("SparkInterop", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
     public static extern ulong spark_ai_agent_get_goap_goal_mask(SparkGameComponent* component);
 
     [DllImport("SparkInterop", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
@@ -2083,6 +2107,15 @@ public static unsafe partial class Native
     public static extern void spark_post_process_volume_set_shape(SparkGameComponent* component, int s);
 
     [DllImport("SparkInterop", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+    public static extern void spark_post_process_volume_set_ssao_enabled(SparkGameComponent* component, int e);
+
+    [DllImport("SparkInterop", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+    public static extern void spark_post_process_volume_set_exposure(SparkGameComponent* component, float e);
+
+    [DllImport("SparkInterop", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+    public static extern void spark_post_process_volume_set_ambient_scale(SparkGameComponent* component, float s);
+
+    [DllImport("SparkInterop", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
     public static extern void spark_projectile2_d_deactivate(SparkGameComponent* component);
 
     [DllImport("SparkInterop", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
@@ -3053,6 +3086,9 @@ public static unsafe partial class Native
 
     [DllImport("SparkInterop", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
     public static extern void spark_water_body_set_wave_time_scale(SparkGameComponent* component, float value);
+
+    [DllImport("SparkInterop", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+    public static extern void spark_water_body_regenerate_surface(SparkGameComponent* component, SparkGameObject* owner);
 
     [DllImport("SparkInterop", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
     public static extern float spark_wind_environment_get_base_speed(SparkGameComponent* component);

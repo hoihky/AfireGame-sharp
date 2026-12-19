@@ -47,7 +47,6 @@ FACTORY_DENY = {
     "PointLight2D",
     "GltfSceneSource",
     "GltfInstanceNode",
-    "WaterBody",
     "Scene2DCompositeView",
 }
 

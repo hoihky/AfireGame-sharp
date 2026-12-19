@@ -83,6 +83,17 @@ SPARK_SCRIPT_API void spark_context_process_ui_input(SparkEngineContext* context
 /** Requests application exit (same as GLFW close on the engine window). */
 SPARK_SCRIPT_API void spark_context_request_window_close(SparkEngineContext* context);
 
+/**
+ * Loads a bundled/relative audio asset and sets looping (or one-shot) background music.
+ * @return 1 on success, 0 if context/engine/path failed.
+ */
+SPARK_SCRIPT_API int spark_context_try_set_background_music(
+        SparkEngineContext* context,
+        const char* assetPathUtf8,
+        float volume,
+        int loop);
+SPARK_SCRIPT_API void spark_context_clear_background_music(SparkEngineContext* context);
+
 SPARK_SCRIPT_API int spark_input_is_key_down(const SparkInput* input, int keyCode);
 SPARK_SCRIPT_API int spark_input_is_key_pressed_this_frame(const SparkInput* input, int keyCode);
 SPARK_SCRIPT_API float spark_input_get_mouse_delta_x(const SparkInput* input);
@@ -166,6 +177,34 @@ SPARK_SCRIPT_API int spark_world_register_checkerboard_texture(
         const SparkVector3* colorA,
         const SparkVector3* colorB);
 
+/** Registers an RGBA8 CPU texture under @p cacheKey (nearest-filtered for pixel art). */
+SPARK_SCRIPT_API int spark_world_register_rgba8_texture(
+        SparkGameWorld* world,
+        const char* cacheKey,
+        uint32_t width,
+        uint32_t height,
+        const uint8_t* rgba,
+        uint32_t byteCount,
+        int nearestFilter);
+
+/** Tetris block atlas (4×2 cells) under @p cacheKey — matches C++ <c>MakeTetrisBlockAtlas</c>. */
+SPARK_SCRIPT_API int spark_world_register_tetris2d_block_atlas(
+        SparkGameWorld* world,
+        const char* cacheKey);
+
+/** Connect-3 gem atlas (3×2 cells) under @p cacheKey — matches C++ <c>MakeGemAtlas</c>. */
+SPARK_SCRIPT_API int spark_world_register_connect3_gem_atlas(
+        SparkGameWorld* world,
+        const char* cacheKey);
+
+/**
+ * Space Invaders ships/projectiles/fx textures (Kenney SpaceShooter when present).
+ * Keys: <c>spark/spaceinv/ships</c>, <c>spark/spaceinv/projectiles</c>, <c>spark/spaceinv/fx</c>.
+ */
+SPARK_SCRIPT_API int spark_world_register_space_invaders2d_art(
+        SparkGameWorld* world,
+        SparkSpaceInvaders2DArtInfo* outInfo);
+
 /** Registers Kenney platformer tilesheet + player atlas (procedural fallbacks when PNGs are missing). */
 SPARK_SCRIPT_API int spark_world_register_platformer2d_demo_textures(
         SparkGameWorld* world,
@@ -219,6 +258,21 @@ SPARK_SCRIPT_API SparkGameComponent* spark_object_add_terrain_with_settings(
 SPARK_SCRIPT_API void spark_terrain_reset_heights_to_procedural(
         SparkGameComponent* terrain,
         SparkGameObject* owner);
+
+/** Island shoreline falloff (WaterLake / outdoor demos). */
+SPARK_SCRIPT_API void spark_terrain_apply_island_falloff(
+        SparkGameComponent* terrain,
+        SparkGameObject* owner,
+        float innerRadius,
+        float outerRadius,
+        float seabedY);
+
+SPARK_SCRIPT_API int spark_terrain_try_sample_height_world(
+        SparkGameComponent* terrain,
+        SparkGameObject* owner,
+        float worldX,
+        float worldZ,
+        float* outHeightY);
 
 SPARK_SCRIPT_API int spark_terrain_try_raycast_world(
         SparkGameComponent* terrain,

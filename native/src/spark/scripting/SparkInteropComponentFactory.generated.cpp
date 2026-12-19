@@ -116,6 +116,8 @@ SparkGameComponent* DispatchGetOrAddDefault(Spark::GameObject* object, SparkComp
             return GetOrAddComponent<Spark::AnimationHitbox2DComponent>(object);
         case SparkComponentKind_Hurtbox2D:
             return GetOrAddComponent<Spark::Hurtbox2DComponent>(object);
+        case SparkComponentKind_Hurtbox3D:
+            return GetOrAddComponent<Spark::Hurtbox3DComponent>(object);
         case SparkComponentKind_Projectile2D:
             return GetOrAddComponent<Spark::Projectile2DComponent>(object);
         case SparkComponentKind_DamageZone2D:
@@ -158,6 +160,8 @@ SparkGameComponent* DispatchGetOrAddDefault(Spark::GameObject* object, SparkComp
             return GetOrAddComponent<Spark::FogVolumeComponent>(object);
         case SparkComponentKind_PostProcessVolume:
             return GetOrAddComponent<Spark::PostProcessVolumeComponent>(object);
+        case SparkComponentKind_ReflectionProbe:
+            return GetOrAddComponent<Spark::ReflectionProbeComponent>(object);
         case SparkComponentKind_HingeJoint3D:
             return GetOrAddComponent<Spark::HingeJoint3DComponent>(object);
         case SparkComponentKind_SpringJoint3D:
@@ -184,12 +188,66 @@ SparkGameComponent* DispatchGetOrAddDefault(Spark::GameObject* object, SparkComp
             return GetOrAddComponent<Spark::TimeOfDayDriverComponent>(object);
         case SparkComponentKind_SpawnPoint:
             return GetOrAddComponent<Spark::SpawnPointComponent>(object);
+        case SparkComponentKind_LevelPortal:
+            return GetOrAddComponent<Spark::LevelPortalComponent>(object);
+        case SparkComponentKind_LevelPresentation:
+            return GetOrAddComponent<Spark::LevelPresentationComponent>(object);
+        case SparkComponentKind_EncounterMarker:
+            return GetOrAddComponent<Spark::EncounterMarkerComponent>(object);
+        case SparkComponentKind_HitscanWeapon3D:
+            return GetOrAddComponent<Spark::HitscanWeapon3DComponent>(object);
+        case SparkComponentKind_AmmoGrant3D:
+            return GetOrAddComponent<Spark::AmmoGrant3DComponent>(object);
+        case SparkComponentKind_LastCheckpoint3D:
+            return GetOrAddComponent<Spark::LastCheckpoint3DComponent>(object);
+        case SparkComponentKind_CheckpointVolume3D:
+            return GetOrAddComponent<Spark::CheckpointVolume3DComponent>(object);
+        case SparkComponentKind_DamageZone3D:
+            return GetOrAddComponent<Spark::DamageZone3DComponent>(object);
+        case SparkComponentKind_ShootingTarget3D:
+            return GetOrAddComponent<Spark::ShootingTarget3DComponent>(object);
+        case SparkComponentKind_Projectile3D:
+            return GetOrAddComponent<Spark::Projectile3DComponent>(object);
+        case SparkComponentKind_Usable3D:
+            return GetOrAddComponent<Spark::Usable3DComponent>(object);
+        case SparkComponentKind_WeaponPickup3D:
+            return GetOrAddComponent<Spark::WeaponPickup3DComponent>(object);
+        case SparkComponentKind_WeaponLoadout3D:
+            return GetOrAddComponent<Spark::WeaponLoadout3DComponent>(object);
+        case SparkComponentKind_EnemySpawnPoint3D:
+            return GetOrAddComponent<Spark::EnemySpawnPoint3DComponent>(object);
+        case SparkComponentKind_ObjectiveMarker:
+            return GetOrAddComponent<Spark::ObjectiveMarkerComponent>(object);
+        case SparkComponentKind_WaterBody:
+            return GetOrAddComponent<Spark::WaterBodyComponent>(object);
         case SparkComponentKind_WindEnvironment:
             return GetOrAddComponent<Spark::WindEnvironmentComponent>(object);
         case SparkComponentKind_FoliageInstancedMesh:
             return GetOrAddComponent<Spark::FoliageInstancedMeshComponent>(object);
         case SparkComponentKind_GrassField:
             return GetOrAddComponent<Spark::GrassFieldComponent>(object);
+        case SparkComponentKind_RigidMeshInstancedBatch:
+            return GetOrAddComponent<Spark::RigidMeshInstancedBatchComponent>(object);
+        case SparkComponentKind_MeshLod:
+            return GetOrAddComponent<Spark::MeshLodComponent>(object);
+        case SparkComponentKind_Character3DBody:
+            return GetOrAddComponent<Spark::Character3DBodyComponent>(object);
+        case SparkComponentKind_Character3DVisual:
+            return GetOrAddComponent<Spark::Character3DVisualComponent>(object);
+        case SparkComponentKind_AnimationLayerStack:
+            return GetOrAddComponent<Spark::AnimationLayerStackComponent>(object);
+        case SparkComponentKind_PhysicsLayer3D:
+            return GetOrAddComponent<Spark::PhysicsLayer3DComponent>(object);
+        case SparkComponentKind_CombatHurtFlash3D:
+            return GetOrAddComponent<Spark::CombatHurtFlash3DComponent>(object);
+        case SparkComponentKind_GameplayTeam:
+            return GetOrAddComponent<Spark::GameplayTeamComponent>(object);
+        case SparkComponentKind_PhysicsContactListener3D:
+            return GetOrAddComponent<Spark::PhysicsContactListener3DComponent>(object);
+        case SparkComponentKind_PhysicsAttachedBody3D:
+            return GetOrAddComponent<Spark::PhysicsAttachedBody3DComponent>(object);
+        case SparkComponentKind_ScriptSignalListener:
+            return GetOrAddComponent<Spark::ScriptSignalListenerComponent>(object);
         default:
             return nullptr;
     }
