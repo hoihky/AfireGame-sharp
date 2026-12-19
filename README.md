@@ -132,7 +132,7 @@ Build your library (same pattern as HelloCsGame: `GameBootstrap.Factory`, `GameE
 
 ## Documentation
 
-Introduction page (same style as the Spark engine): **[docs/index.html](docs/index.html)** — open in a browser locally or publish via GitHub Pages.
+Introduction page (same style as the Spark engine): **[docs/index.html](docs/index.html)** — EN / [简体](docs/index.zh-Hans.html) / [繁體](docs/index.zh-Hant.html). Open locally or publish via GitHub Pages.
 
 ## Paths and privacy
 
