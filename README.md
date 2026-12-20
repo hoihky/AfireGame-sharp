@@ -80,6 +80,8 @@ export AFIRE_ENGINE_ROOT=/path/to/afire
 
 See **`scripting/bindings/COMPONENT_SCRIPT_CATALOG.md`** and **`docs/PATHS_AND_PRIVACY.md`** before pushing.
 
+**AI-native authoring** (optional; games stay code-first): [`docs/AI_NATIVE.md`](docs/AI_NATIVE.md).
+
 ## Debugging C# (HelloCsGame)
 
 Games are **class libraries** loaded by native **AfireScriptHost** (CoreCLR via hostfxr). Breakpoints live in your `.cs` files; the debugger attaches to **AfireScriptHost**.
